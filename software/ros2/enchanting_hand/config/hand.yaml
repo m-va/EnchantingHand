@@ -1,0 +1,8 @@
+# Parameters of the hand_bridge node. middle_pos must match MiddlePos in firmware/hand_firmware (degrees).
+hand_bridge:
+  ros__parameters:
+    port: ""                 # "" = find the Teensy by its USB ID, "/dev/ttyACM0", or "fake" (simulated hand)
+    middle_pos: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    joint_names: [index_1, index_2, middle_1, middle_2, ring_1, ring_2, thumb_1, thumb_2]
+    default_speed: 3.0       # rad/s for joint commands without velocities
+    publish_taxels: true

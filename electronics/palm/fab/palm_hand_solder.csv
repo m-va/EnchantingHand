@@ -1,0 +1,6 @@
+Designator,Comment,Qty,Note
+"H1,H2",M2.5,2,"rear-left ear: Top_Shell boss screw,rear-right ear: Top_Shell boss screw"
+H3,M2.5,1,"front: middle-finger frame rear screw M2.5 x 10 (through the PCB and Hand_Plate into the frame boss, no nut)"
+J13,UART4,1,
+J14,PROG BTN,1,wire pin 1 to the Teensy's bottom PROGRAM pad; button to the outside
+U1,Teensy 4.0,1,Cut the VIN-VUSB pad on the Teensy (board powers VIN from +5V)

@@ -1,0 +1,10 @@
+# Start a grip, or change the target / gains while gripping (hand_firmware, HLS3606M servos only).
+uint8 ONE_FINGER=0
+uint8 PINCH=1
+uint8 mode
+float32 target          # target grip force [N]
+float32 kp              # [mA/N], 0 or less = unchanged
+float32 ki              # [mA/N/s], 0 or less = unchanged
+---
+bool success
+string message

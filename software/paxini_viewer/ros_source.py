@@ -1,0 +1,198 @@
+"""ROS 2 input of the PC viewer: subscribes to the hand_bridge topics and turns them back into the viewer's
+frames (type, payload), so the viewer shows the same screens as with the USB link. Needs rclpy and the
+enchanting_hand_msgs package (source the ROS 2 workspace first). The viewer's buttons call the bridge's services.
+
+What ROS 2 does not carry is left empty: servo goal, load, voltage and temperature (only angle, speed and
+current are in JointState); angles are relative to MiddlePos (the bridge's middle_pos).
+
+SPDX-License-Identifier: MIT
+"""
+import math
+import struct
+import threading
+
+import numpy as np
+import rclpy
+from rclpy.node import Node
+from diagnostic_msgs.msg import DiagnosticArray
+from geometry_msgs.msg import WrenchStamped
+from rcl_interfaces.msg import Log
+from sensor_msgs.msg import JointState
+from std_srvs.srv import Trigger
+from tf2_msgs.msg import TFMessage
+
+from enchanting_hand_msgs.msg import GripState, Taxels
+from enchanting_hand_msgs.srv import Grip
+
+from hand_protocol import LSB_N, STEPS_DEG, CURRENT_MA, N_SERVOS, GRIP_PINCH
+
+FINGERS = ("index", "thumb")
+
+
+class RosSource(threading.Thread):
+    """Same interface as the viewer's other sources: start(), send(bytes), close(), .port, .parser.bad."""
+
+    def __init__(self, q, n_tax=85):
+        super().__init__(daemon=True)
+        self.q, self.n_tax = q, n_tax
+        self.port = "ROS 2"
+        self.parser = type("P", (), {"bad": 0})()
+        self.seq = 0
+        self.wrench = [None, None]                  # latest (Fx, Fy, Fz) per finger
+        self.taxels = [None, None]
+        self.tips = {}                              # e.g. "tip_index" -> (x, y, z) mm
+        self.joints = {}                            # joint name -> angle [deg from MiddlePos]
+        self.target, self.kp, self.ki, self.state, self.mode = 1.0, 0.0, 0.0, 0, GRIP_PINCH
+        if not rclpy.ok():
+            rclpy.init()
+        self.node = Node("hand_viewer")
+        n = self.node
+        n.create_subscription(JointState, "/hand/joint_states", self.on_joints, 10)
+        for k, f in enumerate(FINGERS):
+            n.create_subscription(WrenchStamped, f"/hand/{f}/wrench", lambda m, k=k: self.on_wrench(k, m), 10)
+            n.create_subscription(Taxels, f"/hand/{f}/taxels", lambda m, k=k: self.on_taxels(k, m), 10)
+        n.create_subscription(GripState, "/hand/grip_state", self.on_grip, 10)
+        n.create_subscription(DiagnosticArray, "/diagnostics", self.on_diag, 10)
+        n.create_subscription(TFMessage, "/tf", self.on_tf, 50)
+        n.create_subscription(Log, "/rosout", self.on_log, 50)
+        self.cli_grip = n.create_client(Grip, "/hand/grip")
+        self.cli = {name: n.create_client(Trigger, f"/hand/{name}") for name in ("release", "recalibrate")}
+        self.executor = rclpy.executors.SingleThreadedExecutor()
+        self.executor.add_node(n)
+
+    def run(self):
+        self.q.put((0, b"ROS 2: listening to /hand/* (start the hand_bridge node)"))
+        try:
+            self.executor.spin()
+        except Exception:          # shutdown
+            pass
+
+    def close(self):
+        self.executor.shutdown()
+        self.node.destroy_node()
+
+    # ---------------------------------------------------------------- topics -> viewer frames
+    def t_us(self, stamp):
+        return (stamp.sec * 1_000_000 + stamp.nanosec // 1000) & 0xFFFFFFFF
+
+    def on_joints(self, m):
+        p = struct.pack("<IIBB", self.seq, self.t_us(m.header.stamp), self.state, len(m.name))
+        for i, name in enumerate(m.name):
+            sid = i + 1
+            for f, base in (("index", 1), ("middle", 3), ("ring", 5), ("thumb", 7)):
+                if name.startswith(f + "_"):
+                    sid = base + (1 if name.endswith("_2") else 0)
+            deg = math.degrees(m.position[i])
+            self.joints[name] = deg
+            spd = math.degrees(m.velocity[i]) if i < len(m.velocity) else 0.0
+            cur = m.effort[i] * 1000 if i < len(m.effort) else 0.0
+            p += struct.pack("<BBhhhhhBB", sid, 1 | 2, -1, int(round(deg / STEPS_DEG)) + 2048,
+                             int(round(spd / STEPS_DEG)), 0, int(round(cur / CURRENT_MA)), 0, 0)
+        self.q.put((4, p))
+
+    def on_wrench(self, k, m):
+        f = m.wrench.force
+        self.wrench[k] = (f.x, f.y, f.z)
+        if k == 0:                                  # one sensor frame per index wrench (same rate as the Teensy)
+            self.put_data(m.header.stamp)
+
+    def on_taxels(self, k, m):
+        self.taxels[k] = (list(m.fx), list(m.fy), list(m.fz))
+
+    def put_data(self, stamp):
+        p = struct.pack("<II", self.seq, self.t_us(stamp))
+        for k in range(2):
+            flags, res, tax = 0, (0, 0, 0), np.zeros((self.n_tax, 3), np.uint8)
+            if self.wrench[k] is not None:
+                flags |= 1
+                res = tuple(int(round(x / LSB_N)) for x in self.wrench[k])
+            t = self.taxels[k]
+            if t is not None and len(t[0]) in (85, 52):
+                if len(t[0]) != self.n_tax:
+                    self.n_tax = len(t[0])
+                    tax = np.zeros((self.n_tax, 3), np.uint8)
+                tax[:, 0] = np.array(t[0], np.int16) & 0xFF
+                tax[:, 1] = np.array(t[1], np.int16) & 0xFF
+                tax[:, 2] = np.array(t[2], np.uint8)
+                flags |= 2
+            p += bytes([flags]) + struct.pack("<hhh", *res) + tax.tobytes()
+        self.q.put((1, p))
+        self.seq += 1
+
+    def on_grip(self, m):
+        self.state, self.mode = m.state, m.mode
+        if not self.kp:
+            self.target, self.kp, self.ki = m.target, m.kp, m.ki
+        a1, a2 = self.joints.get("index_1", 0.0), self.joints.get("index_2", 0.0)
+        flex, abd = (a1 - a2) / 2, (a1 + a2) / 2           # as in the firmware (index servos)
+        v = [m.target * 100, m.force * 100, m.current, 0, 0, flex * 10, abd * 10, m.kp * 10, m.ki * 10,
+             m.force_index * 100, m.force_thumb * 100]
+        for part in ("tip", "pip"):
+            for f in FINGERS:
+                xyz = self.tips.get(f"{part}_{f}")
+                v += [x * 10 for x in xyz] if xyz else [-32768] * 3
+        v.append(m.mode)
+        self.q.put((5, struct.pack("<IIB24h", self.seq, self.t_us(m.header.stamp), m.state,
+                                   *[int(round(min(max(x, -32768), 32767))) for x in v])))
+
+    def on_tf(self, m):
+        for t in m.transforms:
+            c = t.child_frame_id
+            for f in FINGERS:
+                for part in ("tip", "pip"):
+                    if c == f"{f}_{part}":
+                        tr = t.transform.translation
+                        self.tips[f"{part}_{f}"] = (tr.x * 1000, tr.y * 1000, tr.z * 1000)
+
+    def on_diag(self, m):
+        for st in m.status:
+            if not st.name.startswith("hand_bridge"):
+                continue
+            kv = {v.key: v.value for v in st.values}
+            try:
+                vin = float(kv.get("VIN_RAW [V]", "0"))
+            except ValueError:
+                vin = 0.0
+            cnt = []
+            for key in ("sensor A (index)", "sensor B (thumb)"):
+                nums = [int(x) for x in kv.get(key, "").split() if x.isdigit()]
+                cnt += (nums + [0, 0, 0])[:3]
+            self.q.put((2, struct.pack("<HB", int(vin * 1000), 0 if kv.get("USB-C PD") == "OK" else 1)
+                        + struct.pack("<6I", *cnt)))
+
+    def on_log(self, m):
+        if m.name == "hand_bridge":
+            self.q.put((3, m.msg.encode("utf-8", "replace")))
+
+    # ---------------------------------------------------------------- viewer buttons -> services
+    def send(self, cmd):
+        c, arg = cmd[:1], cmd[1:].strip()
+        if c in (b"F", b"P", b"I"):
+            try:
+                v = float(arg)
+            except ValueError:
+                return
+            if c == b"F":
+                self.target = v
+            elif c == b"P":
+                self.kp = v
+            else:
+                self.ki = v
+            if self.state == 2:                     # gripping: change target / gains now
+                self.grip(self.mode)
+        elif c == b"g":
+            self.grip(GRIP_PINCH)
+        elif c == b"r":
+            self.call(self.cli["release"], Trigger.Request())
+        elif c == b"c":
+            self.call(self.cli["recalibrate"], Trigger.Request())
+
+    def grip(self, mode):
+        req = Grip.Request(mode=int(mode), target=float(self.target), kp=float(self.kp), ki=float(self.ki))
+        self.call(self.cli_grip, req)
+
+    def call(self, client, req):
+        if not client.service_is_ready():
+            self.q.put((0, f"ROS 2: service {client.srv_name} not available".encode()))
+            return
+        client.call_async(req)

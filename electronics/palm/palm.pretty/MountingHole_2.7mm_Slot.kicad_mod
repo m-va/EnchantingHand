@@ -1,0 +1,7 @@
+(footprint "MountingHole_2.7mm_Slot" (version 20240108) (generator "gen_palm") (layer "F.Cu")
+  (descr "M2.5 slotted mounting hole, centres 2.34 mm apart (AmazingHand original / Enhanced)") (attr exclude_from_pos_files exclude_from_bom)
+  (property "Reference" "REF**" (at 0 -2.8 0) (layer "F.SilkS") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "M2.5 slot" (at 0 2.8 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (pad "" np_thru_hole oval (at 0 0) (size 5.038 2.7) (drill oval 5.038 2.7) (layers "*.Cu" "*.Mask"))
+  (fp_rect (start -2.7688669727560953 -1.6) (end 2.7688669727560953 1.6) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+)
