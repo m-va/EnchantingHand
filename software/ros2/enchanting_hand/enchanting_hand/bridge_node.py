@@ -5,9 +5,10 @@ Teensy); only this node's side towards other nodes uses ROS 2.
 Publishes
   /hand/joint_states          sensor_msgs/JointState     8 servos: angle from MiddlePos [rad], speed [rad/s],
                                                          effort = motor current [A]
-  /hand/index/wrench          geometry_msgs/WrenchStamped resultant force of the index sensor (A) [N]
-  /hand/thumb/wrench          geometry_msgs/WrenchStamped resultant force of the thumb sensor (B) [N]
-  /hand/index/taxels          enchanting_hand_msgs/Taxels raw taxel values (index), /hand/thumb/taxels (thumb)
+  /hand/<sensor>/wrench       geometry_msgs/WrenchStamped resultant force of each sensor in use [N]
+  /hand/<sensor>/taxels       enchanting_hand_msgs/Taxels raw taxel values (85 on GEN4, 52 on GEN3)
+                              <sensor> = sensor_names: index (A, J1), thumb (B, J2), middle (C, J15),
+                              ring (D, J16); C and D need the palm board v0.7 and SENSOR_GEN in hand_firmware
   /hand/grip_state            enchanting_hand_msgs/GripState
   /diagnostics                diagnostic_msgs/DiagnosticArray  input voltage, PD, sensor error counters (1 Hz)
   /tf                         index_tip, index_pip in index_base; thumb_tip, thumb_pip in thumb_base
@@ -18,11 +19,12 @@ Subscribes
 Services
   /hand/grip                  enchanting_hand_msgs/Grip   start a grip / change target and gains (HLS3606M)
   /hand/release               std_srvs/Trigger
-  /hand/recalibrate           std_srvs/Trigger            zero both sensors (only while idle, nothing touching)
+  /hand/recalibrate           std_srvs/Trigger            zero the sensors (only while idle, nothing touching)
   /hand/torque                std_srvs/SetBool            torque on / off for all 8 servos
 Parameters
   port ("" = find the Teensy, "fake" = simulated hand), middle_pos (8 x deg, the same as the sketch's
-  MiddlePos), joint_names, default_speed [rad/s], publish_taxels
+  MiddlePos), joint_names, sensor_names (4 names for sensors A-D: topic and frame names),
+  default_speed [rad/s], publish_taxels
 
 SPDX-License-Identifier: MIT
 """
@@ -46,9 +48,10 @@ from enchanting_hand_msgs.srv import Grip
 
 # shared, ROS-free modules (protocol, simulator, kinematics), installed with this package
 sys.path.insert(0, os.path.join(get_package_share_directory("enchanting_hand"), "handlib"))
-from hand_protocol import HandClient, N_SERVOS  # noqa: E402
+from hand_protocol import HandClient, N_SERVOS, NAMES, MAX_SENSORS  # noqa: E402
 
 JOINTS = ["index_1", "index_2", "middle_1", "middle_2", "ring_1", "ring_2", "thumb_1", "thumb_2"]
+SENSORS = ["index", "thumb", "middle", "ring"]      # sensors A (J1), B (J2), C (J15), D (J16)
 
 
 class HandBridge(Node):
@@ -57,18 +60,23 @@ class HandBridge(Node):
         self.declare_parameter("port", "")
         self.declare_parameter("middle_pos", [0.0] * N_SERVOS)
         self.declare_parameter("joint_names", JOINTS)
+        self.declare_parameter("sensor_names", SENSORS)
         self.declare_parameter("default_speed", 3.0)
         self.declare_parameter("publish_taxels", True)
         self.middle = list(self.get_parameter("middle_pos").value)
         self.names = list(self.get_parameter("joint_names").value)
         self.default_speed = float(self.get_parameter("default_speed").value)
         self.publish_taxels = bool(self.get_parameter("publish_taxels").value)
+        self.sensor_names = list(self.get_parameter("sensor_names").value)
         if len(self.middle) != N_SERVOS or len(self.names) != N_SERVOS:
             raise ValueError("middle_pos and joint_names need 8 entries")
+        if len(self.sensor_names) != MAX_SENSORS:
+            raise ValueError("sensor_names needs 4 entries (sensors A, B, C, D)")
+        self.gens = []                            # generation per sensor in the last data frame (0 = not used)
 
         self.pub_joints = self.create_publisher(JointState, "/hand/joint_states", 10)
-        self.pub_wrench = [self.create_publisher(WrenchStamped, f"/hand/{f}/wrench", 10) for f in ("index", "thumb")]
-        self.pub_taxels = [self.create_publisher(Taxels, f"/hand/{f}/taxels", 10) for f in ("index", "thumb")]
+        self.pub_wrench = [self.create_publisher(WrenchStamped, f"/hand/{f}/wrench", 10) for f in self.sensor_names]
+        self.pub_taxels = [self.create_publisher(Taxels, f"/hand/{f}/taxels", 10) for f in self.sensor_names]
         self.pub_grip = self.create_publisher(GripState, "/hand/grip_state", 10)
         self.pub_diag = self.create_publisher(DiagnosticArray, "/diagnostics", 10)
         self.tf = TransformBroadcaster(self)
@@ -119,7 +127,10 @@ class HandBridge(Node):
     def publish_sensors(self, v):
         _, _, sensors = v
         now = self.stamp()
-        for k, (finger, s) in enumerate(zip(("index", "thumb"), sensors)):
+        self.gens = [s["gen"] for s in sensors]
+        for k, (finger, s) in enumerate(zip(self.sensor_names, sensors)):
+            if not s["gen"]:
+                continue
             if s["res_ok"]:
                 w = WrenchStamped()
                 w.header.stamp = now
@@ -164,13 +175,17 @@ class HandBridge(Node):
     def publish_diag(self, v):
         vin, pd, cnt = v
         st = DiagnosticStatus(name="hand_bridge: palm board", hardware_id="EnchantingHand")
-        bad = any(c[1] or c[2] for c in cnt)
+        used = [k < len(self.gens) and self.gens[k] for k in range(len(cnt))] if self.gens else [True] * len(cnt)
+        bad = any((c[1] or c[2]) for c, u in zip(cnt, used) if u)
         st.level = DiagnosticStatus.WARN if bad else DiagnosticStatus.OK
         st.message = "sensor errors" if bad else "OK"
         st.values = [KeyValue(key="VIN_RAW [V]", value=f"{vin:.2f}"),
                      KeyValue(key="USB-C PD", value="OK" if pd == 0 else "none")]
-        for name, c in zip(("sensor A (index)", "sensor B (thumb)"), cnt):
-            st.values.append(KeyValue(key=name, value=f"ok {c[0]} crc_err {c[1]} no_response {c[2]}"))
+        for k, (c, u) in enumerate(zip(cnt, used)):
+            if u:
+                name = f"sensor {NAMES[k]} ({self.sensor_names[k]})"
+                gen = f"GEN{self.gens[k]} " if k < len(self.gens) else ""
+                st.values.append(KeyValue(key=name, value=f"{gen}ok {c[0]} crc_err {c[1]} no_response {c[2]}"))
         a = DiagnosticArray()
         a.header.stamp = self.stamp()
         a.status = [st]

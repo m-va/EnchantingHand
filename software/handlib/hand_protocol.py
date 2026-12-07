@@ -4,8 +4,10 @@ Used by the PC viewer (tools/paxini_viewer), the ROS 2 bridge node and hand_simp
 
 Frames, both directions: 0xA5 0x5A | type u8 | len u16 LE | payload | CRC8 over type..payload (Paxini CRC table).
 Teensy -> PC (after the PC sends b"B"):
-  1 data     every 12 ms   seq u32, t_us u32, per sensor (A, B): flags u8, Fx Fy Fz int16 (0.05 N), taxels
-  2 status   every 1 s     VIN mV u16, PD_PG u8, per sensor ok / crc_err / no_response u32
+  6 data     every 12 ms   seq u32, t_us u32, n u8, per sensor (A, B, C, D): gen u8 (4, 3, 0 = not used),
+                           flags u8, Fx Fy Fz int16 (0.05 N), taxels (85 on GEN4, 52 on GEN3, none if gen 0)
+  1 data     (older sketches) as 6 but always sensors A and B of one generation, no n / gen bytes
+  2 status   every 1 s     VIN mV u16, PD_PG u8, per sensor ok / crc_err / no_response u32 (2 or 4 sensors)
   3 text                   ASCII message
   4 servo    every 12 ms   seq, t_us, phase u8, n u8, per servo: id, flags, goal, pos, speed, load, current, V, temp
   5 grip     every 12 ms   seq, t_us, state u8, int16 values (see decode_grip)
@@ -28,7 +30,8 @@ import serial.tools.list_ports
 GEN_TAXELS = {4: 85, 3: 52}      # DP-S2015-Elite taxel count per sensor generation
 LSB_N = 0.05                     # resultant force in the stream: 0.05 N per LSB (the sketch converts GEN3)
 TEENSY_VID = 0x16C0
-NAMES = ("A", "B")
+NAMES = ("A", "B", "C", "D")      # J1, J2, J15, J16 (C and D: palm board v0.7)
+MAX_SENSORS = 4
 STEPS_DEG = 360.0 / 4096.0       # STS3032 position / speed units
 CURRENT_MA = 6.5                 # mA per LSB of present_current (STS3215 value, not checked on STS3032)
 PHASES = ("stop", "close", "open", "torque off")
@@ -68,7 +71,7 @@ def make_frame(ftype, payload):
 class FrameParser:
     """Byte stream -> (type, payload) frames. Text before the first frame (the sketch's banner) is kept."""
 
-    def __init__(self, types=(1, 2, 3, 4, 5)):
+    def __init__(self, types=(1, 2, 3, 4, 5, 6)):
         """types: frame types accepted (the Teensy side of a simulator passes the command types)."""
         self.types = set(types)
         self.buf = bytearray()
@@ -123,30 +126,82 @@ def sensor_block(n_tax):
 
 
 def taxels_in_frame(length):
-    """Taxel count of a data frame from its length, or None if it is neither GEN4 nor GEN3."""
+    """Taxel count of a type 1 data frame from its length, or None if it is neither GEN4 nor GEN3."""
     for n in GEN_TAXELS.values():
         if length == 8 + 2 * sensor_block(n):
             return n
     return None
 
 
-def decode_data(p, n_tax):
-    SENSOR_BLOCK = sensor_block(n_tax)
+def _sensor(p, o, gen):
+    """One sensor block at offset o -> (dict, next offset)."""
+    n_tax = GEN_TAXELS.get(gen, 0)
+    flags = p[o]
+    res = np.array(struct.unpack_from("<hhh", p, o + 1), float) * LSB_N
+    tax = np.frombuffer(p, np.uint8, n_tax * 3, o + 7).reshape(n_tax, 3).astype(int)
+    tax[:, :2] = np.where(tax[:, :2] > 127, tax[:, :2] - 256, tax[:, :2])   # Fx, Fy are int8
+    return dict(gen=gen, n_tax=n_tax, res_ok=bool(flags & 1), arr_ok=bool(flags & 2), res=res, tax=tax),         o + sensor_block(n_tax)
+
+
+def decode_data(p, n_tax=None):
+    """Data frame payload -> (seq, t_us, [sensor dicts]). Type 6 (any mix of GEN4 / GEN3, up to 4 sensors) or,
+    with n_tax given, type 1 (two sensors, n_tax taxels each). Sensor dict: gen (4, 3, 0 = not used), n_tax,
+    res_ok, arr_ok, res (Fx Fy Fz [N]), tax (n_tax x 3: Fx, Fy int8, Fz 0..255)."""
     seq, t_us = struct.unpack_from("<II", p, 0)
     sens = []
-    for k in range(2):
-        o = 8 + k * SENSOR_BLOCK
-        flags = p[o]
-        res = np.array(struct.unpack_from("<hhh", p, o + 1), float) * LSB_N
-        tax = np.frombuffer(p, np.uint8, n_tax * 3, o + 7).reshape(n_tax, 3).astype(int)
-        tax[:, :2] = np.where(tax[:, :2] > 127, tax[:, :2] - 256, tax[:, :2])   # Fx, Fy are int8
-        sens.append(dict(res_ok=bool(flags & 1), arr_ok=bool(flags & 2), res=res, tax=tax))
+    if n_tax is not None:                                       # type 1
+        gen = next(g for g, n in GEN_TAXELS.items() if n == n_tax)
+        o = 8
+        for _ in range(2):
+            s, o = _sensor(p, o, gen)
+            sens.append(s)
+        return seq, t_us, sens
+    o = 9
+    for _ in range(p[8]):
+        gen = p[o]
+        if gen not in GEN_TAXELS:
+            gen = 0
+        s, o = _sensor(p, o + 1, gen)
+        sens.append(s)
+    if o != len(p):
+        raise struct.error("data frame length does not match its sensor generations")
     return seq, t_us, sens
+
+
+def decode_data_frame(ftype, p):
+    """Type 1 or 6 data frame -> (seq, t_us, sensors), or None if it is not a valid data frame."""
+    try:
+        if ftype == 6:
+            return decode_data(p)
+        if ftype == 1:
+            n = taxels_in_frame(len(p))
+            return decode_data(p, n) if n else None
+    except (struct.error, ValueError, IndexError):
+        return None
+    return None
+
+
+def encode_data(seq, t_us, sensors):
+    """Type 6 payload (for simulators and the ROS 2 viewer input). sensors: list of dicts with gen, res_ok,
+    arr_ok, res (N) and tax (n x 3 ints, Fx Fy may be negative); gen 0 = not used."""
+    p = struct.pack("<IIB", seq & 0xFFFFFFFF, t_us & 0xFFFFFFFF, len(sensors))
+    for s in sensors:
+        gen = s.get("gen", 0)
+        n_tax = GEN_TAXELS.get(gen, 0)
+        res = [int(round(min(max(x / LSB_N, -32768), 32767))) for x in s.get("res", (0, 0, 0))]             if s.get("res_ok") else [0, 0, 0]
+        tax = np.zeros((n_tax, 3), np.uint8)
+        if s.get("arr_ok") and n_tax:
+            t = np.asarray(s["tax"], int)
+            if t.shape == (n_tax, 3):
+                tax = (t & 0xFF).astype(np.uint8)
+        flags = (1 if s.get("res_ok") else 0) | (2 if s.get("arr_ok") and n_tax else 0)
+        p += bytes([gen, flags]) + struct.pack("<hhh", *res) + tax.tobytes()
+    return p
 
 
 def decode_status(p):
     mv, pg_ = struct.unpack_from("<HB", p, 0)
-    cnt = [struct.unpack_from("<III", p, 3 + 12 * k) for k in range(2)]
+    cnt = [struct.unpack_from("<III", p, 3 + 12 * k) for k in range((len(p) - 3) // 12)]
     return mv / 1000.0, pg_, cnt
 
 
@@ -234,7 +289,7 @@ def cmd_release():
 
 
 def cmd_recalibrate():
-    """Zero both Paxini sensors (only while nothing touches them; hand_firmware accepts it only when idle)."""
+    """Zero all Paxini sensors (only while nothing touches them; hand_firmware accepts it only when idle)."""
     return make_frame(CMD_RECALIBRATE, b"")
 
 
@@ -336,13 +391,12 @@ class HandClient:
         hand.servos, hand.sensors, hand.grip, hand.status   # latest decoded frames (None until received)
 
     on_update(kind, value) is called from the reading thread for every decoded frame:
-    kind = "data" (seq, t_us, sensors), "servo" (seq, t_us, phase, servos), "grip" (dict), "status", "text".
+    kind = "data" (seq, t_us, sensors: one dict per sensor A, B, (C, D), see decode_data), "servo" (seq, t_us, phase, servos), "grip" (dict), "status", "text".
     """
 
     def __init__(self, port=None, on_update=None):
         self.on_update = on_update or (lambda kind, value: None)
         self.servos = self.sensors = self.grip = self.status = None
-        self.n_tax = None
         if port == "fake":
             import types
             from hand_sim import FakeHand
@@ -360,12 +414,11 @@ class HandClient:
     def _frame(self, f):
         ftype, p = f
         try:
-            if ftype == 1:
-                n = taxels_in_frame(len(p))
-                if n is None:
+            if ftype in (1, 6):
+                d = decode_data_frame(ftype, p)
+                if d is None:
                     return
-                self.n_tax = n
-                self.sensors = decode_data(p, n)
+                self.sensors = d
                 self.on_update("data", self.sensors)
             elif ftype == 4:
                 self.servos = decode_servo(p)

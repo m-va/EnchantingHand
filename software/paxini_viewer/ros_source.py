@@ -24,22 +24,23 @@ from tf2_msgs.msg import TFMessage
 from enchanting_hand_msgs.msg import GripState, Taxels
 from enchanting_hand_msgs.srv import Grip
 
-from hand_protocol import LSB_N, STEPS_DEG, CURRENT_MA, N_SERVOS, GRIP_PINCH
+from hand_protocol import STEPS_DEG, CURRENT_MA, GRIP_PINCH, NAMES, GEN_TAXELS, encode_data
 
-FINGERS = ("index", "thumb")
+FINGERS = ("index", "thumb")                        # fingertip positions (TF)
+SENSORS = ("index", "thumb", "middle", "ring")      # sensors A-D, the bridge's default sensor_names
 
 
 class RosSource(threading.Thread):
     """Same interface as the viewer's other sources: start(), send(bytes), close(), .port, .parser.bad."""
 
-    def __init__(self, q, n_tax=85):
+    def __init__(self, q):
         super().__init__(daemon=True)
-        self.q, self.n_tax = q, n_tax
+        self.q = q
         self.port = "ROS 2"
         self.parser = type("P", (), {"bad": 0})()
         self.seq = 0
-        self.wrench = [None, None]                  # latest (Fx, Fy, Fz) per finger
-        self.taxels = [None, None]
+        self.wrench = [None] * len(SENSORS)          # latest (Fx, Fy, Fz) per sensor
+        self.taxels = [None] * len(SENSORS)
         self.tips = {}                              # e.g. "tip_index" -> (x, y, z) mm
         self.joints = {}                            # joint name -> angle [deg from MiddlePos]
         self.target, self.kp, self.ki, self.state, self.mode = 1.0, 0.0, 0.0, 0, GRIP_PINCH
@@ -48,7 +49,7 @@ class RosSource(threading.Thread):
         self.node = Node("hand_viewer")
         n = self.node
         n.create_subscription(JointState, "/hand/joint_states", self.on_joints, 10)
-        for k, f in enumerate(FINGERS):
+        for k, f in enumerate(SENSORS):
             n.create_subscription(WrenchStamped, f"/hand/{f}/wrench", lambda m, k=k: self.on_wrench(k, m), 10)
             n.create_subscription(Taxels, f"/hand/{f}/taxels", lambda m, k=k: self.on_taxels(k, m), 10)
         n.create_subscription(GripState, "/hand/grip_state", self.on_grip, 10)
@@ -93,30 +94,24 @@ class RosSource(threading.Thread):
     def on_wrench(self, k, m):
         f = m.wrench.force
         self.wrench[k] = (f.x, f.y, f.z)
-        if k == 0:                                  # one sensor frame per index wrench (same rate as the Teensy)
+        first = next(i for i, w in enumerate(self.wrench) if w is not None)
+        if k == first:                              # one sensor frame per wrench of the first sensor (Teensy rate)
             self.put_data(m.header.stamp)
 
     def on_taxels(self, k, m):
         self.taxels[k] = (list(m.fx), list(m.fy), list(m.fz))
 
     def put_data(self, stamp):
-        p = struct.pack("<II", self.seq, self.t_us(stamp))
-        for k in range(2):
-            flags, res, tax = 0, (0, 0, 0), np.zeros((self.n_tax, 3), np.uint8)
-            if self.wrench[k] is not None:
-                flags |= 1
-                res = tuple(int(round(x / LSB_N)) for x in self.wrench[k])
-            t = self.taxels[k]
-            if t is not None and len(t[0]) in (85, 52):
-                if len(t[0]) != self.n_tax:
-                    self.n_tax = len(t[0])
-                    tax = np.zeros((self.n_tax, 3), np.uint8)
-                tax[:, 0] = np.array(t[0], np.int16) & 0xFF
-                tax[:, 1] = np.array(t[1], np.int16) & 0xFF
-                tax[:, 2] = np.array(t[2], np.uint8)
-                flags |= 2
-            p += bytes([flags]) + struct.pack("<hhh", *res) + tax.tobytes()
-        self.q.put((1, p))
+        sens = []
+        for w, t in zip(self.wrench, self.taxels):   # the taxel count tells the generation (GEN4 without taxels)
+            gen = next((g for g, n in GEN_TAXELS.items() if t is not None and len(t[0]) == n), 4)
+            if w is None and t is None:
+                gen = 0                             # nothing published for this sensor: not in use
+            s = dict(gen=gen, res_ok=w is not None, res=w or (0, 0, 0), arr_ok=t is not None and gen != 0)
+            if s["arr_ok"]:
+                s["tax"] = np.column_stack([np.array(t[0], int), np.array(t[1], int), np.array(t[2], int)])
+            sens.append(s)
+        self.q.put((6, encode_data(self.seq, self.t_us(stamp), sens)))
         self.seq += 1
 
     def on_grip(self, m):
@@ -154,11 +149,11 @@ class RosSource(threading.Thread):
             except ValueError:
                 vin = 0.0
             cnt = []
-            for key in ("sensor A (index)", "sensor B (thumb)"):
-                nums = [int(x) for x in kv.get(key, "").split() if x.isdigit()]
+            for name, f in zip(NAMES, SENSORS):
+                nums = [int(x) for x in kv.get(f"sensor {name} ({f})", "").split() if x.isdigit()]
                 cnt += (nums + [0, 0, 0])[:3]
             self.q.put((2, struct.pack("<HB", int(vin * 1000), 0 if kv.get("USB-C PD") == "OK" else 1)
-                        + struct.pack("<6I", *cnt)))
+                        + struct.pack(f"<{len(cnt)}I", *cnt)))
 
     def on_log(self, m):
         if m.name == "hand_bridge":

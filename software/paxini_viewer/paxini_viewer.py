@@ -1,7 +1,7 @@
 """PC viewer for the Paxini PX6AX GEN4 / GEN3 sensors (DP-S2015-Elite) on the palm board (Teensy 4.0).
 
 Talks to firmware/paxini_test/paxini_test.ino: sends 'B' to switch it to the binary stream,
-then shows for sensor A and B
+then shows for each sensor (A, B; C and D on the palm board v0.7, up to 4 sensors)
   - the taxel map (85 on GEN4, 52 on GEN3; top view, colour = taxel Fz, line = taxel Fx/Fy)
   - the resultant force Fx/Fy/Fz in N and its last 10 s
 and can re-calibrate the sensors and record everything to CSV.
@@ -22,20 +22,21 @@ With firmware/hand_firmware (8 servos, grip and pinch on command) it shows all o
 
     python paxini_viewer.py                      # Teensy auto-detect
     python paxini_viewer.py --port COM5
-    python paxini_viewer.py --demo               # no hardware (--demo --gen 3 for a GEN3 layout)
+    python paxini_viewer.py --demo               # no hardware, 4 GEN4 sensors
+    python paxini_viewer.py --demo --gen 4,4,3,0 # GEN4 on A and B, GEN3 on C, nothing on D
     python paxini_viewer.py --taxels "<bundle>/PX6AX-GEN4-DP-S2015-Elite.xlsx"
 
-GEN4 or GEN3 is detected from the stream (the sketch's PAXINI_GEN decides what it sends).
+The stream tells which sensors are used and their generation (GEN4 or GEN3, may be mixed; the sketch's
+SENSOR_GEN setting decides); a panel is shown for each sensor in use.
 The taxel positions come from Paxini's product bundle (Coordinates of Taxels); copy that xlsx next to this
-script or pass it with --taxels. Without it, or if its taxel count does not match the sensor, the taxels are
-drawn on a plain grid in index order.
+script or pass it with --taxels (once per generation, e.g. --taxels gen4.xlsx --taxels gen3.xlsx). Without
+it, or if its taxel count does not match the sensor, the taxels are drawn on a plain grid in index order.
 """
 import argparse
 import csv
 import importlib.util
 import math
 import queue
-import struct
 import sys
 import threading
 import time
@@ -50,9 +51,9 @@ from pyqtgraph.Qt import QtCore, QtWidgets
 HERE = Path(__file__).resolve().parent
 # shared modules (protocol, simulator, finger kinematics): ../handlib
 sys.path.insert(0, str(HERE.parent / "handlib"))
-from hand_protocol import (GEN_TAXELS, LSB_N, TEENSY_VID, NAMES, STEPS_DEG, CURRENT_MA, PHASES,  # noqa: E402
-                           GRIP_STATES, TIP_KEYS, FrameParser, SerialLink, find_teensy, taxels_in_frame,
-                           decode_data, decode_status, decode_servo, decode_grip)
+from hand_protocol import (GEN_TAXELS, TEENSY_VID, NAMES, CURRENT_MA, PHASES,  # noqa: E402
+                           GRIP_STATES, TIP_KEYS, SerialLink, find_teensy, decode_data_frame,
+                           decode_status, decode_servo, decode_grip)
 from hand_sim import DemoSource, GripDemo, PinchDemo, FakeHand  # noqa: E402
 
 GRIP_CSV = ("target_N", "force_N", "iflex_mA", "i1_mA", "i2_mA", "flex_deg", "abd_deg", "kp", "ki",
@@ -94,24 +95,31 @@ def read_taxel_xlsx(path):
     return np.array([[float(r[head[a]]) for a in "XYZ"] for r in rows[1:] if head["X"] in r])
 
 
-def load_taxels(n_tax, path=None):
-    """Taxel positions [mm] in array order for a sensor with n_tax taxels, and a note on where they came from.
+def read_taxel_file(c):
+    return read_taxel_xlsx(c) if c.suffix.lower() == ".xlsx" else np.loadtxt(c, delimiter=",", skiprows=1)[:, 1:4]
+
+
+def load_taxels(gen, paths=()):
+    """Taxel positions [mm] in array order for a GEN4 / GEN3 sensor, and a note on where they came from.
     The coordinates are Paxini's data and are not redistributed here: pass the bundle's xlsx with --taxels or
-    copy it next to this script. Without a matching table a plain grid is shown."""
-    gen = next(g for g, n in GEN_TAXELS.items() if n == n_tax)
+    copy it next to this script. paths: files given with --taxels; the one with the right taxel count is used.
+    Without a matching table a plain grid is shown."""
+    n_tax = GEN_TAXELS[gen]
     name = TAXEL_FILES[gen]
-    cands = [Path(path)] if path else [HERE / name, Path.cwd() / name]
-    for c in cands:
-        if c.exists():
-            xyz = read_taxel_xlsx(c) if c.suffix.lower() == ".xlsx" else np.loadtxt(c, delimiter=",", skiprows=1)[:, 1:4]
-            if len(xyz) == n_tax:
-                return xyz, f"GEN{gen}, {c}"
-            note = f"GEN{gen}: {c} has {len(xyz)} taxels, not {n_tax} -> plain grid in index order"
-            break
-    else:
-        if path:
-            raise SystemExit(f"taxel file not found: {path}")
-        note = f"GEN{gen}: {name} not found -> plain grid in index order (use --taxels <path>)"
+    note = None
+    for c in [Path(x) for x in paths] + [HERE / name, Path.cwd() / name]:
+        if not c.exists():
+            continue
+        try:
+            xyz = read_taxel_file(c)
+        except (OSError, ValueError, KeyError, IndexError) as e:
+            note = note or f"GEN{gen}: cannot read {c} ({e})"
+            continue
+        if len(xyz) == n_tax:
+            return xyz, f"GEN{gen}, {c}"
+        note = note or f"GEN{gen}: {c} has {len(xyz)} taxels, not {n_tax}"
+    note = (note + " -> plain grid in index order") if note else \
+        f"GEN{gen}: {name} not found -> plain grid in index order (use --taxels <path>)"
     cols = 9 if n_tax > 60 else 7      # fallback grid, NOT the real layout
     i = np.arange(n_tax)
     return np.column_stack([(i % cols - cols // 2) * 1.8, (i // cols) * 2.0, np.zeros(n_tax)]), note
@@ -120,9 +128,10 @@ def load_taxels(n_tax, path=None):
 class SensorPanel(QtWidgets.QWidget):
     HIST = 10.0  # seconds
 
-    def __init__(self, name, xyz):
+    def __init__(self, name, xyz, gen):
         super().__init__()
         self.name = name
+        self.gen = gen
         lay = QtWidgets.QVBoxLayout(self)
         lay.setContentsMargins(4, 4, 4, 4)
         self.title = QtWidgets.QLabel()
@@ -160,7 +169,8 @@ class SensorPanel(QtWidgets.QWidget):
         self.t, self.f = [], []
         self.set_title(None, False)
 
-    def set_layout(self, xyz):
+    def set_layout(self, xyz, gen=None):
+        self.gen = gen or self.gen
         self.xy = xyz[:, :2]
         self.last = None
         self.scatter.setData(pos=self.xy, size=14, pen=pg.mkPen(80, 80, 80))
@@ -181,11 +191,12 @@ class SensorPanel(QtWidgets.QWidget):
             t.setVisible(on)
 
     def set_title(self, res, ok):
+        name = f"{self.name} (GEN{self.gen})"
         if res is None or not ok:
-            self.title.setText(f"Sensor {self.name}:  ---  (no data)")
+            self.title.setText(f"Sensor {name}:  ---  (no data)")
             self.title.setStyleSheet("font-size: 15px; font-weight: bold; color: #e66;")
         else:
-            self.title.setText(f"Sensor {self.name}:  Fx {res[0]:+6.2f}  Fy {res[1]:+6.2f}  Fz {res[2]:+6.2f}  N")
+            self.title.setText(f"Sensor {name}:  Fx {res[0]:+5.2f}  Fy {res[1]:+5.2f}  Fz {res[2]:+5.2f} N")
             self.title.setStyleSheet("font-size: 15px; font-weight: bold;")
 
     def add(self, t, s):
@@ -436,9 +447,11 @@ class Main(QtWidgets.QMainWindow):
         super().__init__()
         self.setWindowTitle("Paxini PX6AX GEN4 / GEN3 viewer (Teensy palm board)")
         self.resize(1250, 850)
-        self.taxel_arg = args.taxels
-        self.n_tax = GEN_TAXELS[args.gen]
-        self.xyz, taxel_src = load_taxels(self.n_tax, args.taxels)
+        self.taxel_paths = args.taxels or []
+        self.layouts = {}            # generation -> taxel positions
+        self.demo_gens = args.gen
+        self.gens = None             # generation per sensor in the stream (0 = not used); None = no data yet
+        self.early = []              # messages before the log widget exists
         self.q = queue.Queue()
         self.src = None
         self.rec = None
@@ -498,9 +511,11 @@ class Main(QtWidgets.QMainWindow):
         top = QtWidgets.QWidget()
         h = QtWidgets.QHBoxLayout(top)
         h.setContentsMargins(0, 0, 0, 0)
-        self.panels = [SensorPanel(n, self.xyz) for n in NAMES]
-        for p in self.panels:
+        g0 = next((g for g in args.gen if g), 4)
+        self.panels = [SensorPanel(n, self.layout(g0), g0) for n in NAMES]
+        for k, p in enumerate(self.panels):
             h.addWidget(p)
+            p.setVisible(k < 2)                    # until the stream says which sensors are used
         self.split.addWidget(top)
         self.servoPanel = ServoPanel()
         self.servoPanel.setVisible(False)          # shown when the sketch sends servo frames
@@ -512,12 +527,13 @@ class Main(QtWidgets.QMainWindow):
         self.log.setReadOnly(True)
         self.log.setMaximumHeight(90)
         v.addWidget(self.log)
+        for line in self.early:
+            self.log.appendPlainText(line)
         self.status = QtWidgets.QLabel()
         self.statusBar().addWidget(self.status)
         self.power = "power: ?"
         self.counters = ""
 
-        self.msg(f"taxel layout: {taxel_src}")
         self.refresh_ports()
         if getattr(args, "ros", False):
             i = self.portBox.findData("ros")
@@ -566,10 +582,15 @@ class Main(QtWidgets.QMainWindow):
         try:
             if port == "ros":
                 from ros_source import RosSource
-                self.src = RosSource(self.q, self.n_tax)
+                self.src = RosSource(self.q)
             elif port == "demo":
-                demo = {"grip": GripDemo, "pinch": PinchDemo, "hand": FakeHand}.get(self.demo_kind, DemoSource)
-                self.src = demo(self.q, self.xyz)
+                gens = (self.demo_gens * 4)[:4] if len(self.demo_gens) == 1 else self.demo_gens
+                layouts = {g: self.layout(g) for g in set(gens) if g}
+                if self.demo_kind in ("grip", "pinch"):        # these sketches send sensors A and B (type 1)
+                    g = next((g for g in gens if g), 4)
+                    self.src = {"grip": GripDemo, "pinch": PinchDemo}[self.demo_kind](self.q, {g: self.layout(g)})
+                else:                                         # paxini_test / hand_firmware: up to 4, mixed
+                    self.src = (FakeHand if self.demo_kind == "hand" else DemoSource)(self.q, layouts, gens)
             else:
                 self.src = SerialSource(port, self.q)   # reconnects by itself after an upload / unplug
         except (serial.SerialException, ImportError) as e:
@@ -586,22 +607,37 @@ class Main(QtWidgets.QMainWindow):
             if cmd == b"c":
                 self.msg("recalibrating... keep the sensors untouched")
 
-    def set_taxel_count(self, n_tax):
-        """The stream switched between GEN4 (85 taxels) and GEN3 (52): reload the layout."""
-        self.n_tax = n_tax
-        try:
-            self.xyz, src = load_taxels(n_tax, self.taxel_arg)
-        except SystemExit as e:
-            self.xyz, src = load_taxels(n_tax)
-            src = f"{e}; {src}"
-        for p in self.panels:
-            p.set_layout(self.xyz)
+    def layout(self, gen):
+        """Taxel positions of a generation (loaded once, the source is logged)."""
+        if gen not in self.layouts:
+            self.layouts[gen], src = load_taxels(gen, self.taxel_paths)
+            self.msg(f"taxel layout: {src}")
+        return self.layouts[gen]
+
+    def set_sensors(self, gens):
+        """The stream's sensors (generation per sensor, 0 = not used) changed: panels, layouts, CSV."""
+        self.gens = gens
+        for k, p in enumerate(self.panels):
+            g = gens[k] if k < len(gens) else 0
+            p.setVisible(bool(g))
+            if g and (g != p.gen or len(p.xy) != GEN_TAXELS[g]):
+                p.set_layout(self.layout(g), g)
+        n = sum(1 for g in gens if g)
+        if n > 2:                                      # wider window for 3-4 sensors (within the screen)
+            avail = self.screen().availableGeometry().width() if self.screen() else 1600
+            self.resize(min(max(self.width(), 420 * n), avail), self.height())
         if self.rec:
-            self.recBtn.setChecked(False)     # the CSV columns depend on the taxel count
-        self.msg(f"sensor sends {n_tax} taxels -> taxel layout: {src}")
+            self.recBtn.setChecked(False)              # the CSV columns depend on the sensors
+            self.msg("sensors changed: recording stopped")
+        used = ", ".join(f"{NAMES[k]} GEN{g}" for k, g in enumerate(gens) if g) or "none"
+        self.msg(f"sensors in the stream: {used}")
 
     def msg(self, s):
-        self.log.appendPlainText(time.strftime("%H:%M:%S  ") + s)
+        line = time.strftime("%H:%M:%S  ") + s
+        if hasattr(self, "log"):
+            self.log.appendPlainText(line)
+        else:                                          # before the log widget exists
+            self.early.append(line)
 
     # ---- recording
     def toggle_rec(self, on):
@@ -612,9 +648,12 @@ class Main(QtWidgets.QMainWindow):
             f = open(path, "w", newline="")
             wr = csv.writer(f)
             head = ["pc_time", "seq", "t_us"]
-            for n in NAMES:
+            gens = self.gens or (4, 4)
+            for n, g in zip(NAMES, gens):       # sensors in use only; the taxel count follows the generation
+                if not g:
+                    continue
                 head += [f"{n}_ok", f"{n}_Fx_N", f"{n}_Fy_N", f"{n}_Fz_N"]
-                head += [f"{n}_t{i + 1}_{a}" for i in range(self.n_tax) for a in ("fx", "fy", "fz")]
+                head += [f"{n}_t{i + 1}_{a}" for i in range(GEN_TAXELS[g]) for a in ("fx", "fy", "fz")]
             head += ["servo_seq", "phase"]                 # empty unless the sketch is finger_monitor
             for k in range(1, N_SERVO_CSV + 1):
                 head += [f"S{k}_id"] + [f"S{k}_{c}" for c in SERVO_CSV]
@@ -637,11 +676,12 @@ class Main(QtWidgets.QMainWindow):
                 ftype, p = self.q.get_nowait()
             except queue.Empty:
                 break
-            n_tax = taxels_in_frame(len(p)) if ftype == 1 else None
-            if n_tax:
-                if n_tax != self.n_tax:
-                    self.set_taxel_count(n_tax)
-                seq, t_us, sens = decode_data(p, n_tax)
+            d = decode_data_frame(ftype, p) if ftype in (1, 6) else None
+            if d:
+                seq, t_us, sens = d
+                gens = tuple(s["gen"] for s in sens)
+                if gens != self.gens:
+                    self.set_sensors(gens)
                 if self.last_seq is not None and seq != self.last_seq + 1:
                     self.lost += (seq - self.last_seq - 1) & 0xFFFFFFFF
                 self.last_seq = seq
@@ -654,6 +694,8 @@ class Main(QtWidgets.QMainWindow):
                 if self.rec:
                     row = [f"{time.time():.4f}", seq, t_us]
                     for s in sens:
+                        if not s["gen"]:
+                            continue
                         row += [int(s["res_ok"] and s["arr_ok"])] + [f"{x:.2f}" for x in s["res"]]
                         row += s["tax"].ravel().tolist()
                     row += self.servo_cols(seq)
@@ -684,7 +726,9 @@ class Main(QtWidgets.QMainWindow):
             elif ftype == 2:
                 vin, pg_, cnt = decode_status(p)
                 self.power = f"VIN {vin:.2f} V, PD {'OK' if pg_ == 0 else 'none'}"
-                self.counters = "   ".join(f"{n}: ok {c[0]} crc {c[1]} noresp {c[2]}" for n, c in zip(NAMES, cnt))
+                used = self.gens or (1,) * len(cnt)    # counters of the sensors in use
+                self.counters = "   ".join(f"{n}: ok {c[0]} crc {c[1]} noresp {c[2]}"
+                                           for n, c, g in zip(NAMES, cnt, used) if g)
             elif ftype in (0, 3):
                 self.msg(p.decode("ascii", "replace"))
         if got and not self.pauseBtn.isChecked():
@@ -741,6 +785,13 @@ class Main(QtWidgets.QMainWindow):
         e.accept()
 
 
+def gen_list(text):
+    gens = [int(x) for x in text.split(",")]
+    if not 1 <= len(gens) <= 4 or any(g not in (0, 3, 4) for g in gens) or (len(gens) == 1 and gens[0] == 0):
+        raise argparse.ArgumentTypeError("4, 3 or up to 4 of 4 / 3 / 0 separated by commas")
+    return gens
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", help="serial port (default: auto-detect the Teensy)")
@@ -748,10 +799,11 @@ def main():
                     help="run with simulated sensors: finger (finger_monitor, default), grip (grip_control) "
                          "pinch (pinch_control) or hand (hand_firmware)")
     ap.add_argument("--ros", action="store_true", help="ROS 2: data from the hand_bridge node")
-    ap.add_argument("--taxels", help="Paxini taxel table from the product bundle "
-                                     f"({TAXEL_FILES[4]} or {TAXEL_FILES[3]})")
-    ap.add_argument("--gen", type=int, choices=(4, 3), default=4,
-                    help="sensor generation shown before data arrives and in --demo (the stream decides otherwise)")
+    ap.add_argument("--taxels", action="append", help="Paxini taxel table from the product bundle "
+                                     f"({TAXEL_FILES[4]} or {TAXEL_FILES[3]}); once per generation")
+    ap.add_argument("--gen", type=gen_list, default=[4],
+                    help="--demo: sensor generations, one for all 4 sensors (4 or 3) or one per sensor A,B,C,D "
+                         "(e.g. 4,4,3,0; 0 = not used). The stream decides otherwise.")
     ap.add_argument("--screenshot", help=argparse.SUPPRESS)  # for testing: save a PNG after 3 s and quit
     args = ap.parse_args()
     pg.setConfigOptions(antialias=True)

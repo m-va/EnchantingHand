@@ -23,24 +23,27 @@
 #### サンプル1：センサの値を文字で見る（paxini_test）
 
 1. [`paxini_test/paxini_test.ino`](paxini_test/paxini_test.ino) を開きます。
-   **GEN3 のセンサを使うときは**、先頭近くの `#define PAXINI_GEN 4` を `3` に書き換えます（2つのセンサは同じ世代にしてください）。
+   先頭近くの `SENSOR_GEN` に、コネクタごとのセンサを書きます。`4` = GEN4、`3` = GEN3、`0` = 何もつながない。
+   **GEN4 と GEN3 を混ぜて使えます。** センサ A（J1）と B（J2）はどの基板にもあり、基板 v0.7 では C（J15）と D（J16）も
+   使えるので、最大 4 個です（[GEN4 と GEN3 の混在、最大 4 個](#gen4-と-gen3-の混在最大-4-個)）。
 2. Tools → Board → **Teensy 4.0**、Tools → USB Type → **Serial** を選びます。
 3. 電源をつなぎます。**USB-C（PD 9 V）をつないだまま**、Teensy の micro-USB を PC につなぎます。
    VIN–VUSB をカットしているので、micro-USB だけでは動きません（[ハードウェア編](../electronics/README.ja.md#4-はんだ付け)）。
 4. Upload を押します。初回は Teensy Loader が開くので、必要なら PROG ボタンを押します。
 
 センサは電源を入れた瞬間に通信方式（SPI）を決めます。**センサを抜き挿しするときは電源を切ってください。**
-最初はセンサ A（J1）だけをつないで確認し、うまく読めたらセンサ B（J2）も挿します。
+最初はセンサ A（J1）だけをつないで確認し、うまく読めたら残りも挿します（B = J2。v0.7 では C = J15、D = J16）。
 
 Serial Monitor を 115200 baud で開きます。起動時に次のような行が出ます。
 
 ```
-# Paxini PX6AX GEN4 test, 85 taxels  (commands: ...)
+# Paxini PX6AX test, sensors: A GEN4 (85 taxels) B GEN4 (85 taxels) C GEN4 (85 taxels) D GEN4 (85 taxels)
+# commands: 1-4 = taxel dump of A-D, c = recalibrate, ...
 # power: VIN_RAW = 9.02 V, PD_PG = LOW (PD OK)
-# sensor A: ok=0 crc_err=0 no_response=0
+# sensor A: GEN4 ok=0 crc_err=0 no_response=0
 ```
 
-そのあと、2つのセンサの合力（単位 N、0.05 N 刻み）が 50 Hz で流れます。Serial Plotter でもそのままグラフになります。
+そのあと、使っているセンサ（`SENSOR_GEN` が 0 でないもの）の合力（単位 N、0.05 N 刻み）が 50 Hz で流れます。Serial Plotter でもそのままグラフになります。
 
 ```
 A_Fx:0.00 A_Fy:0.05 A_Fz:-1.20 B_Fx:nan B_Fy:nan B_Fz:nan
@@ -52,8 +55,8 @@ A_Fx:0.00 A_Fy:0.05 A_Fz:-1.20 B_Fx:nan B_Fy:nan B_Fz:nan
 
 | 入力 | 動作 |
 |---|---|
-| `a` / `b` | センサ A / B の全測定点（GEN4 は 85 点、GEN3 は 52 点。Fx Fy Fz の生値）を1回表示 |
-| `c` | 2個とも再キャリブレーション（ゼロ点合わせ）。実行中の約1秒は何も触れない |
+| `1` … `4` | センサ A … D の全測定点（GEN4 は 85 点、GEN3 は 52 点。Fx Fy Fz の生値）を1回表示（A / B は `a` / `b` でも可） |
+| `c` | 全部のセンサを再キャリブレーション（ゼロ点合わせ）。実行中の約1秒は何も触れない |
 | `p` | 表示の一時停止 / 再開 |
 | `s` | 電源の状態と、センサごとの通信の成功・エラー回数 |
 | `B` / `T` | PC ビューア用のバイナリ送信に切り替え / 文字表示に戻す |
@@ -65,7 +68,7 @@ A_Fx:0.00 A_Fy:0.05 A_Fz:-1.20 B_Fx:nan B_Fy:nan B_Fz:nan
 | 増えている数 | 意味 | 確認すること |
 |---|---|---|
 | `no_response` | センサから返事がない | ケーブルの向き、挿し込み、+5 V。電源を入れ直す |
-| `crc_err` | 返事はあるがデータが壊れている | スケッチ先頭の `SPI_HZ` を `500000` などに下げる |
+| `crc_err` | 返事はあるがデータが壊れている | `Paxini.h` 先頭の `PX_SPI_HZ` を `500000` などに下げる。GEN3 を `4` にしている（またはその逆）ときもエラーや変な値になる |
 
 `PD_PG = HIGH` のときは USB-C PD が成立していません（9 V に対応した充電器かモバイルバッテリーか確認してください）。
 
@@ -75,7 +78,7 @@ A_Fx:0.00 A_Fy:0.05 A_Fz:-1.20 B_Fx:nan B_Fy:nan B_Fz:nan
 
 ![PC ビューア（デモモード）](images/paxini_viewer.png)
 
-- センサ A・B の測定点マップ（指先を真上から見た配置。色と点の大きさ = Fz、線 = Fx/Fy）
+- 使っているセンサ（A、B。基板 v0.7 では C、D も）の測定点マップ（指先を真上から見た配置。色と点の大きさ = Fz、線 = Fx/Fy）
 - 合力 Fx/Fy/Fz の数値と直近10秒のグラフ
 - ゼロ点合わせ、CSV 記録、表示の一時停止
 - 受信レート（正常なら約 83 フレーム/秒）、取りこぼし、入力電圧、PD の状態、通信エラーの回数
@@ -95,11 +98,13 @@ python -m venv .venv
 ```powershell
 .venv\Scripts\python paxini_viewer.py            # Teensy を自動で探して接続
 .venv\Scripts\python paxini_viewer.py --port COM5
-.venv\Scripts\python paxini_viewer.py --demo     # センサなしで画面だけ試す
+.venv\Scripts\python paxini_viewer.py --demo     # センサなしで画面だけ試す（GEN4 が 4 個）
+.venv\Scripts\python paxini_viewer.py --demo --gen 4,4,3,0   # A、B は GEN4、C は GEN3、D はなし
 ```
 
 ビューアは接続すると自動で `B` を送り、バイナリ送信に切り替えます。閉じると `T` を送って文字表示に戻します。
-GEN4 か GEN3 かは、届いたデータの測定点の数（85 点か 52 点か）から自動で判断します。`--demo --gen 3` で GEN3 の画面も試せます。
+どのセンサを使っているかと、それぞれの世代はデータに入っているので、センサごとに欄を出し、GEN4（85 点）か GEN3（52 点）の
+配置で表示します。混ざっていても大丈夫です。サンプル5〜7 の、センサ 2 個の古い形式のデータもそのまま読めます。
 
 ##### 測定点の座標表
 
@@ -108,7 +113,7 @@ GEN3 では `PX6AX-GEN3-DP-S2015-Elite.xlsx` という名前を探します（GE
 このファイルは Paxini の配布物なので、リポジトリには入れていません。次のどちらかで使えます。
 
 - `paxini_viewer.py` と同じフォルダにコピーする
-- `--taxels "<付属データのフォルダ>\PX6AX-GEN4-DP-S2015-Elite.xlsx"` で指定する
+- `--taxels "<付属データのフォルダ>\PX6AX-GEN4-DP-S2015-Elite.xlsx"` で指定する（GEN4 と GEN3 を混ぜるときは `--taxels` をファイルごとに 2 回）
 
 見つからないときや、表の点数がセンサと合わないときは、測定点を番号順の格子に並べて表示します（位置は実物と違います）。
 
@@ -124,7 +129,7 @@ GEN3 では `PX6AX-GEN3-DP-S2015-Elite.xlsx` という名前を探します（GE
 | `pc_time`、`seq`、`t_us` | PC の時刻、フレーム番号、Teensy の時刻（µs） |
 | `A_ok`、`A_Fx_N`、`A_Fy_N`、`A_Fz_N` | センサ A の読み取り成功、合力（N） |
 | `A_t1_fx` … `A_t85_fz` | センサ A の各測定点の生値（Fx, Fy は −128〜127、Fz は 0〜255）。GEN3 では `A_t52_fz` まで |
-| `B_...` | センサ B の同じ項目 |
+| `B_...`、`C_...`、`D_...` | 使っている他のセンサの同じ項目（0 にしたセンサの列はありません） |
 
 ### 指1本のサーボを動かす
 
@@ -184,7 +189,7 @@ GEN3 では `PX6AX-GEN3-DP-S2015-Elite.xlsx` という名前を探します（GE
 | [6](#サンプル6触覚センサを使った把持力の制御grip_controlhls3606m) | [`grip_control/`](grip_control/) | Teensy 用スケッチ。指先センサで測った把持力を、HLS3606M のモーター電流の指令で保つ（PI 制御）。ビューアでグラフ表示と CSV 保存 |
 | [7](#サンプル7人差し指と親指でつまむpinch_controlhls3606m) | [`pinch_control/`](pinch_control/) | Teensy 用スケッチ。人差し指と親指でつまむ。親指は位置を保持し、人差し指で 2 つの指先センサの力の平均を目標に保つ |
 | [8](#サンプル8サーボの角度から指先の位置を求めるfingertip_monitor) | [`fingertip_monitor/`](fingertip_monitor/) | 指の 2 個のサーボの角度から指先の位置と関節の角度を求める（C++ の `FingerKinematics.h`）。指を動かしながら表示する Teensy 用スケッチ |
-| [9](#サンプル9pc-のプログラムから手全体を動かすhand_firmwareros-2-なし) | [`hand_firmware/`](hand_firmware/) | PC のプログラムと ROS 2 用の Teensy スケッチ。サーボ 8 個とセンサ 2 個を送り、位置・トルク・把持・つまむの指令を受ける |
+| [9](#サンプル9pc-のプログラムから手全体を動かすhand_firmwareros-2-なし) | [`hand_firmware/`](hand_firmware/) | PC のプログラムと ROS 2 用の Teensy スケッチ。サーボ 8 個とセンサ（最大 4 個）を送り、位置・トルク・把持・つまむの指令を受ける |
 | — | [`handlib/`](handlib/) | PC のプログラムが共通で使う Python のモジュール（ROS なし）。USB の通信と `HandClient`、模擬の手、指の運動学、テスト |
 | [9](#サンプル9pc-のプログラムから手全体を動かすhand_firmwareros-2-なし) | [`examples/`](examples/) | `hand_simple.py`：ROS 2 を使わずに手を読み書きする、いちばん小さな PC のプログラム |
 | [10](#サンプル10ros-2-から手全体を動かすhand_firmwareros2) | [`ros2/`](ros2/) | ROS 2 のパッケージ：`enchanting_hand`（ブリッジノード）と `enchanting_hand_msgs` |
@@ -214,8 +219,9 @@ CRC8 は type から payload の最後までに対して、センサと同じ方
 
 | type | 周期 | payload |
 |---|---|---|
-| 1 データ | 12 ms | `seq` u32、`t_us` u32、続けてセンサ A、B の順に：`flags` u8（bit0 合力 OK、bit1 測定点 OK）、Fx Fy Fz int16（0.05 N/LSB）、測定点の数 × (Fx int8, Fy int8, Fz uint8)。計 532 バイト（GEN4、85 点）/ 334 バイト（GEN3、52 点） |
-| 2 状態 | 1 秒 | 入力電圧 mV u16、PD_PG u8、センサ A・B それぞれの ok, crc_err, no_response（u32） |
+| 6 データ | 12 ms（`paxini_test`、`hand_firmware`） | `seq` u32、`t_us` u32、センサの数 u8（4）、続けてセンサ A、B、C、D の順に：世代 u8（4、3、0 = 使わない）、`flags` u8（bit0 合力 OK、bit1 測定点 OK）、Fx Fy Fz int16（0.05 N/LSB）、測定点の数 × (Fx int8, Fy int8, Fz uint8)（GEN4 は 85 点、GEN3 は 52 点、0 はなし）。GEN4 が 4 個で 1061 バイト |
+| 1 データ | 12 ms（`finger_monitor`、`grip_control`、`pinch_control`） | 古い形式。センサ A、B（同じ世代）だけ：`seq` u32、`t_us` u32、続けてセンサごとに type 6 から世代のバイトを除いたもの。532 バイト（GEN4）/ 334 バイト（GEN3） |
+| 2 状態 | 1 秒 | 入力電圧 mV u16、PD_PG u8、センサごとの ok, crc_err, no_response（u32）（A〜D。type 1 のスケッチは A、B） |
 | 3 文字 | 随時 | ASCII のメッセージ（再キャリブレーション完了など） |
 | 4 サーボ | 12 ms、各データフレームの直前（`finger_monitor`、`grip_control`、`pinch_control` は 4 個分） | `seq` u32（続くデータフレームと同じ）、`t_us` u32、動作 u8（0 停止、1 閉じる、2 開く、3 脱力）、サーボの数 u8、続けてサーボごとに 14 バイト：ID u8、flags u8（bit0 読み取り OK、bit1 トルクオン、bit2 目標あり）、目標位置・現在位置（2048 が中央、1 回転 4096）・速度（steps/s）・負荷（0.1 %）・電流（生の値）を int16、電圧 u8（0.1 V）、温度 u8（°C） |
 | 5 把持 | 12 ms、サーボとデータのフレームの間（`grip_control`、`pinch_control`） | `seq` u32、`t_us` u32、状態 u8（0 待機、1 接近、2 把持、3 解放）、続けて int16：目標・力（0.01 N）、PI の出力・サーボ 1 と 2 の電流指令（mA）、曲げ・左右の角度（0.1°）、Kp（0.1 mA/N）、Ki（0.1 mA/N/s）。`pinch_control` は続けて人差し指と親指の \|F\|（0.01 N）、人差し指と親指の指先 x y z と PIP 軸の中心 x y z（0.1 mm、それぞれの指の座標系、サンプル8 参照。−32768 = なし） |
@@ -237,13 +243,36 @@ Paxini のユーザーマニュアルに書かれている手順で通信して�
 
 | 項目 | 内容 |
 |---|---|
-| SPI | モード 3、MSB first、1 MHz（スケッチの `SPI_HZ`） |
+| SPI | モード 3、MSB first、1 MHz（`Paxini.h` の `PX_SPI_HZ`） |
 | 選択 | CS3/CS2/CS1 = 0/1/1（指先センサの工場出荷時アドレス）。全部 High で非選択 |
 | 読み出し | `0xFB`、アドレス（2 バイト LE）、長さ（2 バイト LE）→ 25 µs 待ち → 状態 1 バイト + データ + CRC8 |
 | 合力（GEN4） | アドレス 20050 から 6 バイト（Fx, Fy, Fz、int16、0.05 N/LSB） |
 | 合力（GEN3） | アドレス 1008 から 3 バイト（Fx int8, Fy int8, Fz uint8、0.1 N/LSB）。スケッチで GEN4 と同じ単位・向き（押すと Fz がマイナス）に直して送ります |
 | 測定点 | アドレス 1038 から 255 バイト（GEN4、85 点 × Fx, Fy, Fz）/ 156 バイト（GEN3、52 点） |
 | ゼロ点合わせ | 書き込み `0x79`、アドレス 3 に 1 |
+
+#### GEN4 と GEN3 の混在、最大 4 個
+
+GEN4 と GEN3 は、コネクタとピンの並び、SPI のモード、選択のアドレス、読み書きのコマンドが同じで、違うのは合力（アドレスと形式）と
+測定点の数だけです。そのため同じ SPI のバスにつなげます。SCK、MOSI、MISO は全部のセンサで共通、CS の 3 本だけがセンサごとで、
+MISO を動かすのは選ばれたセンサだけです。
+[`Paxini.h`](paxini_test/Paxini.h)（`paxini_test` と `hand_firmware` が使う）はセンサごとに世代（`SENSOR_GEN`）を持ち、
+type 6 のデータで送るので、PC 側はどの組み合わせでも表示できます。
+
+| センサ | コネクタ | CS1、CS2、CS3（Teensy のピン） |
+|---|---|---|
+| A | J1 | 3、4、5 |
+| B | J2 | 6、7、8 |
+| C | J15（基板 v0.7） | 9、10、20 |
+| D | J16（基板 v0.7） | 21、22、23 |
+
+- GEN4 の 85 点を読むのに 1 MHz で約 2.2 ms（GEN3 は約 1.4 ms）、合力は約 0.2 ms かかります。
+  `paxini_test` は 12 ms ごとに 4 個全部を読みます（GEN4 が 4 個で約 9 ms）。`hand_firmware` はサーボも読むので、合力は毎回
+  全部のセンサを読み、測定点は 1 回に 2 個ずつ順番に読みます（`ARRAYS_PER_CYCLE`）。3〜4 個のときは測定点の表示が 24 ms ごとになります。
+- 返事のないセンサは 0.5 秒に 1 回だけ読み直すので、何もつないでいないコネクタを 4 や 3 にしたままでも、ほとんど時間はかかりません
+  （`no_response` の数は増えます）。
+- サンプル5〜7 の単機能のスケッチは、今まで通りセンサ A、B（同じ世代、`PAXINI_GEN`）だけを読みます。
+- GEN3 の部分は GEN3 のマニュアルに従って書いたもので、実物では試していません。
 
 ### サーボの違いと、この基板のサーボ線
 
@@ -599,7 +628,7 @@ Enhanced の手では、次の 3 点を図面から決めていて、**実機で
 #### サンプル9：PC のプログラムから手全体を動かす（hand_firmware、ROS 2 なし）
 
 [`hand_firmware/hand_firmware.ino`](hand_firmware/hand_firmware.ino) は、PC のプログラム用の汎用スケッチです。
-12 ms ごとにサーボ 8 個とセンサ 2 個を読んで送ります（[通信フォーマット（Teensy → PC）](#通信フォーマットteensy--pc)）。PC から次の指令を受けます。
+12 ms ごとにサーボ 8 個とセンサ（最大 4 個）を読んで送ります（[通信フォーマット（Teensy → PC）](#通信フォーマットteensy--pc)）。PC から次の指令を受けます。
 - サーボの目標角度（MiddlePos からの度、速度は °/s）
 - サーボごとのトルクのオン・オフ
 - 把持：指 1 本（人差し指で物を押さえる）か、つまむ（人差し指と親指、サンプル7 と同じ）。目標の力と PI のゲインも指定
@@ -610,7 +639,8 @@ Enhanced の手では、次の 3 点を図面から決めていて、**実機で
 把持中は、把持に使っているサーボへの位置の指令は無視します。**起動時はトルクがオフ**で、PC からオンにします。
 
 スケッチの先頭の設定：サーボの種類（サンプル3）、`SERVO_ID[8]`（1〜8：人差し指 1〜2、中指 3〜4、薬指 5〜6、親指 7〜8）、
-`MiddlePos[8]`、`Side`、`SENSOR_INDEX` / `SENSOR_THUMB`（A/J1、B/J2）、`PAXINI_GEN`、サンプル6 の把持の設定。
+`MiddlePos[8]`、`Side`、`SENSOR_GEN`（コネクタ A〜D ごとの世代、サンプル1 と同じ。最初は A、B = GEN4、C、D = 0）、
+`SENSOR_INDEX` / `SENSOR_THUMB`（把持に使うセンサ。0 = A/J1、1 = B/J2）、サンプル6 の把持の設定。
 シリアルモニタでは、ほかのスケッチと同じ 1 文字のコマンドも使えます（`g` つまむ、`r`、`F2.0`、`P80`、`I300`、`c`、`s`）。
 
 **PC 側：[`handlib/`](handlib/)**（Python、ROS なし。pyserial ＋ numpy）：
@@ -639,7 +669,7 @@ hand.servos, hand.sensors, hand.grip        # 最新のデータ
 hand.release(); hand.close()
 ```
 
-ビューア（サンプル2）は `hand_firmware` のデータをすべて表示します（センサ 2 個、サーボ 8 個、把持の欄、指先の側面図）。
+ビューア（サンプル2）は `hand_firmware` のデータをすべて表示します（センサ、サーボ 8 個、把持の欄、指先の側面図）。
 `python paxini_viewer.py --demo hand` で、模擬の手で試せます。
 
 > 模擬の手での確認のみで、**実機ではまだ試していません**。
@@ -681,8 +711,8 @@ ros2 launch enchanting_hand hand.launch.py fake:=true      # 模擬の手（実�
 | 名前 | 型 | 内容 |
 |---|---|---|
 | `/hand/joint_states` | `sensor_msgs/JointState` | サーボ 8 個 `index_1`〜`thumb_2`：MiddlePos からの角度 [rad]、速度 [rad/s]、effort = モーターの電流 [A] |
-| `/hand/index/wrench`、`/hand/thumb/wrench` | `geometry_msgs/WrenchStamped` | センサ A（人差し指）/ B（親指）の合力 [N] |
-| `/hand/index/taxels`、`/hand/thumb/taxels` | `enchanting_hand_msgs/Taxels` | 各測定点の生の値 |
+| `/hand/<sensor>/wrench` | `geometry_msgs/WrenchStamped` | 使っている各センサの合力 [N]。`<sensor>` は `hand.yaml` の `sensor_names`：`index`（A）、`thumb`（B）、`middle`（C）、`ring`（D） |
+| `/hand/<sensor>/taxels` | `enchanting_hand_msgs/Taxels` | 各測定点の生の値（GEN4 は 85 点、GEN3 は 52 点） |
 | `/hand/grip_state` | `enchanting_hand_msgs/GripState` | 状態、モード、目標、把持力、2 つのセンサの \|F\|、電流、ゲイン |
 | `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | 入力電圧、USB-C PD、センサの通信エラーの数（1 Hz） |
 | `/tf` | | `index_base` の中の `index_tip`、`index_pip`、`thumb_base` の中の `thumb_tip`、`thumb_pip`（サンプル8。指の付け根が手のどこにあるかはまだ決めていません） |

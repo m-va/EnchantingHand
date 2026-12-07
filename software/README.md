@@ -23,24 +23,27 @@ First, run the board and the Teensy with the tactile sensors and with the servos
 #### Example 1: sensor values as text (paxini_test)
 
 1. Open [`paxini_test/paxini_test.ino`](paxini_test/paxini_test.ino).
-   **For GEN3 sensors**, change `#define PAXINI_GEN 4` near the top to `3` (use the same generation for both sensors).
+   Set the sensor on each connector in `SENSOR_GEN` near the top: `4` = GEN4, `3` = GEN3, `0` = nothing plugged in.
+   **GEN4 and GEN3 can be mixed.** Sensors A (J1) and B (J2) are on every board; the board v0.7 adds C (J15) and D (J16),
+   so up to 4 sensors (see [Mixing GEN4 and GEN3, up to 4 sensors](#mixing-gen4-and-gen3-up-to-4-sensors)).
 2. Select Tools → Board → **Teensy 4.0** and Tools → USB Type → **Serial**.
 3. Connect power. **With USB-C (PD 9 V) connected**, connect the Teensy's micro-USB to the PC.
    Because VIN–VUSB is cut, micro-USB alone does not power the board ([Hardware guide](../electronics/README.md#4-soldering)).
 4. Press Upload. The first time, Teensy Loader opens; press the PROG button if needed.
 
 The sensor chooses its interface (SPI) at the moment it is powered. **Turn the power off before plugging or unplugging a sensor.**
-Start with only sensor A (J1) connected, and add sensor B (J2) once A reads correctly.
+Start with only sensor A (J1) connected, and add the others (B = J2; C = J15, D = J16 on v0.7) once A reads correctly.
 
 Open the Serial Monitor at 115200 baud. At startup you see lines like:
 
 ```
-# Paxini PX6AX GEN4 test, 85 taxels  (commands: ...)
+# Paxini PX6AX test, sensors: A GEN4 (85 taxels) B GEN4 (85 taxels) C GEN4 (85 taxels) D GEN4 (85 taxels)
+# commands: 1-4 = taxel dump of A-D, c = recalibrate, ...
 # power: VIN_RAW = 9.02 V, PD_PG = LOW (PD OK)
-# sensor A: ok=0 crc_err=0 no_response=0
+# sensor A: GEN4 ok=0 crc_err=0 no_response=0
 ```
 
-After that, the resultant force of both sensors (in N, 0.05 N steps) streams at 50 Hz. The Serial Plotter can graph it directly.
+After that, the resultant force of the sensors in use (`SENSOR_GEN` not 0; in N, 0.05 N steps) streams at 50 Hz. The Serial Plotter can graph it directly.
 
 ```
 A_Fx:0.00 A_Fy:0.05 A_Fz:-1.20 B_Fx:nan B_Fy:nan B_Fz:nan
@@ -52,8 +55,8 @@ Pressing a sensor moves Fz in the negative direction.
 
 | Input | Action |
 |---|---|
-| `a` / `b` | Print all taxels (85 on the GEN4, 52 on the GEN3; raw Fx Fy Fz) of sensor A / B once |
-| `c` | Recalibrate (zero) both sensors. Don't touch them for about 1 s while it runs |
+| `1` … `4` | Print all taxels (85 on the GEN4, 52 on the GEN3; raw Fx Fy Fz) of sensor A … D once (`a` / `b` also work for A / B) |
+| `c` | Recalibrate (zero) all sensors. Don't touch them for about 1 s while it runs |
 | `p` | Pause / resume output |
 | `s` | Power status and per-sensor counts of successful reads and errors |
 | `B` / `T` | Switch to binary output for the PC viewer / back to text |
@@ -64,8 +67,8 @@ A sensor that prints `nan` is not being read. Use `s` to see why.
 
 | Count that increases | Meaning | What to check |
 |---|---|---|
-| `no_response` | The sensor does not answer | Cable orientation and seating, +5 V. Power-cycle |
-| `crc_err` | It answers but the data is corrupted | Lower `SPI_HZ` at the top of the sketch, e.g. to `500000` |
+| `no_response` | The sensor does not answer | Cable orientation and seating, +5 V. Power-cycle. Nothing plugged in there: set its `SENSOR_GEN` to `0` |
+| `crc_err` | It answers but the data is corrupted | Lower `PX_SPI_HZ` at the top of `Paxini.h`, e.g. to `500000`. A GEN3 sensor set as `4` (or the other way round) also gives errors or wrong values |
 
 `PD_PG = HIGH` means USB-C PD was not negotiated (check that the charger or power bank supports 9 V).
 
@@ -75,7 +78,7 @@ A sensor that prints `nan` is not being read. Use `s` to see why.
 
 ![PC viewer (demo mode)](images/paxini_viewer.png)
 
-- Taxel maps of sensors A and B (fingertip seen from above; color and dot size = Fz, line = Fx/Fy)
+- Taxel maps of the sensors in use (A, B; C, D on the board v0.7) (fingertip seen from above; color and dot size = Fz, line = Fx/Fy)
 - Resultant Fx/Fy/Fz values and plots of the last 10 seconds
 - Zeroing, CSV recording, pause
 - Receive rate (about 83 frames/s when normal), dropped frames, input voltage, PD status, communication error counts
@@ -95,11 +98,13 @@ python -m venv .venv
 ```powershell
 .venv\Scripts\python paxini_viewer.py            # find and connect to the Teensy automatically
 .venv\Scripts\python paxini_viewer.py --port COM5
-.venv\Scripts\python paxini_viewer.py --demo     # try the UI without a sensor
+.venv\Scripts\python paxini_viewer.py --demo     # try the UI without a sensor (4 GEN4 sensors)
+.venv\Scripts\python paxini_viewer.py --demo --gen 4,4,3,0   # A, B GEN4, C GEN3, D not used
 ```
 
 On connecting, the viewer sends `B` to switch to binary output. On closing, it sends `T` to switch back to text.
-It tells GEN4 from GEN3 by the number of taxels in the data (85 or 52). Try the GEN3 screen with `--demo --gen 3`.
+The data says which sensors are in use and the generation of each, so the viewer shows one panel per sensor with the
+GEN4 (85) or GEN3 (52) taxel layout, also for a mix. It still reads the older 2-sensor data of examples 5–7.
 
 ##### Taxel coordinate table
 
@@ -108,7 +113,7 @@ For the GEN3 the viewer looks for `PX6AX-GEN3-DP-S2015-Elite.xlsx` (the GEN3 bun
 This file is distributed by Paxini, so it is not in this repository. Use it in one of these ways:
 
 - Copy it into the same folder as `paxini_viewer.py`
-- Pass it with `--taxels "<bundle folder>\PX6AX-GEN4-DP-S2015-Elite.xlsx"`
+- Pass it with `--taxels "<bundle folder>\PX6AX-GEN4-DP-S2015-Elite.xlsx"` (for a GEN4 / GEN3 mix, give `--taxels` twice, once per file)
 
 If it is not found, or its taxel count does not match the sensor, the taxels are laid out on a grid in index order (positions differ from the real sensor).
 
@@ -124,7 +129,7 @@ If it is not found, or its taxel count does not match the sensor, the taxels are
 | `pc_time`, `seq`, `t_us` | PC time, frame number, Teensy time (µs) |
 | `A_ok`, `A_Fx_N`, `A_Fy_N`, `A_Fz_N` | Sensor A read OK, resultant force (N) |
 | `A_t1_fx` … `A_t85_fz` | Raw values of sensor A's taxels (Fx, Fy −128 to 127, Fz 0 to 255); up to `A_t52_fz` on the GEN3 |
-| `B_...` | The same for sensor B |
+| `B_...`, `C_...`, `D_...` | The same for the other sensors in use (sensors set to 0 have no columns) |
 
 ### Moving one finger
 
@@ -184,7 +189,7 @@ The rest of this page has two parts:
 | [6](#example-6-grip-force-control-with-the-tactile-sensor-grip_control-hls3606m) | [`grip_control/`](grip_control/) | Teensy sketch. Holds the grip force measured by the fingertip sensor by commanding the HLS3606M motor current (PI control), with graphs and CSV in the viewer |
 | [7](#example-7-pinching-with-the-index-finger-and-thumb-pinch_control-hls3606m) | [`pinch_control/`](pinch_control/) | Teensy sketch. Index-thumb pinch: the thumb holds its position, the index keeps the mean force of both fingertip sensors at the target |
 | [8](#example-8-fingertip-position-from-the-servo-angles-fingertip_monitor) | [`fingertip_monitor/`](fingertip_monitor/) | Fingertip position and joint angles from the two servo angles of a finger (C++ `FingerKinematics.h`), and a Teensy sketch that shows them while you move the finger |
-| [9](#example-9-the-whole-hand-from-a-pc-program-hand_firmware-without-ros-2) | [`hand_firmware/`](hand_firmware/) | Teensy sketch for PC programs and ROS 2: streams all 8 servos and both sensors, takes position, torque, grip and pinch commands |
+| [9](#example-9-the-whole-hand-from-a-pc-program-hand_firmware-without-ros-2) | [`hand_firmware/`](hand_firmware/) | Teensy sketch for PC programs and ROS 2: streams all 8 servos and up to 4 sensors, takes position, torque, grip and pinch commands |
 | — | [`handlib/`](handlib/) | Python modules shared by the PC programs (no ROS): USB protocol and `HandClient`, simulated hand, finger kinematics, tests |
 | [9](#example-9-the-whole-hand-from-a-pc-program-hand_firmware-without-ros-2) | [`examples/`](examples/) | `hand_simple.py`: the smallest PC program that reads and moves the hand without ROS 2 |
 | [10](#example-10-the-whole-hand-from-ros-2-hand_firmware-ros2) | [`ros2/`](ros2/) | ROS 2 packages: `enchanting_hand` (bridge node) and `enchanting_hand_msgs` |
@@ -215,8 +220,9 @@ CRC8 covers type through the end of payload and uses the same method as the sens
 
 | type | Period | payload |
 |---|---|---|
-| 1 data | 12 ms | `seq` u32, `t_us` u32, then for sensor A and B in order: `flags` u8 (bit0 resultant OK, bit1 taxels OK), Fx Fy Fz int16 (0.05 N/LSB), one (Fx int8, Fy int8, Fz uint8) per taxel. 532 bytes total (GEN4, 85 taxels) / 334 bytes (GEN3, 52 taxels) |
-| 2 status | 1 s | input voltage mV u16, PD_PG u8, then ok, crc_err, no_response (u32) for each of sensors A and B |
+| 6 data | 12 ms (`paxini_test`, `hand_firmware`) | `seq` u32, `t_us` u32, number of sensors u8 (4), then for sensors A, B, C, D in order: generation u8 (4, 3, 0 = not used), `flags` u8 (bit0 resultant OK, bit1 taxels OK), Fx Fy Fz int16 (0.05 N/LSB), one (Fx int8, Fy int8, Fz uint8) per taxel (85 on GEN4, 52 on GEN3, none for 0). 1061 bytes with 4 GEN4 |
+| 1 data | 12 ms (`finger_monitor`, `grip_control`, `pinch_control`) | older form for sensors A and B of one generation: `seq` u32, `t_us` u32, then per sensor the same as type 6 without the generation byte. 532 bytes (GEN4) / 334 bytes (GEN3) |
+| 2 status | 1 s | input voltage mV u16, PD_PG u8, then ok, crc_err, no_response (u32) for each sensor (A–D; A and B for type 1 sketches) |
 | 3 text | as needed | ASCII message (e.g. recalibration done) |
 | 4 servo | 12 ms, before each data frame (`finger_monitor`, `grip_control`, `pinch_control` with 4 servos) | `seq` u32 (same as the data frame that follows), `t_us` u32, phase u8 (0 stop, 1 close, 2 open, 3 torque off), number of servos u8, then per servo 14 bytes: ID u8, flags u8 (bit0 read OK, bit1 torque on, bit2 goal valid), goal, position (2048 = centre, 4096 per turn), speed (steps/s), load (0.1 %), current (raw) as int16, voltage u8 (0.1 V), temperature u8 (°C) |
 | 5 grip | 12 ms, between the servo and the data frame (`grip_control`, `pinch_control`) | `seq` u32, `t_us` u32, state u8 (0 idle, 1 approach, 2 grip, 3 release), then int16: target, force (0.01 N), PI output, current command of servo 1 and 2 (mA), flexion, sideways angle (0.1°), Kp (0.1 mA/N), Ki (0.1 mA/N/s); `pinch_control` adds \|F\| of the index and the thumb (0.01 N), then fingertip x y z of the index and the thumb and PIP axis centre x y z of both (0.1 mm, each in its own finger frame, example 8; −32768 = none) |
@@ -238,13 +244,37 @@ Communication follows the procedure in Paxini's user manual. The GEN4 and GEN3 d
 
 | Item | Details |
 |---|---|
-| SPI | Mode 3, MSB first, 1 MHz (`SPI_HZ` in the sketch) |
+| SPI | Mode 3, MSB first, 1 MHz (`PX_SPI_HZ` in `Paxini.h`) |
 | Select | CS3/CS2/CS1 = 0/1/1 (factory address of the fingertip sensor). All high = deselected |
 | Read | `0xFB`, address (2 bytes LE), length (2 bytes LE) → wait 25 µs → 1 status byte + data + CRC8 |
 | Resultant (GEN4) | 6 bytes from address 20050 (Fx, Fy, Fz, int16, 0.05 N/LSB) |
 | Resultant (GEN3) | 3 bytes from address 1008 (Fx int8, Fy int8, Fz uint8, 0.1 N/LSB). The sketch converts them to the GEN4 unit and sign (pressing makes Fz negative) |
 | Taxels | 255 bytes from address 1038 (GEN4, 85 × Fx, Fy, Fz) / 156 bytes (GEN3, 52 taxels) |
 | Zeroing | Write `0x79`, 1 to address 3 |
+
+#### Mixing GEN4 and GEN3, up to 4 sensors
+
+The GEN4 and GEN3 use the same connector and pin order, SPI mode, select addresses and read / write commands; only the
+resultant force (address and format) and the number of taxels differ. So they can share the SPI bus: every sensor gets
+SCK, MOSI and MISO, and its own three CS lines; only the selected sensor drives MISO.
+[`Paxini.h`](paxini_test/Paxini.h) (used by `paxini_test` and `hand_firmware`) keeps the generation per sensor
+(`SENSOR_GEN`) and sends it in the type 6 data, so the PC side handles any mix.
+
+| Sensor | Connector | CS1, CS2, CS3 (Teensy pins) |
+|---|---|---|
+| A | J1 | 3, 4, 5 |
+| B | J2 | 6, 7, 8 |
+| C | J15 (board v0.7) | 9, 10, 20 |
+| D | J16 (board v0.7) | 21, 22, 23 |
+
+- Reading the 85 taxels of a GEN4 takes about 2.2 ms at 1 MHz (GEN3 about 1.4 ms), the resultant about 0.2 ms.
+  `paxini_test` reads everything of all 4 sensors every 12 ms (about 9 ms with 4 GEN4). `hand_firmware` also reads
+  the servos, so it reads the resultant of every sensor each cycle but the taxels of only 2 sensors per cycle, in turn
+  (`ARRAYS_PER_CYCLE`): with 3–4 sensors the taxel maps update every 24 ms.
+- A sensor that does not answer is retried only every 0.5 s, so a connector set to 4 or 3 with nothing plugged in
+  costs almost no time (its `no_response` count grows).
+- The single-purpose sketches of examples 5–7 still read sensors A and B of one generation (`PAXINI_GEN`).
+- The GEN3 side follows the GEN3 manual and has not been tried on hardware.
 
 ### Servo differences and the board's servo bus
 
@@ -608,7 +638,7 @@ Both use the same Teensy sketch, `hand_firmware` ([with or without ROS 2](#using
 #### Example 9: the whole hand from a PC program (hand_firmware, without ROS 2)
 
 [`hand_firmware/hand_firmware.ino`](hand_firmware/hand_firmware.ino) is a general sketch for PC programs. Every 12 ms it
-reads all 8 servos and both sensors and streams them (the [Stream format (Teensy → PC)](#stream-format-teensy--pc)). It takes commands from the PC:
+reads all 8 servos and the sensors (up to 4) and streams them (the [Stream format (Teensy → PC)](#stream-format-teensy--pc)). It takes commands from the PC:
 - servo targets (degrees from MiddlePos, speed in °/s)
 - torque on/off per servo
 - grip: one finger (the index on an object) or pinch (index and thumb, as in example 7), with target force and PI gains
@@ -620,7 +650,8 @@ position control works as usual. While a grip runs, position commands to the gri
 **The servos start with the torque off**; the PC switches it on.
 
 Settings at the top of the sketch: servo type (example 3), `SERVO_ID[8]` (1–8: index 1–2, middle 3–4, ring 5–6, thumb 7–8),
-`MiddlePos[8]`, `Side`, `SENSOR_INDEX` / `SENSOR_THUMB` (A/J1, B/J2), `PAXINI_GEN`, and the grip settings of example 6.
+`MiddlePos[8]`, `Side`, `SENSOR_GEN` (generation per connector A–D, as in example 1; default A, B = GEN4, C, D = 0),
+`SENSOR_INDEX` / `SENSOR_THUMB` (the sensors the grip uses: 0 = A/J1, 1 = B/J2), and the grip settings of example 6.
 In the Serial Monitor the single letters of the other sketches still work (`g` pinch, `r`, `F2.0`, `P80`, `I300`, `c`, `s`).
 
 **PC side: [`handlib/`](handlib/)** (Python, no ROS; pyserial + numpy):
@@ -649,7 +680,7 @@ hand.servos, hand.sensors, hand.grip        # latest data
 hand.release(); hand.close()
 ```
 
-The viewer (example 2) shows everything from `hand_firmware`: both sensors, the 8 servos, the grip panel and the fingertip
+The viewer (example 2) shows everything from `hand_firmware`: the sensors, the 8 servos, the grip panel and the fingertip
 side view. `python paxini_viewer.py --demo hand` runs it with the simulated hand.
 
 > Compiled and tried with the simulated hand only; **not tested on the real board yet**.
@@ -691,8 +722,8 @@ Set `middle_pos` in `ros2/enchanting_hand/config/hand.yaml` to the same values a
 | Name | Type | Contents |
 |---|---|---|
 | `/hand/joint_states` | `sensor_msgs/JointState` | 8 servos `index_1` … `thumb_2`: angle from MiddlePos [rad], speed [rad/s], effort = motor current [A] |
-| `/hand/index/wrench`, `/hand/thumb/wrench` | `geometry_msgs/WrenchStamped` | Resultant force of sensor A (index) / B (thumb) [N] |
-| `/hand/index/taxels`, `/hand/thumb/taxels` | `enchanting_hand_msgs/Taxels` | Raw taxel values |
+| `/hand/<sensor>/wrench` | `geometry_msgs/WrenchStamped` | Resultant force of each sensor in use [N]. `<sensor>` = `sensor_names` in `hand.yaml`: `index` (A), `thumb` (B), `middle` (C), `ring` (D) |
+| `/hand/<sensor>/taxels` | `enchanting_hand_msgs/Taxels` | Raw taxel values (85 on GEN4, 52 on GEN3) |
 | `/hand/grip_state` | `enchanting_hand_msgs/GripState` | State, mode, target, grip force, \|F\| of both sensors, current, gains |
 | `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | Input voltage, USB-C PD, sensor error counters (1 Hz) |
 | `/tf` | | `index_tip`, `index_pip` in `index_base`; `thumb_tip`, `thumb_pip` in `thumb_base` (example 8; where the finger bases are in the hand is not defined yet) |

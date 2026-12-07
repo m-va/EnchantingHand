@@ -4,5 +4,6 @@ hand_bridge:
     port: ""                 # "" = find the Teensy by its USB ID, "/dev/ttyACM0", or "fake" (simulated hand)
     middle_pos: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
     joint_names: [index_1, index_2, middle_1, middle_2, ring_1, ring_2, thumb_1, thumb_2]
+    sensor_names: [index, thumb, middle, ring]   # sensors A (J1), B (J2), C (J15), D (J16): /hand/<name>/...
     default_speed: 3.0       # rad/s for joint commands without velocities
     publish_taxels: true

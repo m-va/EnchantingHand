@@ -1,9 +1,10 @@
 """Simulated palm board for tests without hardware: the same frames as the sketches, made from a model.
 
-  DemoSource  paxini_test / finger_monitor (blobs pressing on the sensors, finger test servos)
-  GripDemo    grip_control (one finger closing on an object, PI on the grip force)
-  PinchDemo   pinch_control (index and thumb, fingertip positions from finger_kinematics)
-  FakeHand    hand_firmware (8 servos following position commands, grip / pinch on command)
+  DemoSource  paxini_test / finger_monitor (blobs pressing on the sensors, finger test servos); paxini_test
+              (gens = 4 generations, e.g. (4, 4, 3, 3)) sends the type 6 data frame, finger_monitor type 1
+  GripDemo    grip_control (one finger closing on an object, PI on the grip force), type 1 data
+  PinchDemo   pinch_control (index and thumb, fingertip positions from finger_kinematics), type 1 data
+  FakeHand    hand_firmware (8 servos following position commands, grip / pinch on command), type 6 data
 
 Each one is a thread that puts parsed frames (type, payload) into a queue, like hand_protocol.SerialLink,
 and has send(bytes) for the commands.
@@ -17,8 +18,8 @@ import time
 
 import numpy as np
 
-from hand_protocol import (LSB_N, STEPS_DEG, GRIP_STATES, COMMAND_TYPES, GRIP_PINCH, FrameParser, make_frame,
-                           decode_command)
+from hand_protocol import (STEPS_DEG, GRIP_STATES, COMMAND_TYPES, GRIP_PINCH, GEN_TAXELS, FrameParser,
+                           make_frame, decode_command, encode_data)
 
 try:
     import finger_kinematics
@@ -28,12 +29,29 @@ except ImportError:          # the fingertip positions are left out without it
 class DemoSource(threading.Thread):
     """Fake firmware: a blob pressing on each sensor, encoded and parsed like the real stream."""
 
-    def __init__(self, q, taxels=None):
+    def __init__(self, q, taxels=None, gens=None):
+        """taxels: taxel positions, one array or {generation: array} (a plain grid where none fits).
+        gens: generation per sensor (4, 3, 0 = not used) for the type 6 frame; None = type 1 frame with
+        sensors A and B of the generation of `taxels` (GEN4 without it)."""
         super().__init__(daemon=True)
-        if taxels is None:                       # plain grid (85 taxels, like the viewer without the xlsx)
-            i = np.arange(85)
-            taxels = np.column_stack([(i % 9 - 4) * 1.8, (i // 9) * 2.0])
-        self.q, self.xy = q, np.asarray(taxels)[:, :2]
+        layouts = taxels if isinstance(taxels, dict) else {}
+        if taxels is not None and not isinstance(taxels, dict):
+            t = np.asarray(taxels)
+            layouts = {g: t for g, n in GEN_TAXELS.items() if n == len(t)}
+        self.legacy = gens is None
+        if gens is None:
+            gens = [next(iter(layouts), 4)] * 2
+        self.gens = list(gens)
+        self.xys = []
+        for g in self.gens:
+            n = GEN_TAXELS.get(g, 0)
+            if g in layouts and len(layouts[g]) == n:
+                self.xys.append(np.asarray(layouts[g])[:, :2])
+            else:                                # plain grid, like the viewer without the xlsx
+                i = np.arange(n)
+                cols = 9 if n > 60 else 7
+                self.xys.append(np.column_stack([(i % cols - cols // 2) * 1.8, (i // cols) * 2.0]))
+        self.q = q
         self.parser = FrameParser()
         self.running = True
         self.offset = np.zeros(2)
@@ -85,29 +103,43 @@ class DemoSource(threading.Thread):
             for ftype, payload in self.extra_frames(seq, t):
                 for f in self.parser.feed(make_frame(ftype, payload)):
                     self.q.put(f)
-            p = struct.pack("<II", seq, int(t * 1e6) & 0xFFFFFFFF)
-            for k in range(2):
-                ph = t * (0.7 + 0.3 * k)
-                press = max(0.0, math.sin(ph)) ** 2 * (8 + 4 * k)          # N
-                fa = self.fingertip_force()
+            sens = []
+            fa = self.fingertip_force()
+            for k, (gen, xy) in enumerate(zip(self.gens, self.xys)):
+                if gen == 0:
+                    sens.append(dict(gen=0))
+                    continue
+                ph = t * (0.7 + 0.3 * k) + 1.1 * k
+                press = max(0.0, math.sin(ph)) ** 2 * (8 + 4 * (k % 2))          # N
                 if fa is not None:                                      # simulated fingertip forces (A, B)
-                    press = fa[k]
+                    press = fa[k] if k < len(fa) else 0.0
                 c = np.array([4 * math.cos(ph * 1.3), 8 + 6 * math.sin(ph * 0.9)])
-                d2 = ((self.xy - c) ** 2).sum(1)
+                d2 = ((xy - c) ** 2).sum(1)
                 fz = np.clip(press * 25 * np.exp(-d2 / 8), 0, 255)
                 shear = np.array([math.cos(ph * 2), math.sin(ph * 2)]) * press * 0.3
                 fxy = np.clip(fz[:, None] / 255 * shear * 30, -128, 127)
                 tax = np.column_stack([fxy, fz]).round().astype(int)
-                tax[:, :2] &= 0xFF
-                res = np.round(np.array([shear[0], shear[1], -press]) / LSB_N).astype(int)
-                p += bytes([3]) + struct.pack("<hhh", *res) + tax.astype(np.uint8).tobytes()
-            for f in self.parser.feed(make_frame(1, p)):
+                sens.append(dict(gen=gen, res_ok=True, arr_ok=True, res=(shear[0], shear[1], -press), tax=tax))
+            p = encode_data(seq, int(t * 1e6), sens)
+            if self.legacy:                      # type 1: no count, no generation bytes
+                p = p[:8] + b"".join(self._legacy_blocks(p))
+            for f in self.parser.feed(make_frame(1 if self.legacy else 6, p)):
                 self.q.put(f)
             if t - last_status > 1:
                 last_status = t
-                self.q.put((2, struct.pack("<HB", 9010, 0) + struct.pack("<6I", seq, 0, 0, seq, 0, 0)))
+                cnt = []
+                for g in self.gens:
+                    cnt += [seq, 0, 0] if g else [0, 0, 0]
+                self.q.put((2, struct.pack("<HB", 9010, 0) + struct.pack(f"<{len(cnt)}I", *cnt)))
             seq += 1
             time.sleep(0.012)
+
+    def _legacy_blocks(self, p):
+        o = 9
+        for g in self.gens:
+            n = 1 + 6 + 3 * GEN_TAXELS.get(g, 0)
+            yield p[o + 1:o + 1 + n]
+            o += 1 + n
 
     def fingertip_force(self):
         return (self.contact * 0.2, 0.0) if self.finger else None
@@ -123,8 +155,8 @@ class GripDemo(DemoSource):
     """Fake grip_control: the finger closes on an object at 45 deg (0.4 N/deg) and a PI loop holds the force."""
     THETA_C, K_OBJ = 45.0, 0.4
 
-    def __init__(self, q, taxels):
-        super().__init__(q, taxels)
+    def __init__(self, q, taxels, gens=None):
+        super().__init__(q, taxels, gens)
         self.state, self.t_state, self.t_last = 0, 0.0, None
         self.theta, self.force = -30.0, 0.0
         self.target, self.kp, self.ki = 1.0, 80.0, 300.0
@@ -219,8 +251,8 @@ class PinchDemo(GripDemo):
     The object touches the index at theta = 45 deg and the thumb at phi = 0.7; whichever touches first
     pushes it towards the other. Compression c = (theta - 45) + (phi - 0.7) * 60 [index degrees]."""
 
-    def __init__(self, q, taxels):
-        super().__init__(q, taxels)
+    def __init__(self, q, taxels, gens=None):
+        super().__init__(q, taxels, gens)
         self.phi, self.f_index, self.f_thumb = 0.0, 0.0, 0.0
         fk = finger_kinematics
         self.fk = (fk.Finger(), fk.Finger()) if fk else None
@@ -310,8 +342,8 @@ class FakeHand(PinchDemo):
     OPEN = {0: -30, 1: 30, 6: -30, 7: 30}
     THUMB_PINCH = (-10, -80)
 
-    def __init__(self, q, taxels=None):
-        super().__init__(q, taxels)
+    def __init__(self, q, taxels=None, gens=(4, 4, 4, 4)):
+        super().__init__(q, taxels, gens)
         self.ang = np.zeros(8)                   # servo angles from MiddlePos [deg]
         self.goal = np.full(8, np.nan)
         self.speed = np.full(8, 400.0)

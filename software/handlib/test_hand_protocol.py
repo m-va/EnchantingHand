@@ -5,6 +5,8 @@ SPDX-License-Identifier: MIT
 import struct
 import time
 
+import numpy as np
+
 import hand_protocol as hp
 
 
@@ -45,6 +47,23 @@ def test_parser_split_garbage_and_text():
     assert (3, b"broken") not in out and parser.bad >= 1
 
 
+def test_data_mixed_generations():
+    rng = np.random.default_rng(1)
+    sens = []
+    for gen in (4, 3, 0, 4):
+        n = hp.GEN_TAXELS.get(gen, 0)
+        tax = np.column_stack([rng.integers(-128, 128, (n, 2)), rng.integers(0, 256, n)])
+        sens.append(dict(gen=gen, res_ok=gen != 0, arr_ok=gen == 3, res=(0.5, -1.0, -2.25), tax=tax))
+    (ftype, p), = hp.FrameParser().feed(hp.make_frame(6, hp.encode_data(7, 1234, sens)))
+    seq, t_us, out = hp.decode_data_frame(ftype, p)
+    assert (seq, t_us) == (7, 1234) and [s["gen"] for s in out] == [4, 3, 0, 4]
+    assert [s["n_tax"] for s in out] == [85, 52, 0, 85]
+    assert out[1]["arr_ok"] and (out[1]["tax"] == sens[1]["tax"]).all() and not out[0]["arr_ok"]
+    assert np.allclose(out[3]["res"], (0.5, -1.0, -2.25)) and not out[2]["res_ok"]
+    assert hp.decode_data_frame(6, p[:-1]) is None                     # wrong length
+    assert hp.decode_data_frame(1, p[:8] + p[10:10 + 262] * 2)[2][1]["gen"] == 4
+
+
 def test_fake_hand_client():
     hand = hp.HandClient("fake").start()
     try:
@@ -60,7 +79,7 @@ def test_fake_hand_client():
         hand.release()
         time.sleep(1.3)
         assert hand.grip["state"] == 0
-        assert hand.n_tax == 85 and hand.status is not None
+        assert [s["gen"] for s in hand.sensors[2]] == [4, 4, 4, 4] and len(hand.status[2]) == 4
     finally:
         hand.close()
 
