@@ -31,6 +31,20 @@ From the [official AmazingHand Enhanced BOM](https://docs.google.com/spreadsheet
 
 - An M2 tap is also handy for assembling AmazingHand (see the notes in the official BOM).
 
+#### With HLS3606M servos
+
+If you use the Feetech **HLS3606M** instead of the STS3032 (same dimensions as the STS3032; 6 kg·cm of torque, and it takes a motor current command), only the servo row changes.
+Each servo costs about $8 more, so **about $65 more** for 8.
+
+| Part | Qty | Where to buy (example) | Unit price (approx.) | Subtotal |
+|---|---|---|---|---|
+| Feetech HLS3606M serial bus servo | 8 | [Amazon](https://www.amazon.com/dp/B0GVJZ658G) (4-pack, $150.99) | ~$38 | ~$302 |
+| Ball joints, threaded rod, dowel pins, bushings, self-tapping screws, washers, filament | | same as the table above | | ~$65 |
+| **Subtotal** | | | | **~$370** |
+
+- Prices vary a lot between sellers; some AliExpress and eBay listings are cheaper.
+- With the HLS3606M you can run the examples that control the grip force with the tactile sensors (examples 5 and 6 in [Software](software/README.md)).
+
 ### 1B. Original AmazingHand
 
 From the [official BOM of the original AmazingHand](https://docs.google.com/spreadsheets/d/1QH2ePseqXjAhkWdS9oBYAcHPrxaxkSRCgM_kOK0m52E/edit?gid=1269903342#gid=1269903342),
@@ -60,7 +74,7 @@ Everything except the servos is the same as for Enhanced.
 | USB cable (micro-B, PC to Teensy) | 1 | your own | | |
 | Self-tapping screw 2.5 × 10 (board's top slot) | 1 | [Search Amazon](https://www.amazon.com/s?k=M2.5+x+10+self+tapping+screw) | | ~$10 (3 kinds) |
 | Pan-head self-tapping screw M1.4 × 3 (sensor and fingertip cover) | 10 | [Search Amazon](https://www.amazon.com/s?k=M1.4+x+3+self+tapping+screw) | | |
-| Countersunk self-tapping screw M2 × 6 (finger cover) | 2 | [Search Amazon](https://www.amazon.com/s?k=M2+x+6+countersunk+self+tapping+screw) | | |
+| Pan-head self-tapping screw M2 × 6 (finger cover) | 2 | [Search Amazon](https://www.amazon.com/s?k=M2+x+6+pan+head+self+tapping+screw) | | |
 | **Subtotal** | | | | **~$203** |
 
 \* **The board is ordered from JLCPCB with assembly, in a minimum of 5 boards.** About $38 per board, so the minimum order of 5 is **about $190** (plus shipping and duties).
@@ -80,11 +94,11 @@ Ready-made boards are also planned.
 
 ## Estimated total (one right hand)
 
-| | Enhanced | Original |
-|---|---|---|
-| 1. AmazingHand parts | ~$305 | ~$135 |
-| 2. Parts added by EnchantingHand (one board) | ~$206 | ~$206 |
-| **Total** | **~$510** | **~$340** |
+| | Enhanced (STS3032) | Enhanced (HLS3606M) | Original (SCS0009) |
+|---|---|---|---|
+| 1. AmazingHand parts | ~$305 | ~$370 | ~$135 |
+| 2. Parts added by EnchantingHand (one board) | ~$206 | ~$206 | ~$206 |
+| **Total** | **~$510** | **~$575** | **~$340** |
 
 If you order 5 boards, add the other 4 (~$164).
 
