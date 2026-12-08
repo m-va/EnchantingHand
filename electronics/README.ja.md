@@ -189,7 +189,7 @@ Teensy とセンサ・サーボを付けない状態で、USB-C に PD 充電器
    <img src="images/teensy_orientation.png" alt="Teensy の向き" width="600">
 3. 必要なら J13（UART4）、J14（PROG）に 1.27 mm ヘッダを付けます。J14 の1番ピンは Teensy 裏の PROGRAM パッドに配線し、外にボタンを付けると、ケースを開けずに書き込みモードにできます。
 
-### 5. 使ってみよう：センサを読む
+### 5. センサの読み取り
 
 手に組み込む前に、基板・Teensy・触覚センサだけで試せます。[ソフトウェア編](../software/README.ja.md) の[準備](../software/README.ja.md#準備teensy-の開発環境)のあと、サンプル1 と PC ビューアで、センサが読めるかを確かめます。
 

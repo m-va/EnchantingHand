@@ -189,7 +189,7 @@ Do this after the power check in 3. gives the right values.
    <img src="images/teensy_orientation.png" alt="Teensy orientation" width="600">
 3. Optionally fit 1.27 mm headers to J13 (UART4) and J14 (PROG). Wire pin 1 of J14 to the PROGRAM pad on the bottom of the Teensy; with an external button you can enter programming mode without opening the case.
 
-### 5. Try it: reading the sensors
+### 5. Reading the sensors
 
 Before the board goes into the hand, you can try it with just the board, the Teensy and the tactile sensors. After the [preparation](../software/README.md#preparation-teensy-development-environment) in the [Software guide](../software/README.md), check with example 1 and the PC viewer that the sensors can be read.
 
@@ -198,11 +198,11 @@ Before the board goes into the hand, you can try it with just the board, the Tee
 | [Example 1](../software/README.md#example-1-sensor-values-as-text-paxini_test) | Upload the sketch and watch the sensor values in the Serial Monitor |
 | [PC viewer](../software/README.md#pc-viewer-paxini_viewer) | Keep the same sketch, connect the PC viewer and see the force at each taxel and the resultant force |
 
-The examples with servos can be tried as soon as one finger is built ([6.](#try-it-with-one-finger)).
+The examples with servos can be tried as soon as one finger is built ([6.](#testing-with-one-finger)).
 
 ### 6. Assembly
 
-#### Try it with one finger
+#### Testing with one finger
 
 Once one index finger is built (servo IDs 1 and 2, see [setting the IDs](../software/README.md#setting-the-servo-ids-servo_id)), run it before it goes into the hand. Leave the board on the desk and plug the two servos into the servo connectors (J3–J10) on the bottom of the board. All 8 are on one bus, so any connector works.
 These examples in the Software guide need only these two servos:

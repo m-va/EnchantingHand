@@ -5,9 +5,9 @@ English | [日本語](README.ja.md) · [← Top page](../README.md)
 Programs for the Teensy on the palm board and for the PC: a tactile sensor test and viewer, the AmazingHand servo examples,
 grip control, and programs that run the whole hand from the PC or ROS 2.
 
-## Try it
+## Usage
 
-First, run the board and the Teensy with the tactile sensors and with the servos of one finger (examples 1 and 2). This works before the board goes into the hand.
+Run the board and the Teensy with the tactile sensors and with the servos of one finger (examples 1 and 2). This works before the board goes into the hand.
 
 ### Preparation: Teensy development environment
 
@@ -465,7 +465,7 @@ The examples are numbered from the easiest to try.
 
 | Examples | What you need |
 |---|---|
-| 1, 2 | The board, the Teensy, the tactile sensors and one finger ([Try it](#try-it)) |
+| 1, 2 | The board, the Teensy, the tactile sensors and one finger ([Usage](#usage)) |
 | 3 | AmazingHand servos (an assembled finger or hand) |
 | 4–7 | Both sensors and servos (5 and 6 need HLS3606M servos) |
 | 8, 9 | The assembled hand, run from a PC program or from ROS 2 |

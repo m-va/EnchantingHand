@@ -53,10 +53,6 @@ To show the taxels at their real positions, the viewer uses `PX6AX-GEN4-DP-S2015
 
 This is a personal project and is not affiliated with Pollen Robotics, Paxini, or PJRC.
 
-## Issues and pull requests
-
-This is a personal project, so please don't expect replies to issues or pull requests. Feel free to fork it and use it under the licenses below.
-
 ## License
 
 | What | License |
