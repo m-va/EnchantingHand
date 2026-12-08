@@ -141,9 +141,9 @@ The finger parts are the same in Enhanced and the original, so they work on eith
 
 ![Fingertip_Cover_S2015](images/finger_Fingertip_Cover_S2015.png)
 
-- Covers the pad side of the fingertip (Y 57.5–76) from below and closes the plug pocket and the groove.
+- Covers the pad side of the fingertip (Y 57.5–76) from below and closes the plug pocket and the groove. Behind the cover (towards the PIP) the fingertip's underside ends flat in the mating plane carried on back, with nothing hanging down round the cover's rounded rear edge.
 - As `Palm_Cover`: seen from the base, **the +X side hooks onto the wall and the −X side is fixed from the pad side with one M1.4 × 3 pan-head self-tapping screw** (the same screw as the sensor).
-  - +X side (Y 59–75.5): an L-section hook: the cover's lip rises outside the wall 1.9 mm above the mating face, and from its top a tooth (0.7 mm deep, 1.0 mm thick) reaches inward from it into a groove in the wall. The tooth rests on the wall's ledge (0.7 mm thick). Heights are measured from the tilted mating face.
+  - +X side (Y 59–75.5): an L-section hook: the cover's lip rises outside the wall 2.4 mm above the mating face, and from its top a tooth (0.7 mm deep, 1.0 mm thick) reaches inward from it into a groove in the wall. The tooth rests on the wall's ledge (1.2 mm thick). The lip's inner root has a sloped fillet (0.6 mm across, 1.2 mm high), and the ledge's corner is chamfered to match. The groove runs out through the face at the sensor, leaving no thin wall at its end. Heights are measured from the tilted mating face.
   - −X side: the screw is in the middle of the wall's thickness (X −5.7), at about the middle of the cover's length (Y 66.75). Its head sits in a counterbore. Pilot hole in the fingertip: Ø1.1 × 3.5 mm.
   - The old front tongues and the L-shaped corners beside the plug pocket are gone: everything below the mating face, right to the front end, is cover.
   - Clearance 0.2 mm.
