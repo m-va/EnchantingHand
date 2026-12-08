@@ -113,7 +113,7 @@ Stores and prices are in the [bill of materials (BOM)](../BOM.md).
 The board is fixed at the same three points in Enhanced and in the original hand. The only new screw is the one for the slot.
 
 - **Bottom left and right holes** (the bottom corners in the board pictures): clamped by the original screws that hold the Top_Shell, through the board's ears.
-- **Top slot** (above sensor connector J1): replace the rear screw of the middle finger's Finger_Frame (self-tapping 2.5 × 8) with a **2.5 × 10** and clamp the board with it. The screw sits at the right end of the slot on Enhanced and at the left end on the original.
+- **Top slot** (above sensor connector J1): replace the wrist-side screw of the middle finger's Finger_Frame (self-tapping 2.5 × 8) with a **2.5 × 10** and clamp the board with it. The screw sits at the right end of the slot on Enhanced and at the left end on the original.
 
 #### Printed parts
 
@@ -220,14 +220,14 @@ With the sensor on the fingertip, the cable is not lengthened yet, so keep the b
 #### Assembling the whole hand
 
 1. Build AmazingHand following the official guide, but use the STLs from this repository (Enhanced or original set) for Hand_Plate, Top_Shell, and Wrist_Interface.
-2. **Lay the servo cables in the grooves.** Route each cable from the wrist end of its servo down through the gap behind the servo into the groove on top of the Hand_Plate. It passes under the top edge of the board and comes out into the space on the palm side.
+2. **Lay the servo cables in the grooves.** Route each cable from the wrist end of its servo down through the gap at the wrist end of the servo into the groove on top of the Hand_Plate. It passes under the top edge of the board and comes out into the space on the palm side.
    - The connectors do not have to go through any hole. Just drop the cables into the grooves from above before fitting the board.
-   - The cable of the middle finger's left servo goes sideways through the gap behind the servos and joins the right-hand groove.
+   - The cable of the middle finger's left servo goes sideways through the gap at the wrist end of the servos and joins the right-hand groove.
 3. Plug the servo connectors into the servo connectors (J3–J10, any of them) on the bottom of the board.
 4. Pass the sensor cables through the board's cable hole (10 × 3.8 mm) and plug them into DF53 J1 (sensor A) and J2 (sensor B). The supplied cables are short, so lengthen them first (see below).
    - Sensors C and D (if used) go into J15/J16 on the bottom of the board. Plug them in before fitting the board, like the servo connectors; they do not go through the cable hole.
-5. Place the board on the Hand_Plate (at the height of the top of the Wrist_Interface) and clamp the top slot with the middle finger frame's rear screw (2.5 × 10). The screw sits at the right end of the slot on Enhanced and at the left end on the original.
-6. Fit the Top_Shell and fasten it with its original screws, clamping the board's two bottom ears. The Teensy micro-USB and the USB-C are reachable through the cut-outs at the back of the Top_Shell.
+5. Place the board on the Hand_Plate (at the height of the top of the Wrist_Interface) and clamp the top slot with the middle finger frame's wrist-side screw (2.5 × 10). The screw sits at the right end of the slot on Enhanced and at the left end on the original.
+6. Fit the Top_Shell and fasten it with its original screws, clamping the board's two bottom ears. The Teensy micro-USB and the USB-C are reachable through the cut-outs on the wrist side of the Top_Shell.
 
 #### Extending the sensor cables (splicing)
 
