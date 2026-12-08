@@ -11,8 +11,9 @@ Publishes
                               ring (D, J16); C and D need the palm board v0.7 and SENSOR_GEN in hand_firmware
   /hand/grip_state            enchanting_hand_msgs/GripState
   /diagnostics                diagnostic_msgs/DiagnosticArray  input voltage, PD, sensor error counters (1 Hz)
-  /tf                         index_tip, index_pip in index_base; thumb_tip, thumb_pip in thumb_base
-                              (fingertip kinematics of each finger, see handlib/finger_kinematics.py)
+  /tf                         <finger>_tip (position and orientation) and <finger>_pip of index, middle, ring, thumb
+                              in the wrist frame (wrist_frame), from the servo angles (handlib/hand_model.py)
+  /tf_static                  <finger>_base (MCP, finger frame of finger_kinematics) in the wrist frame
 Subscribes
   /hand/joint_commands        trajectory_msgs/JointTrajectory  last point: positions [rad from MiddlePos],
                               velocities [rad/s] (optional; default_speed otherwise)
@@ -24,7 +25,8 @@ Services
 Parameters
   port ("" = find the Teensy, "fake" = simulated hand), middle_pos (8 x deg, the same as the sketch's
   MiddlePos), joint_names, sensor_names (4 names for sensors A-D: topic and frame names),
-  default_speed [rad/s], publish_taxels
+  default_speed [rad/s], publish_taxels, wrist_frame (name of the wrist frame, default hand_wrist),
+  original_hand (false = AmazingHand Enhanced, true = original AmazingHand: finger placement)
 
 SPDX-License-Identifier: MIT
 """
@@ -40,7 +42,7 @@ from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
 from geometry_msgs.msg import TransformStamped, WrenchStamped
 from sensor_msgs.msg import JointState
 from std_srvs.srv import SetBool, Trigger
-from tf2_ros import TransformBroadcaster
+from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
 from trajectory_msgs.msg import JointTrajectory
 
 from enchanting_hand_msgs.msg import GripState, Taxels
@@ -49,9 +51,28 @@ from enchanting_hand_msgs.srv import Grip
 # shared, ROS-free modules (protocol, simulator, kinematics), installed with this package
 sys.path.insert(0, os.path.join(get_package_share_directory("enchanting_hand"), "handlib"))
 from hand_protocol import HandClient, N_SERVOS, NAMES, MAX_SENSORS  # noqa: E402
+from hand_model import HandModel  # noqa: E402
 
 JOINTS = ["index_1", "index_2", "middle_1", "middle_2", "ring_1", "ring_2", "thumb_1", "thumb_2"]
 SENSORS = ["index", "thumb", "middle", "ring"]      # sensors A (J1), B (J2), C (J15), D (J16)
+
+
+def quaternion(R):
+    """Rotation matrix -> (w, x, y, z)."""
+    tr = R[0, 0] + R[1, 1] + R[2, 2]
+    if tr > 0:
+        s = math.sqrt(tr + 1.0) * 2
+        q = (0.25 * s, (R[2, 1] - R[1, 2]) / s, (R[0, 2] - R[2, 0]) / s, (R[1, 0] - R[0, 1]) / s)
+    elif R[0, 0] > R[1, 1] and R[0, 0] > R[2, 2]:
+        s = math.sqrt(1.0 + R[0, 0] - R[1, 1] - R[2, 2]) * 2
+        q = ((R[2, 1] - R[1, 2]) / s, 0.25 * s, (R[0, 1] + R[1, 0]) / s, (R[0, 2] + R[2, 0]) / s)
+    elif R[1, 1] > R[2, 2]:
+        s = math.sqrt(1.0 + R[1, 1] - R[0, 0] - R[2, 2]) * 2
+        q = ((R[0, 2] - R[2, 0]) / s, (R[0, 1] + R[1, 0]) / s, 0.25 * s, (R[1, 2] + R[2, 1]) / s)
+    else:
+        s = math.sqrt(1.0 + R[2, 2] - R[0, 0] - R[1, 1]) * 2
+        q = ((R[1, 0] - R[0, 1]) / s, (R[0, 2] + R[2, 0]) / s, (R[1, 2] + R[2, 1]) / s, 0.25 * s)
+    return tuple(float(x) for x in q)
 
 
 class HandBridge(Node):
@@ -63,6 +84,10 @@ class HandBridge(Node):
         self.declare_parameter("sensor_names", SENSORS)
         self.declare_parameter("default_speed", 3.0)
         self.declare_parameter("publish_taxels", True)
+        self.declare_parameter("wrist_frame", "hand_wrist")
+        self.declare_parameter("original_hand", False)
+        self.wrist_frame = self.get_parameter("wrist_frame").value
+        self.model = HandModel(original=bool(self.get_parameter("original_hand").value))
         self.middle = list(self.get_parameter("middle_pos").value)
         self.names = list(self.get_parameter("joint_names").value)
         self.default_speed = float(self.get_parameter("default_speed").value)
@@ -80,6 +105,9 @@ class HandBridge(Node):
         self.pub_grip = self.create_publisher(GripState, "/hand/grip_state", 10)
         self.pub_diag = self.create_publisher(DiagnosticArray, "/diagnostics", 10)
         self.tf = TransformBroadcaster(self)
+        self.tf_static = StaticTransformBroadcaster(self)
+        now = self.stamp()
+        self.tf_static.sendTransform([self.transform(now, f"{f}_base", p, R) for f, (R, p) in self.model.bases.items()])
 
         self.create_subscription(JointTrajectory, "/hand/joint_commands", self.on_joint_commands, 10)
         self.create_service(Grip, "/hand/grip", self.on_grip)
@@ -123,6 +151,26 @@ class HandBridge(Node):
             m.velocity.append(math.radians(s["speed"]))
             m.effort.append(s["current"] / 1000.0)
         self.pub_joints.publish(m)
+        ang = [float("nan")] * N_SERVOS
+        for name, pos in zip(m.name, m.position):
+            ang[self.names.index(name)] = math.degrees(pos)
+        tfs = []
+        for f, r in self.model.forward(ang).items():
+            tfs.append(self.transform(m.header.stamp, f"{f}_tip", r["tip"], r["R"]))
+            tfs.append(self.transform(m.header.stamp, f"{f}_pip", r["pip_point"], None))
+        if tfs:
+            self.tf.sendTransform(tfs)
+
+    def transform(self, stamp, child, p, R):
+        """TransformStamped of `child` in the wrist frame: p [mm], R (3 x 3, columns = child axes) or None."""
+        t = TransformStamped()
+        t.header.stamp = stamp
+        t.header.frame_id = self.wrist_frame
+        t.child_frame_id = child
+        t.transform.translation.x, t.transform.translation.y, t.transform.translation.z = (float(x) / 1000 for x in p)
+        q = (1.0, 0.0, 0.0, 0.0) if R is None else quaternion(R)
+        t.transform.rotation.w, t.transform.rotation.x, t.transform.rotation.y, t.transform.rotation.z = q
+        return t
 
     def publish_sensors(self, v):
         _, _, sensors = v
@@ -156,21 +204,6 @@ class HandBridge(Node):
             x = float(g[key])
             setattr(m, attr, 0.0 if math.isnan(x) else x)
         self.pub_grip.publish(m)
-        tfs = []
-        for finger in ("index", "thumb"):
-            for part in ("tip", "pip"):
-                p = [g[f"{part}_{finger}_{a}"] for a in "xyz"]
-                if any(math.isnan(x) for x in p):
-                    continue
-                t = TransformStamped()
-                t.header.stamp = m.header.stamp
-                t.header.frame_id = f"{finger}_base"
-                t.child_frame_id = f"{finger}_{part}"
-                t.transform.translation.x, t.transform.translation.y, t.transform.translation.z = (x / 1000 for x in p)
-                t.transform.rotation.w = 1.0
-                tfs.append(t)
-        if tfs:
-            self.tf.sendTransform(tfs)
 
     def publish_diag(self, v):
         vin, pd, cnt = v

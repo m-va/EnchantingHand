@@ -19,6 +19,9 @@ fingertip / PIP positions of the index and the thumb (each in its own finger fra
 With firmware/hand_firmware (8 servos, grip and pinch on command) it shows all of the above.
     python paxini_viewer.py --demo hand          # simulated hand_firmware
     python paxini_viewer.py --ros                # ROS 2: data from the hand_bridge node (ros_source.py)
+"3D hand" (shown when servo data arrives) opens a 3D view of the fingers in the wrist frame (hand_model.py):
+the fingertip positions and directions computed from the servo angles (IDs 1-2 index ... 7-8 thumb).
+    python paxini_viewer.py --demo hand --hand3d --middle-pos 0,0,0,0,0,0,0,0
 
     python paxini_viewer.py                      # Teensy auto-detect
     python paxini_viewer.py --port COM5
@@ -442,6 +445,95 @@ class GripPanel(QtWidgets.QWidget):
             self.kplot.setTitle("   ".join(txt) + "  mm (x y z)", size="9pt")
 
 
+class Hand3DWindow(QtWidgets.QWidget):
+    """3D view of the hand in the wrist frame (hand_model.py): the four fingers from the servo angles, and for each
+    fingertip its position and orientation (x red, y = pointing direction green, z = nail side blue)."""
+    COLORS = {"index": (1.0, 0.55, 0.1, 1), "middle": (0.3, 0.8, 0.3, 1), "ring": (0.35, 0.6, 1.0, 1),
+              "thumb": (0.9, 0.35, 0.9, 1)}
+
+    def __init__(self, original=False):
+        super().__init__()
+        import pyqtgraph.opengl as gl       # needs PyOpenGL; imported only when the window is opened
+        from hand_model import HandModel, FINGERS
+        self.gl, self.fingers = gl, FINGERS
+        self.model = HandModel(original=original)
+        self.setWindowTitle("Hand 3D (wrist frame, mm)" + ("  original AmazingHand" if original else ""))
+        self.resize(1000, 700)
+        h = QtWidgets.QHBoxLayout(self)
+        self.view = gl.GLViewWidget()
+        self.view.setBackgroundColor((20, 20, 24))
+        self.view.opts["center"] = pg.Vector(10, 90, -20)
+        self.view.setCameraPosition(distance=320, elevation=20, azimuth=-60)
+        h.addWidget(self.view, 3)
+        self.table = QtWidgets.QLabel()
+        self.table.setTextFormat(QtCore.Qt.TextFormat.PlainText)
+        self.table.setStyleSheet("font-family: Consolas, monospace; font-size: 12px;")
+        self.table.setAlignment(QtCore.Qt.AlignmentFlag.AlignTop)
+        self.table.setMinimumWidth(330)
+        h.addWidget(self.table, 1)
+
+        grid = gl.GLGridItem()
+        grid.setSize(300, 300)
+        grid.setSpacing(20, 20)
+        grid.translate(10, 90, -130)
+        grid.setColor((80, 80, 80, 120))
+        self.view.addItem(grid)
+        self._triad(np.eye(3), np.zeros(3), 40, 3, "wrist")
+        # palm outline through the MCPs (fixed)
+        b = {f: self.model.bases[f][1] for f in FINGERS}
+        palm = np.array([[0, 0, 0], b["index"], b["middle"], b["ring"], [b["ring"][0], 0, 0], [0, 0, 0], b["thumb"],
+                         b["index"]])
+        self.view.addItem(gl.GLLinePlotItem(pos=palm, color=(0.7, 0.7, 0.7, 0.6), width=1.5, antialias=True))
+        self.items = {}
+        for f in FINGERS:
+            c = self.COLORS[f]
+            line = gl.GLLinePlotItem(pos=np.zeros((3, 3)), color=c, width=4, antialias=True)
+            joints = gl.GLScatterPlotItem(pos=np.zeros((3, 3)), color=c, size=9)
+            axes = [gl.GLLinePlotItem(pos=np.zeros((2, 3)), color=ac, width=3, antialias=True)
+                    for ac in ((1, 0.2, 0.2, 1), (0.2, 1, 0.2, 1), (0.3, 0.5, 1, 1))]
+            label = gl.GLTextItem(pos=b[f], text=f, color=pg.mkColor(*[int(255 * x) for x in c]))
+            for it in (line, joints, *axes, label):
+                it.setVisible(False)
+                self.view.addItem(it)
+            self.items[f] = (line, joints, axes, label)
+        self.table.setText("waiting for servo data\n(IDs 1-2 index, 3-4 middle,\n 5-6 ring, 7-8 thumb)")
+
+    def _triad(self, R, p, length, width, text):
+        gl = self.gl
+        for k, c in enumerate(((1, 0.2, 0.2, 1), (0.2, 1, 0.2, 1), (0.3, 0.5, 1, 1))):
+            self.view.addItem(gl.GLLinePlotItem(pos=np.array([p, p + length * R[:, k]]), color=c, width=width,
+                                                antialias=True))
+            self.view.addItem(gl.GLTextItem(pos=p + (length + 4) * R[:, k], text="xyz"[k],
+                                            color=pg.mkColor(*[int(255 * x) for x in c])))
+        self.view.addItem(gl.GLTextItem(pos=p + np.array([-12.0, -12.0, 0.0]), text=text, color=pg.mkColor(200, 200, 200)))
+
+    def update_angles(self, angles):
+        """angles: 8 servo angles [deg from MiddlePos] (nan = no data)."""
+        poses = self.model.forward(angles)
+        lines = ["wrist frame [mm]:", " x index -> ring, y -> fingertips,", " z back of the hand", ""]
+        for f in self.fingers:
+            line, joints, axes, label = self.items[f]
+            r = poses.get(f)
+            for it in (line, joints, *axes, label):
+                it.setVisible(r is not None)
+            if r is None:
+                lines += [f"{f}: no servo data", ""]
+                continue
+            pts = np.array([r["mcp_point"], r["pip_point"], r["tip"]])
+            line.setData(pos=pts)
+            joints.setData(pos=pts)
+            for k in range(3):
+                axes[k].setData(pos=np.array([r["tip"], r["tip"] + 18 * r["R"][:, k]]))
+            label.setData(pos=r["tip"] + 8 * r["R"][:, 1])
+            t, d, n = r["tip"], r["R"][:, 1], -r["R"][:, 2]
+            lines += [f"{f}{'  (on stop)' if r['at_stop'] else ''}",
+                      f"  tip       {t[0]:+7.1f} {t[1]:+7.1f} {t[2]:+7.1f}",
+                      f"  direction {d[0]:+7.3f} {d[1]:+7.3f} {d[2]:+7.3f}",
+                      f"  pad normal{n[0]:+7.3f} {n[1]:+7.3f} {n[2]:+7.3f}",
+                      f"  MCP {r['mcp']:5.1f}  PIP {r['pip']:5.1f}  abd {r['abd']:+5.1f} deg", ""]
+        self.table.setText("\n".join(lines))
+
+
 class Main(QtWidgets.QMainWindow):
     def __init__(self, args):
         super().__init__()
@@ -461,6 +553,9 @@ class Main(QtWidgets.QMainWindow):
         self.servo = None            # last servo frame (seq, t_us, phase, servos)
         self.grip = None             # last grip frame (grip_control)
         self.demo_kind = args.demo or "finger"
+        self.middle_pos = args.middle_pos   # MiddlePos of servos 1-8 (the sketch's values) for the 3D view
+        self.original = args.original
+        self.hand3d = None
 
         w = QtWidgets.QWidget()
         self.setCentralWidget(w)
@@ -487,6 +582,11 @@ class Main(QtWidgets.QMainWindow):
         self.fingerBtn.clicked.connect(lambda: self.send(b"m"))
         self.fingerBtn.setVisible(False)
         bar.addWidget(self.fingerBtn)
+        self.hand3dBtn = QtWidgets.QPushButton("3D hand")
+        self.hand3dBtn.setToolTip("3D view of the fingers and fingertip poses in the wrist frame (from the servo angles)")
+        self.hand3dBtn.clicked.connect(self.show_hand3d)
+        self.hand3dBtn.setVisible(False)
+        bar.addWidget(self.hand3dBtn)
         self.recBtn = QtWidgets.QPushButton("Record CSV")
         self.recBtn.setCheckable(True)
         self.recBtn.toggled.connect(self.toggle_rec)
@@ -707,6 +807,7 @@ class Main(QtWidgets.QMainWindow):
                     self.servoPanel.setVisible(True)
                     self.balance()
                     self.fingerBtn.setVisible(True)
+                    self.hand3dBtn.setVisible(True)
                     self.msg("servo data received (finger_monitor: 'Finger start/stop' runs the finger test)")
                 if not self.pauseBtn.isChecked():
                     self.servoPanel.add(time.perf_counter(), self.servo[2], self.servo[3])
@@ -738,6 +839,8 @@ class Main(QtWidgets.QMainWindow):
                 self.servoPanel.redraw()
             if self.gripPanel.isVisible():
                 self.gripPanel.redraw()
+            if self.hand3d is not None and self.hand3d.isVisible() and self.servo is not None:
+                self.hand3d.update_angles(self.servo_angles())
         now = time.perf_counter()
         if now - self.t_rate >= 1.0:
             self.rate = self.frames / (now - self.t_rate)
@@ -745,6 +848,28 @@ class Main(QtWidgets.QMainWindow):
             bad = self.src.parser.bad if self.src else 0
             self.status.setText(f"{self.rate:5.1f} frames/s   lost {self.lost}   bad frames {bad}   |   "
                                 f"{self.power}   |   {self.counters}")
+
+    def servo_angles(self):
+        """Angles of servos 1-8 [deg from MiddlePos] from the last servo frame (nan = no data). The ROS 2 source
+        sends them relative to MiddlePos already (the bridge's middle_pos)."""
+        ang = [float("nan")] * 8
+        ros = type(self.src).__name__ == "RosSource"
+        for s in self.servo[3]:
+            if 1 <= s["id"] <= 8 and s["ok"]:
+                ang[s["id"] - 1] = s["pos"] - (0.0 if ros else self.middle_pos[s["id"] - 1])
+        return ang
+
+    def show_hand3d(self):
+        if self.hand3d is None:
+            try:
+                self.hand3d = Hand3DWindow(self.original)
+            except ImportError as e:
+                self.msg(f"3D view needs PyOpenGL (pip install PyOpenGL): {e}")
+                return
+        self.hand3d.show()
+        self.hand3d.raise_()
+        if self.servo is not None:
+            self.hand3d.update_angles(self.servo_angles())
 
     def servo_cols(self, seq):
         """CSV columns of the servo frame sent just before data frame `seq` (empty if there is none)."""
@@ -782,6 +907,8 @@ class Main(QtWidgets.QMainWindow):
             self.src.close()
         if self.rec:
             self.rec[0].close()
+        if self.hand3d is not None:
+            self.hand3d.close()
         e.accept()
 
 
@@ -790,6 +917,13 @@ def gen_list(text):
     if not 1 <= len(gens) <= 4 or any(g not in (0, 3, 4) for g in gens) or (len(gens) == 1 and gens[0] == 0):
         raise argparse.ArgumentTypeError("4, 3 or up to 4 of 4 / 3 / 0 separated by commas")
     return gens
+
+
+def middle_list(text):
+    v = [float(x) for x in text.split(",")]
+    if len(v) != 8:
+        raise argparse.ArgumentTypeError("8 numbers separated by commas (servos 1-8)")
+    return v
 
 
 def main():
@@ -804,15 +938,24 @@ def main():
     ap.add_argument("--gen", type=gen_list, default=[4],
                     help="--demo: sensor generations, one for all 4 sensors (4 or 3) or one per sensor A,B,C,D "
                          "(e.g. 4,4,3,0; 0 = not used). The stream decides otherwise.")
+    ap.add_argument("--middle-pos", type=middle_list, default=[0.0] * 8,
+                    help="3D hand: MiddlePos of servos 1-8 in degrees, as in the sketch (e.g. 0,0,3,-2,0,0,0,0); "
+                         "not needed with --ros (the bridge's middle_pos applies)")
+    ap.add_argument("--original", action="store_true", help="3D hand: original AmazingHand (default: Enhanced)")
+    ap.add_argument("--hand3d", action="store_true", help="open the 3D hand window at start")
     ap.add_argument("--screenshot", help=argparse.SUPPRESS)  # for testing: save a PNG after 3 s and quit
     args = ap.parse_args()
     pg.setConfigOptions(antialias=True)
     app = QtWidgets.QApplication(sys.argv)
     win = Main(args)
     win.show()
+    if args.hand3d:
+        win.show_hand3d()
     if args.screenshot:
         def shot():
             win.grab().save(args.screenshot)
+            if win.hand3d is not None:
+                win.hand3d.grab().save(args.screenshot.replace(".png", "_3d.png"))
             app.quit()
         QtCore.QTimer.singleShot(3000, shot)
     sys.exit(app.exec())

@@ -19,14 +19,14 @@ from geometry_msgs.msg import WrenchStamped
 from rcl_interfaces.msg import Log
 from sensor_msgs.msg import JointState
 from std_srvs.srv import Trigger
-from tf2_msgs.msg import TFMessage
 
 from enchanting_hand_msgs.msg import GripState, Taxels
 from enchanting_hand_msgs.srv import Grip
 
 from hand_protocol import STEPS_DEG, CURRENT_MA, GRIP_PINCH, NAMES, GEN_TAXELS, encode_data
+from finger_kinematics import Finger
 
-FINGERS = ("index", "thumb")                        # fingertip positions (TF)
+FINGERS = ("index", "thumb")                        # fingertip / PIP positions for the side view
 SENSORS = ("index", "thumb", "middle", "ring")      # sensors A-D, the bridge's default sensor_names
 
 
@@ -41,7 +41,7 @@ class RosSource(threading.Thread):
         self.seq = 0
         self.wrench = [None] * len(SENSORS)          # latest (Fx, Fy, Fz) per sensor
         self.taxels = [None] * len(SENSORS)
-        self.tips = {}                              # e.g. "tip_index" -> (x, y, z) mm
+        self.kin = {f: Finger() for f in FINGERS}   # each in its own finger frame, as the firmware sends them
         self.joints = {}                            # joint name -> angle [deg from MiddlePos]
         self.target, self.kp, self.ki, self.state, self.mode = 1.0, 0.0, 0.0, 0, GRIP_PINCH
         if not rclpy.ok():
@@ -54,7 +54,6 @@ class RosSource(threading.Thread):
             n.create_subscription(Taxels, f"/hand/{f}/taxels", lambda m, k=k: self.on_taxels(k, m), 10)
         n.create_subscription(GripState, "/hand/grip_state", self.on_grip, 10)
         n.create_subscription(DiagnosticArray, "/diagnostics", self.on_diag, 10)
-        n.create_subscription(TFMessage, "/tf", self.on_tf, 50)
         n.create_subscription(Log, "/rosout", self.on_log, 50)
         self.cli_grip = n.create_client(Grip, "/hand/grip")
         self.cli = {name: n.create_client(Trigger, f"/hand/{name}") for name in ("release", "recalibrate")}
@@ -122,22 +121,19 @@ class RosSource(threading.Thread):
         flex, abd = (a1 - a2) / 2, (a1 + a2) / 2           # as in the firmware (index servos)
         v = [m.target * 100, m.force * 100, m.current, 0, 0, flex * 10, abd * 10, m.kp * 10, m.ki * 10,
              m.force_index * 100, m.force_thumb * 100]
+        tips = {}
+        for f in FINGERS:
+            if f"{f}_1" in self.joints and f"{f}_2" in self.joints:
+                r = self.kin[f].forward(self.joints[f"{f}_1"], self.joints[f"{f}_2"])
+                if r.get("ok"):
+                    tips[f"tip_{f}"], tips[f"pip_{f}"] = r["tip"], r["pip_point"]
         for part in ("tip", "pip"):
             for f in FINGERS:
-                xyz = self.tips.get(f"{part}_{f}")
-                v += [x * 10 for x in xyz] if xyz else [-32768] * 3
+                xyz = tips.get(f"{part}_{f}")
+                v += [x * 10 for x in xyz] if xyz is not None else [-32768] * 3
         v.append(m.mode)
         self.q.put((5, struct.pack("<IIB24h", self.seq, self.t_us(m.header.stamp), m.state,
                                    *[int(round(min(max(x, -32768), 32767))) for x in v])))
-
-    def on_tf(self, m):
-        for t in m.transforms:
-            c = t.child_frame_id
-            for f in FINGERS:
-                for part in ("tip", "pip"):
-                    if c == f"{f}_{part}":
-                        tr = t.transform.translation
-                        self.tips[f"{part}_{f}"] = (tr.x * 1000, tr.y * 1000, tr.z * 1000)
 
     def on_diag(self, m):
         for st in m.status:

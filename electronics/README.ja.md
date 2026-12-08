@@ -191,12 +191,12 @@ Teensy とセンサ・サーボを付けない状態で、USB-C に PD 充電器
 
 ### 5. 使ってみよう：センサを読む
 
-手に組み込む前に、基板・Teensy・触覚センサだけで試せます。[ソフトウェア編](../software/README.ja.md) の[準備](../software/README.ja.md#準備teensy-の開発環境)のあと、次の2つのサンプルでセンサが読めるかを確かめます。
+手に組み込む前に、基板・Teensy・触覚センサだけで試せます。[ソフトウェア編](../software/README.ja.md) の[準備](../software/README.ja.md#準備teensy-の開発環境)のあと、サンプル1 と PC ビューアで、センサが読めるかを確かめます。
 
-| サンプル | 内容 |
+| ソフト | 内容 |
 |---|---|
 | [サンプル1](../software/README.ja.md#サンプル1センサの値を文字で見るpaxini_test) | スケッチを書き込み、センサの値をシリアルモニタで見る |
-| [サンプル2](../software/README.ja.md#サンプル2pc-ビューアで見るpaxini_viewer) | PC ビューアで、測定点ごとの力と合力を見る |
+| [PC ビューア](../software/README.ja.md#pc-ビューアpaxini_viewer) | 同じスケッチのまま PC ビューアをつなぎ、測定点ごとの力と合力を見る |
 
 サーボを使うサンプルは、指を1本組み立てたら試せます（[6.](#指1本で試す)）。
 
@@ -209,11 +209,11 @@ Teensy とセンサ・サーボを付けない状態で、USB-C に PD 充電器
 
 | サンプル | 内容 |
 |---|---|
-| [サンプル3](../software/README.ja.md#サンプル3指1本を動かすah_finger_test) | Teensy 単独で指1本を動かす（`ah_finger_test`）。まずはこれ |
-| [サンプル4](../software/README.ja.md#サンプル4amazinghand-のサンプルを動かすservo_bridgeah_demo) | PC から AmazingHand の Python サンプル（FingerTest） |
-| [サンプル5](../software/README.ja.md#サンプル5指のテストとセンササーボのグラフ表示finger_monitor) | 指のテストと、センサ・サーボのグラフ |
-| [サンプル6](../software/README.ja.md#サンプル6触覚センサを使った把持力の制御grip_controlhls3606m) | 触覚センサを使った把持力の制御（HLS3606M のみ） |
-| [サンプル8](../software/README.ja.md#サンプル8サーボの角度から指先の位置を求めるfingertip_monitor) | サーボの角度から指先の位置を求める |
+| [サンプル2](../software/README.ja.md#サンプル2指1本を動かすah_finger_test) | Teensy 単独で指1本を動かす（`ah_finger_test`）。まずはこれ |
+| [サンプル3](../software/README.ja.md#サンプル3amazinghand-のサンプルを動かすservo_bridgeah_demo) | PC から AmazingHand の Python サンプル（FingerTest） |
+| [サンプル4](../software/README.ja.md#サンプル4指のテストとセンササーボのグラフ表示finger_monitor) | 指のテストと、センサ・サーボのグラフ |
+| [サンプル5](../software/README.ja.md#サンプル5触覚センサを使った把持力の制御grip_controlhls3606m) | 触覚センサを使った把持力の制御（HLS3606M のみ） |
+| [サンプル7](../software/README.ja.md#サンプル7サーボの角度から指先の位置を求めるfingertip_monitor) | サーボの角度から指先の位置を求める |
 
 センサを指先に付けた場合、ケーブルはまだ延長していないので、基板を指の付け根のすぐそばに置きます。
 
@@ -249,7 +249,7 @@ SPI は 1 MHz なので、全体で 20〜25 cm なら問題ないはずです。
 
 ### 7. 次のステップ
 
-残りのサンプル（サンプル4 の `ah_demo`、サンプル7、9、10）は、手全体を使います。[ソフトウェア編](../software/README.ja.md) で試してください。
+残りのサンプル（サンプル3 の `ah_demo`、サンプル6、8、9）は、手全体を使います。[ソフトウェア編](../software/README.ja.md) で試してください。
 
 ---
 

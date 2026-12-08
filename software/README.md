@@ -7,7 +7,7 @@ grip control, and programs that run the whole hand from the PC or ROS 2.
 
 ## Try it
 
-First, run the board and the Teensy with the tactile sensors and with the servos of one finger (examples 1–3). This works before the board goes into the hand.
+First, run the board and the Teensy with the tactile sensors and with the servos of one finger (examples 1 and 2). This works before the board goes into the hand.
 
 ### Preparation: Teensy development environment
 
@@ -72,64 +72,16 @@ A sensor that prints `nan` is not being read. Use `s` to see why.
 
 `PD_PG = HIGH` means USB-C PD was not negotiated (check that the charger or power bank supports 9 V).
 
-#### Example 2: the PC viewer (paxini_viewer)
+##### What it sends to the viewer
 
-[`software/paxini_viewer/paxini_viewer.py`](paxini_viewer/paxini_viewer.py)
+When the [PC viewer](#pc-viewer-paxini_viewer) connects, `paxini_test` stops printing text and streams:
 
-![PC viewer (demo mode)](images/paxini_viewer.png)
+| Data | Period | Shown in the viewer |
+|---|---|---|
+| Sensors (type 6): resultant and all taxels of every sensor in use, with its generation | 12 ms | One panel per sensor (taxel map, resultant plot) |
+| Status (type 2): input voltage, PD, per-sensor counts | 1 s | The line at the bottom of the window |
 
-- Taxel maps of the sensors in use (A, B; C, D on the board v0.7) (fingertip seen from above; color and dot size = Fz, line = Fx/Fy)
-- Resultant Fx/Fy/Fz values and plots of the last 10 seconds
-- Zeroing, CSV recording, pause
-- Receive rate (about 83 frames/s when normal), dropped frames, input voltage, PD status, communication error counts
-
-##### Installation
-
-With Python 3.10 or later:
-
-```powershell
-cd software/paxini_viewer
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-```
-
-##### Running
-
-```powershell
-.venv\Scripts\python paxini_viewer.py            # find and connect to the Teensy automatically
-.venv\Scripts\python paxini_viewer.py --port COM5
-.venv\Scripts\python paxini_viewer.py --demo     # try the UI without a sensor (4 GEN4 sensors)
-.venv\Scripts\python paxini_viewer.py --demo --gen 4,4,3,0   # A, B GEN4, C GEN3, D not used
-```
-
-On connecting, the viewer sends `B` to switch to binary output. On closing, it sends `T` to switch back to text.
-The data says which sensors are in use and the generation of each, so the viewer shows one panel per sensor with the
-GEN4 (85) or GEN3 (52) taxel layout, also for a mix. It still reads the older 2-sensor data of examples 5–7.
-
-##### Taxel coordinate table
-
-The taxel positions are read from Paxini's product data (`PX6AX-GEN4-DP-S2015-Elite.xlsx` in the "Coordinates of Taxels" folder).
-For the GEN3 the viewer looks for `PX6AX-GEN3-DP-S2015-Elite.xlsx` (the GEN3 bundle has not been checked; if the name differs, pass it with `--taxels`).
-This file is distributed by Paxini, so it is not in this repository. Use it in one of these ways:
-
-- Copy it into the same folder as `paxini_viewer.py`
-- Pass it with `--taxels "<bundle folder>\PX6AX-GEN4-DP-S2015-Elite.xlsx"` (for a GEN4 / GEN3 mix, give `--taxels` twice, once per file)
-
-If it is not found, or its taxel count does not match the sensor, the taxels are laid out on a grid in index order (positions differ from the real sensor).
-
-> The viewer assumes that the order of the data returned by the sensor is the same as the index order of the table.
-> Press one spot on the fingertip and check that the same place lights up on the map ("taxel numbers" shows the indices).
-
-##### CSV contents
-
-`Record CSV` saves to `logs/paxini_YYYYMMDD_HHMMSS.csv`. One row is one frame (12 ms).
-
-| Columns | Contents |
-|---|---|
-| `pc_time`, `seq`, `t_us` | PC time, frame number, Teensy time (µs) |
-| `A_ok`, `A_Fx_N`, `A_Fy_N`, `A_Fz_N` | Sensor A read OK, resultant force (N) |
-| `A_t1_fx` … `A_t85_fz` | Raw values of sensor A's taxels (Fx, Fy −128 to 127, Fz 0 to 255); up to `A_t52_fz` on the GEN3 |
-| `B_...`, `C_...`, `D_...` | The same for the other sensors in use (sensors set to 0 have no columns) |
+It sends no servo data, so no servo graphs or buttons appear.
 
 ### Moving one finger
 
@@ -152,7 +104,7 @@ The Serial Monitor also shows the power (about 9 V?) and a check of the servo bu
 
 > Reading the IDs was tested on real hardware with SCS0009 servos and an earlier version of the board. Changing an ID, and the STS3032 and HLS3606M: compiled only.
 
-#### Example 3: one finger (ah_finger_test)
+#### Example 2: one finger (ah_finger_test)
 
 Build one index finger (servo IDs 1 and 2, see [setting the IDs](#setting-the-servo-ids-servo_id)) and run it from the Teensy alone. It repeats close → open → torque off
 and prints the servo positions to the Serial Monitor.
@@ -168,10 +120,189 @@ and prints the servo positions to the Serial Monitor.
 
 > **Tested on real hardware** with SCS0009 servos and an earlier version of the board. STS3032 and HLS3606M: compiled only.
 
-The rest of this page has two parts:
+`ah_finger_test` only prints text to the Serial Monitor and sends nothing to the viewer (nor does `servo_id`).
 
+The rest of this page has three parts:
+
+- **[PC viewer](#pc-viewer-paxini_viewer)**: the PC program for looking at the data, shared by all examples
 - **[About the software](#about-the-software)**: list of programs, with or without ROS 2, and reference material such as the stream format
 - **[Steps](#steps)**: servo examples → grip control → the whole hand from the PC or ROS 2
+
+## PC viewer (paxini_viewer)
+
+[`software/paxini_viewer/paxini_viewer.py`](paxini_viewer/paxini_viewer.py)
+
+A PC program that shows the data from the Teensy sketches or from ROS 2 as graphs and pictures. There is not one viewer per
+example: **this one viewer shows all of them**. It looks at the kinds of data that arrive and shows only the panels and
+buttons they need. Each example says what its sketch sends to the viewer.
+
+![PC viewer (demo mode, 4 sensors)](images/paxini_viewer.png)
+
+### Installation
+
+With Python 3.10 or later:
+
+```powershell
+cd software/paxini_viewer
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+```
+
+### Running
+
+```powershell
+.venv\Scripts\python paxini_viewer.py            # find and connect to the Teensy automatically
+.venv\Scripts\python paxini_viewer.py --port COM5
+.venv\Scripts\python paxini_viewer.py --demo     # try it without hardware (table below)
+.venv\Scripts\python paxini_viewer.py --ros      # data from ROS 2 ("With ROS 2" below)
+.venv\Scripts\python paxini_viewer.py --demo hand --hand3d   # open the 3D hand ("3D hand" below)
+```
+
+On connecting to a Teensy, the viewer sends `B` to switch the sketch to binary output; on closing, it sends `T` to switch
+back to text. It reconnects by itself after you upload a sketch or replug the USB cable.
+
+Without hardware, `--demo` streams simulated data:
+
+| Option | Simulates |
+|---|---|
+| `--demo` (`--demo finger`) | `paxini_test` and `finger_monitor` (sensors and the two servos of one finger; Finger start/stop moves it) |
+| `--demo grip` | `grip_control` (simulated finger and object) |
+| `--demo pinch` | `pinch_control` (simulated index and thumb) |
+| `--demo hand` | `hand_firmware` (sensors, 8 servos, grip) |
+| add `--gen 4,4,3,0` | Generation of sensors A–D (4 = GEN4, 3 = GEN3, 0 = none); all GEN4 if omitted |
+
+### What arrives and what is shown
+
+| Data ([stream format](#stream-format-teensy--pc)) | Panels and buttons |
+|---|---|
+| Sensors (type 6, older type 1) | One panel per sensor in use: taxel map (fingertip seen from above; color and dot size = Fz, line = Fx/Fy), resultant Fx/Fy/Fz values and plots of the last 10 s. GEN4 (85 taxels) and GEN3 (52) may be mixed; each is drawn with its own layout |
+| Status (type 2) | The line at the bottom: receive rate (about 83 frames/s when normal), dropped frames, input voltage, PD status, error counts per sensor |
+| Servos (type 4) | Servo graphs (below) and the **3D hand** button ("3D hand" below). For a sketch that sends no grip data (`finger_monitor`), also the **Finger start/stop** button |
+| Grip (type 5) | The grip panel (below) |
+| Text (type 3) | Shown in the log (e.g. zeroing done) |
+
+Buttons for any data: **Recalibrate (zero)** (zero the sensors, with nothing touching them), **Record CSV**, **Freeze view**.
+
+#### Servo graphs
+
+Graphs of the last 10 s for every servo sent (2 to 8).
+
+| Graph | Contents |
+|---|---|
+| angle [deg] | Present position (solid) and goal (dashed), in degrees from the servo centre. No goal while the torque is off |
+| load [%] | Drive output to the motor (PWM duty, −100 to 100 %). A rough indication of torque: it jumps when the finger presses on something |
+| current [mA] | Motor current. Raw value × 6.5 mA (the HLS / STS3215 unit; not yet checked on the STS3032) |
+
+The line above the graphs also shows the voltage and temperature of each servo. Load and current are measured at the motor,
+so they include friction in the linkage and the gears; use the Paxini sensor for the actual contact force.
+
+#### Grip panel
+
+- Buttons and inputs: **Grip**, **Release**, target force, PI gains Kp and Ki (can be changed while gripping). With `hand_firmware`, **Grip** starts a pinch
+- Graphs: grip force with the target (dashed), current commands (PI output and the command of each servo)
+- For a pinch (`pinch_control`, `hand_firmware`): the force graph also shows \|F\| of the index and the thumb.
+  A side view (y–z) shows the index and the thumb as MCP → PIP → fingertip lines with the fingertip track of the last 2 s,
+  and the fingertip x, y, z. The sketch computes them from the servo angles with `FingerKinematics.h` (example 7),
+  **each in its own finger frame** (the two fingers are not drawn where they are in the hand)
+
+### 3D hand (wrist frame)
+
+When servo data arrives, a **3D hand** button appears. It opens a window with a 3D view in the wrist frame: the four
+fingers (MCP → PIP → fingertip lines) computed from the servo angles, and the position and direction of each fingertip,
+also as numbers. Drag to turn the view, scroll to zoom. The small three lines at each fingertip are its axes (x red,
+y green = pointing direction, z blue = nail side).
+
+![3D hand (simulated hand: index, middle and ring bent, thumb in the pinch pose)](images/hand3d.png)
+
+**Wrist frame** (right hand, mm):
+
+| | |
+|---|---|
+| Origin | Centre of the wrist flange (the face of Wrist_Interface that mounts on the arm): centre of the 6 screw holes on a 21 mm radius |
+| x | Across the palm, from the index towards the ring finger (away from the thumb) |
+| y | From the wrist towards the fingertips |
+| z | Out of the back of the hand (the palm faces −z) |
+
+The axes are those of the AmazingHand hand CAD (the R- parts); only the origin is moved to the wrist.
+
+**Fingertip frame** (one per finger): origin at the fingertip point (centre of the Paxini GEN4 pad), y = pointing
+direction of the distal segment, z = nail side (the pad faces −z), x = y × z. In the table, `direction` is y and
+`pad normal` is −z, both in the wrist frame.
+
+**Where the fingers sit** comes from the CAD screw holes: the index, middle and ring finger frames hang under Hand_Plate
+(holes F1–F3); the thumb's finger frame is screwed to the palm side of the Wrist_Interface front wall (3 holes in the
+wall). The placed frames were checked not to intersect Hand_Plate or Wrist_Interface. Inside each finger the
+calculation is that of example 7.
+
+| Finger | Base (MCP) [mm] | Pointing direction (straight finger) |
+|---|---|---|
+| Index | −24.5, 107.2, 11.5 | 0, 1, 0 |
+| Middle | 8.3, 101.2, 11.5 | 0.052, 0.999, 0 |
+| Ring | 40.5, 90.1, 11.5 | 0.122, 0.992, 0 |
+| Thumb | −24.5, 34.7, −28.1 | −0.342, 0, −0.940 (towards the palm side) |
+
+- The servo IDs decide the finger (1–2 index, 3–4 middle, 5–6 ring, 7–8 thumb); fingers without data are not drawn.
+  One-finger sketches such as `finger_monitor` show the index only, `pinch_control` the index and the thumb.
+- Over USB, pass the sketch's `MiddlePos` with `--middle-pos` (e.g. `--middle-pos 0,0,3,-2,0,0,0,0`, servos 1–8).
+  With ROS 2 it is not needed: the bridge's `middle_pos` applies.
+- For the original AmazingHand add `--original` (the middle and ring bases and the wrist face differ slightly).
+- `--hand3d` opens the window at start.
+- The calculation is in [`handlib/hand_model.py`](handlib/hand_model.py) (Python) and can be used from your own
+  programs (`HandModel().forward(8 servo angles)`). The ROS 2 bridge publishes TF with the same calculation (example 9).
+- Needs PyOpenGL (in `requirements.txt`).
+- Not checked on a real hand yet. In particular, check on the assembled hand which of the thumb's two servos is ID 7
+  (assumed: the same order as on the index) and that it is mounted the same way round; otherwise the thumb's sideways
+  direction in the view is mirrored.
+
+### Taxel coordinate table
+
+The taxel positions are read from Paxini's product data (`PX6AX-GEN4-DP-S2015-Elite.xlsx` in the "Coordinates of Taxels" folder).
+For the GEN3 the viewer looks for `PX6AX-GEN3-DP-S2015-Elite.xlsx` (the GEN3 bundle has not been checked; if the name differs, pass it with `--taxels`).
+This file is distributed by Paxini, so it is not in this repository. Use it in one of these ways:
+
+- Copy it into the same folder as `paxini_viewer.py`
+- Pass it with `--taxels "<bundle folder>\PX6AX-GEN4-DP-S2015-Elite.xlsx"` (for a GEN4 / GEN3 mix, give `--taxels` twice, once per file)
+
+If it is not found, or its taxel count does not match the sensor, the taxels are laid out on a grid in index order (positions differ from the real sensor).
+
+> The viewer assumes that the order of the data returned by the sensor is the same as the index order of the table.
+> Press one spot on the fingertip and check that the same place lights up on the map ("taxel numbers" shows the indices).
+
+### CSV contents
+
+**Record CSV** saves to `logs/paxini_YYYYMMDD_HHMMSS.csv`. One row is one frame (12 ms) and holds the sensors, servos and
+grip of the same cycle. Columns of data that does not arrive stay empty.
+
+| Columns | Contents |
+|---|---|
+| `pc_time`, `seq`, `t_us` | PC time, frame number, Teensy time (µs) |
+| `A_ok`, `A_Fx_N`, `A_Fy_N`, `A_Fz_N` | Sensor A read OK, resultant force (N) |
+| `A_t1_fx` … `A_t85_fz` | Raw values of sensor A's taxels (Fx, Fy −128 to 127, Fz 0 to 255); up to `A_t52_fz` on the GEN3 |
+| `B_...`, `C_...`, `D_...` | The same for the other sensors in use (sensors set to 0 have no columns) |
+| `servo_seq`, `phase` | Cycle number of the servo data (same as `seq`), finger phase (`stop`, `close`, `open`, `torque off`) |
+| `S1_id`, `S1_ok`, `S1_torque` | Servo ID, read OK, torque on |
+| `S1_goal_deg`, `S1_pos_deg`, `S1_speed_dps` | Goal and present position (degrees from centre), speed (deg/s) |
+| `S1_load_pct`, `S1_current_mA`, `S1_volt_V`, `S1_temp_C` | Load (%), current (mA, ×6.5), voltage, temperature |
+| `S2_...` to `S4_...` | The same for servos 2–4 (of the 8 servos of `hand_firmware`, the first 4 go into the CSV) |
+| `grip_state`, `grip_target_N`, `grip_force_N` | Grip state, target, grip force |
+| `grip_iflex_mA`, `grip_i1_mA`, `grip_i2_mA` | PI output, current command of each servo |
+| `grip_flex_deg`, `grip_abd_deg`, `grip_kp`, `grip_ki` | Flexion and sideways angle, gains |
+| `grip_f_index_N`, `grip_f_thumb_N`, `grip_tip_index_x_mm` … `grip_tip_thumb_z_mm` | For a pinch: \|F\| of the index and the thumb, fingertip positions |
+
+### With ROS 2
+
+While the `hand_bridge` node ([example 9](#example-9-the-whole-hand-from-ros-2-hand_firmware-ros2)) runs, `--ros` (or "ROS 2"
+in the port list) shows the same screens from the topics, and the buttons call the ROS 2 services. Source ROS 2 and the
+workspace first. It needs pyqtgraph and PySide6 in the Python that has rclpy, e.g.:
+
+```bash
+sudo apt install python3-venv
+python3 -m venv --system-site-packages ~/eh_venv && ~/eh_venv/bin/pip install pyqtgraph PySide6-Essentials
+~/eh_venv/bin/python software/paxini_viewer/paxini_viewer.py --ros
+```
+
+Servo goal, load, voltage and temperature are not in the ROS 2 topics and stay empty in this mode.
+Right after start-up only sensor A's panel may show until the other topics arrive.
 
 ## About the software
 
@@ -179,34 +310,34 @@ The rest of this page has two parts:
 
 | Example | Folder | Contents |
 |---|---|---|
-| [1](#example-1-sensor-values-as-text-paxini_test) | [`paxini_test/`](paxini_test/) | Teensy 4.0 sketch. Reads the two tactile sensors over SPI and prints text or streams to the viewer |
-| [2](#example-2-the-pc-viewer-paxini_viewer) | [`paxini_viewer/`](paxini_viewer/) | PC viewer (Python): taxel maps, resultant-force plots, zeroing, CSV recording |
+| [viewer](#pc-viewer-paxini_viewer) | [`paxini_viewer/`](paxini_viewer/) | PC viewer (Python), shared by all examples: sensors (taxel maps, resultant), servo and grip graphs, 3D hand in the wrist frame, zeroing, CSV recording; from USB, ROS 2 or simulated data |
+| [1](#example-1-sensor-values-as-text-paxini_test) | [`paxini_test/`](paxini_test/) | Teensy 4.0 sketch. Reads the tactile sensors (up to 4, GEN4 and GEN3 may be mixed) over SPI and prints text or streams to the viewer |
 | [IDs](#setting-the-servo-ids-servo_id) | [`servo_id/`](servo_id/) | Teensy sketch. Lists the servos on the bus and changes an ID; also checks the power and the servo bus |
-| [3](#example-3-one-finger-ah_finger_test) | [`ah_finger_test/`](ah_finger_test/) | Teensy sketch. One-finger test (SCS0009, STS3032, HLS3606M) on the Teensy alone |
-| [4](#example-4-the-amazinghand-examples-servo_bridge-ah_demo) | [`servo_bridge/`](servo_bridge/) | Teensy sketch. Makes the Teensy a USB servo adapter, so the AmazingHand Python examples run from the PC |
-| [4](#example-4-the-amazinghand-examples-servo_bridge-ah_demo) | [`ah_demo/`](ah_demo/) | Teensy sketch. AmazingHand Enhanced whole-hand demo on the Teensy alone |
-| [5](#example-5-finger-test-with-sensor-and-servo-graphs-finger_monitor) | [`finger_monitor/`](finger_monitor/) | Teensy sketch. Runs the finger test and sends the tactile sensors and servo position/load/current to the viewer for graphs and CSV |
-| [6](#example-6-grip-force-control-with-the-tactile-sensor-grip_control-hls3606m) | [`grip_control/`](grip_control/) | Teensy sketch. Holds the grip force measured by the fingertip sensor by commanding the HLS3606M motor current (PI control), with graphs and CSV in the viewer |
-| [7](#example-7-pinching-with-the-index-finger-and-thumb-pinch_control-hls3606m) | [`pinch_control/`](pinch_control/) | Teensy sketch. Index-thumb pinch: the thumb holds its position, the index keeps the mean force of both fingertip sensors at the target |
-| [8](#example-8-fingertip-position-from-the-servo-angles-fingertip_monitor) | [`fingertip_monitor/`](fingertip_monitor/) | Fingertip position and joint angles from the two servo angles of a finger (C++ `FingerKinematics.h`), and a Teensy sketch that shows them while you move the finger |
-| [9](#example-9-the-whole-hand-from-a-pc-program-hand_firmware-without-ros-2) | [`hand_firmware/`](hand_firmware/) | Teensy sketch for PC programs and ROS 2: streams all 8 servos and up to 4 sensors, takes position, torque, grip and pinch commands |
+| [2](#example-2-one-finger-ah_finger_test) | [`ah_finger_test/`](ah_finger_test/) | Teensy sketch. One-finger test (SCS0009, STS3032, HLS3606M) on the Teensy alone |
+| [3](#example-3-the-amazinghand-examples-servo_bridge-ah_demo) | [`servo_bridge/`](servo_bridge/) | Teensy sketch. Makes the Teensy a USB servo adapter, so the AmazingHand Python examples run from the PC |
+| [3](#example-3-the-amazinghand-examples-servo_bridge-ah_demo) | [`ah_demo/`](ah_demo/) | Teensy sketch. AmazingHand Enhanced whole-hand demo on the Teensy alone |
+| [4](#example-4-finger-test-with-sensor-and-servo-graphs-finger_monitor) | [`finger_monitor/`](finger_monitor/) | Teensy sketch. Runs the finger test and sends the tactile sensors and servo position/load/current to the viewer for graphs and CSV |
+| [5](#example-5-grip-force-control-with-the-tactile-sensor-grip_control-hls3606m) | [`grip_control/`](grip_control/) | Teensy sketch. Holds the grip force measured by the fingertip sensor by commanding the HLS3606M motor current (PI control), with graphs and CSV in the viewer |
+| [6](#example-6-pinching-with-the-index-finger-and-thumb-pinch_control-hls3606m) | [`pinch_control/`](pinch_control/) | Teensy sketch. Index-thumb pinch: the thumb holds its position, the index keeps the mean force of both fingertip sensors at the target |
+| [7](#example-7-fingertip-position-from-the-servo-angles-fingertip_monitor) | [`fingertip_monitor/`](fingertip_monitor/) | Fingertip position and joint angles from the two servo angles of a finger (C++ `FingerKinematics.h`), and a Teensy sketch that shows them while you move the finger |
+| [8](#example-8-the-whole-hand-from-a-pc-program-hand_firmware-without-ros-2) | [`hand_firmware/`](hand_firmware/) | Teensy sketch for PC programs and ROS 2: streams all 8 servos and up to 4 sensors, takes position, torque, grip and pinch commands |
 | — | [`handlib/`](handlib/) | Python modules shared by the PC programs (no ROS): USB protocol and `HandClient`, simulated hand, finger kinematics, tests |
-| [9](#example-9-the-whole-hand-from-a-pc-program-hand_firmware-without-ros-2) | [`examples/`](examples/) | `hand_simple.py`: the smallest PC program that reads and moves the hand without ROS 2 |
-| [10](#example-10-the-whole-hand-from-ros-2-hand_firmware-ros2) | [`ros2/`](ros2/) | ROS 2 packages: `enchanting_hand` (bridge node) and `enchanting_hand_msgs` |
+| [8](#example-8-the-whole-hand-from-a-pc-program-hand_firmware-without-ros-2) | [`examples/`](examples/) | `hand_simple.py`: the smallest PC program that reads and moves the hand without ROS 2 |
+| [9](#example-9-the-whole-hand-from-ros-2-hand_firmware-ros2) | [`ros2/`](ros2/) | ROS 2 packages: `enchanting_hand` (bridge node) and `enchanting_hand_msgs` |
 | extra | [`linkage_viewer/`](linkage_viewer/) | Extra: side-view simulation of the finger linkage (Python, [Extra: finger linkage viewer](#extra-finger-linkage-viewer)) |
 
 ### Using the whole hand from the PC: with or without ROS 2
 
 Both use the same Teensy sketch, `hand_firmware`, and the same
-USB link (examples 9 and 10):
+USB link (examples 8 and 9):
 
-| | Without ROS 2 (example 9) | With ROS 2 (example 10) |
+| | Without ROS 2 (example 8) | With ROS 2 (example 9) |
 |---|---|---|
 | PC side | your Python program with `handlib/hand_protocol.py` (`HandClient`), e.g. `examples/hand_simple.py`; the viewer on the USB port | the `hand_bridge` node owns the USB port; other nodes use topics and services; the viewer listens to ROS 2 |
 | Needs | Python, pyserial, numpy (Windows, macOS or Linux) | Ubuntu 24.04 + ROS 2 Jazzy (native or WSL2 on Windows) |
 | Good for | quick tests, your own scripts, Windows | combining with arms, cameras, MoveIt, recording with rosbag2 |
 
-The single-purpose sketches of examples 1–8 stay as simple examples that need neither.
+The single-purpose sketches of examples 1–7 stay as simple examples that need neither.
 
 ### Stream format (Teensy → PC)
 
@@ -225,9 +356,9 @@ CRC8 covers type through the end of payload and uses the same method as the sens
 | 2 status | 1 s | input voltage mV u16, PD_PG u8, then ok, crc_err, no_response (u32) for each sensor (A–D; A and B for type 1 sketches) |
 | 3 text | as needed | ASCII message (e.g. recalibration done) |
 | 4 servo | 12 ms, before each data frame (`finger_monitor`, `grip_control`, `pinch_control` with 4 servos) | `seq` u32 (same as the data frame that follows), `t_us` u32, phase u8 (0 stop, 1 close, 2 open, 3 torque off), number of servos u8, then per servo 14 bytes: ID u8, flags u8 (bit0 read OK, bit1 torque on, bit2 goal valid), goal, position (2048 = centre, 4096 per turn), speed (steps/s), load (0.1 %), current (raw) as int16, voltage u8 (0.1 V), temperature u8 (°C) |
-| 5 grip | 12 ms, between the servo and the data frame (`grip_control`, `pinch_control`) | `seq` u32, `t_us` u32, state u8 (0 idle, 1 approach, 2 grip, 3 release), then int16: target, force (0.01 N), PI output, current command of servo 1 and 2 (mA), flexion, sideways angle (0.1°), Kp (0.1 mA/N), Ki (0.1 mA/N/s); `pinch_control` adds \|F\| of the index and the thumb (0.01 N), then fingertip x y z of the index and the thumb and PIP axis centre x y z of both (0.1 mm, each in its own finger frame, example 8; −32768 = none) |
+| 5 grip | 12 ms, between the servo and the data frame (`grip_control`, `pinch_control`) | `seq` u32, `t_us` u32, state u8 (0 idle, 1 approach, 2 grip, 3 release), then int16: target, force (0.01 N), PI output, current command of servo 1 and 2 (mA), flexion, sideways angle (0.1°), Kp (0.1 mA/N), Ki (0.1 mA/N/s); `pinch_control` adds \|F\| of the index and the thumb (0.01 N), then fingertip x y z of the index and the thumb and PIP axis centre x y z of both (0.1 mm, each in its own finger frame, example 7; −32768 = none) |
 
-`hand_firmware` (example 9) sends type 4 for all 8 servos and adds the grip mode (0 one finger, 1 pinch) as the last
+`hand_firmware` (example 8) sends type 4 for all 8 servos and adds the grip mode (0 one finger, 1 pinch) as the last
 int16 of type 5. It also takes these frames **from the PC** (same framing; encoders in `handlib/hand_protocol.py`):
 
 | type | payload |
@@ -273,14 +404,14 @@ SCK, MOSI and MISO, and its own three CS lines; only the selected sensor drives 
   (`ARRAYS_PER_CYCLE`): with 3–4 sensors the taxel maps update every 24 ms.
 - A sensor that does not answer is retried only every 0.5 s, so a connector set to 4 or 3 with nothing plugged in
   costs almost no time (its `no_response` count grows).
-- The single-purpose sketches of examples 5–7 still read sensors A and B of one generation (`PAXINI_GEN`).
+- The single-purpose sketches of examples 4–6 still read sensors A and B of one generation (`PAXINI_GEN`).
 - The GEN3 side follows the GEN3 manual and has not been tried on hardware.
 
 ### Servo differences and the board's servo bus
 
 **HLS3606M.** The Feetech **HLS3606M** has the same size as the STS3032 and can also be driven by motor current
-(constant-current mode, for force control). The Teensy sketches in examples 3–5 work with either servo; choose it
-at the top of the sketch (example 3). Differences the sketches handle for you ([`BoardServo.h`](ah_demo/BoardServo.h)):
+(constant-current mode, for force control). The Teensy sketches in examples 2–4 work with either servo; choose it
+at the top of the sketch (example 2). Differences the sketches handle for you ([`BoardServo.h`](ah_demo/BoardServo.h)):
 
 | | STS3032 | HLS3606M |
 |---|---|---|
@@ -291,7 +422,7 @@ at the top of the sketch (example 3). Differences the sketches handle for you ([
 | Current reading | ×6.5 mA (assumed) | ×6.5 mA (Feetech example) |
 
 The HLS3606M must be in position mode (mode 0, the factory setting). If you have tried the current mode (`EleMode()`),
-set it back with `ServoMode(id)`. With the Python examples (example 4), positions work the same, but speeds are
+set it back with `ServoMode(id)`. With the Python examples (example 3), positions work the same, but speeds are
 50 times too fast for the HLS3606M (in practice: full speed); divide the speeds in the scripts by 50.
 HLS support is **compiled only, not tested on a servo yet**; the HLS present-speed unit is assumed to be the same as the goal-speed unit.
 
@@ -334,14 +465,14 @@ The examples are numbered from the easiest to try.
 
 | Examples | What you need |
 |---|---|
-| 1–3 | The board, the Teensy, the tactile sensors and one finger ([Try it](#try-it)) |
-| 4 | AmazingHand servos (an assembled finger or hand) |
-| 5–8 | Both sensors and servos (6 and 7 need HLS3606M servos) |
-| 9, 10 | The assembled hand, run from a PC program or from ROS 2 |
+| 1, 2 | The board, the Teensy, the tactile sensors and one finger ([Try it](#try-it)) |
+| 3 | AmazingHand servos (an assembled finger or hand) |
+| 4–7 | Both sensors and servos (5 and 6 need HLS3606M servos) |
+| 8, 9 | The assembled hand, run from a PC program or from ROS 2 |
 
 ### Moving the servos
 
-Example 4 shows how to run the [AmazingHand](https://github.com/pollen-robotics/AmazingHand) servo examples with this board,
+Example 3 shows how to run the [AmazingHand](https://github.com/pollen-robotics/AmazingHand) servo examples with this board,
 either from the PC (`servo_bridge`) or as a whole-hand demo on the Teensy alone (`ah_demo`).
 
 > These programs compile, but have **not been tested on the real board yet**.
@@ -358,7 +489,7 @@ Connect the Teensy's micro-USB to the PC as well (for uploading, and for running
 
 For the differences between the servo types and why the AmazingHand Arduino examples need changes, see [Servo differences and the board's servo bus](#servo-differences-and-the-boards-servo-bus).
 
-#### Example 4: the AmazingHand examples (servo_bridge, ah_demo)
+#### Example 3: the AmazingHand examples (servo_bridge, ah_demo)
 
 ##### From the PC (servo_bridge)
 
@@ -430,6 +561,8 @@ Changes from the AmazingHand examples:
 | Bus | `Serial1` only | `Serial1.transmitterEnable(2)` and echo removal ([`BoardServo.h`](ah_demo/BoardServo.h)) |
 | Finger test | torque stays on | torque is switched back on at the start of every cycle |
 
+`servo_bridge` and `ah_demo` send nothing to the viewer.
+
 To drive the servos from your own sketch, copy `BoardServo.h` next to it and use `BoardServo`
 (the servo type is chosen the same way). `MoveTo()` / `SyncMoveTo()` take positions in the servo's steps (`servoPos()` converts from degrees)
 and speeds in steps/s; `Update(id)` reads the feedback block, then `ReadPos(-1)`, `ReadLoad(-1)`, `ReadCurrent(-1)` …
@@ -449,51 +582,39 @@ void setup() {
 
 ### Combining the sensors and the servos
 
-These add the tactile sensors to the finger test of example 3.
+These add the tactile sensors to the finger test of example 2.
 
-#### Example 5: finger test with sensor and servo graphs (finger_monitor)
+#### Example 4: finger test with sensor and servo graphs (finger_monitor)
 
-[`finger_monitor/finger_monitor.ino`](finger_monitor/finger_monitor.ino) runs the finger test of example 3 and,
-at the same time, sends the tactile sensors and the two servos to the PC viewer of [example 2](#example-2-the-pc-viewer-paxini_viewer).
-The viewer shows them as graphs and can save everything to one CSV.
+[`finger_monitor/finger_monitor.ino`](finger_monitor/finger_monitor.ino) runs the finger test of example 2 and,
+at the same time, sends the tactile sensors and the two servos to the [PC viewer](#pc-viewer-paxini_viewer).
 
 ![Viewer with finger_monitor (demo mode)](images/finger_monitor.png)
 
 1. Install the FTServo library ([setting the IDs](#setting-the-servo-ids-servo_id)) and open `finger_monitor/finger_monitor.ino`.
-   Choose the servo type (example 3) and set `ID_1`, `ID_2`, `MiddlePos_1`, `MiddlePos_2` at the top (as in `ah_finger_test`) and `PAXINI_GEN` (4 or 3).
+   Choose the servo type (example 2) and set `ID_1`, `ID_2`, `MiddlePos_1`, `MiddlePos_2` at the top (as in `ah_finger_test`) and `PAXINI_GEN` (4 or 3).
 2. Upload it (Teensy 4.0, USB Type **Serial**).
-3. Start the viewer as in example 2. When servo data arrives, the servo graphs and the **Finger start/stop** button appear.
+3. Start the viewer.
 4. Press **Finger start/stop**: close 3 s → open 1 s → torque off 3 s, repeated. Press it again to stop (torque off).
    The finger does not move until you press the button.
-5. **Record CSV** saves the sensors and the servos of each 12 ms cycle in one row.
 
-What the servo graphs show (both servos, last 10 s):
+**What it sends to the viewer** (every 12 ms, status every second):
 
-| Graph | Contents |
+| Data | Shown in the viewer |
 |---|---|
-| angle [deg] | Present position (solid) and goal (dashed), in degrees from the servo centre. No goal while the torque is off |
-| load [%] | Drive output to the motor (PWM duty, −100 to 100 %). A rough indication of torque: it jumps when the finger presses on something |
-| current [mA] | Motor current. Raw value × 6.5 mA (the HLS / STS3215 unit; not yet checked on the STS3032) |
+| Sensors A and B (type 1, generation `PAXINI_GEN`) | Panels of sensors A and B |
+| 2 servos (type 4): goal and present position, speed, load, current, voltage, temperature, finger phase | [Servo graphs](#servo-graphs) and the **Finger start/stop** button |
+| Status (type 2) | The line at the bottom |
 
-The line above the graphs also shows the voltage and temperature of each servo. Load and current are measured at the motor,
-so they include friction in the linkage and the gears; use the Paxini sensor for the actual contact force.
-
-Servo columns in the CSV (empty when the sketch is `paxini_test`):
-
-| Columns | Contents |
-|---|---|
-| `servo_seq`, `phase` | Cycle number (same as `seq`), finger phase (`stop`, `close`, `open`, `torque off`) |
-| `S1_id`, `S1_ok`, `S1_torque` | Servo ID, read OK, torque on |
-| `S1_goal_deg`, `S1_pos_deg`, `S1_speed_dps` | Goal and present position (degrees from centre), speed (deg/s) |
-| `S1_load_pct`, `S1_current_mA`, `S1_volt_V`, `S1_temp_C` | Load (%), current (mA, ×6.5 as above), voltage, temperature |
-| `S2_...` | The same for the second servo |
+**Record CSV** adds the servo columns (`phase`, `S1_…`, `S2_…`) to the sensor columns ([CSV contents](#csv-contents)).
+`python paxini_viewer.py --demo` runs it with a simulated finger.
 
 Without the viewer, the sketch prints a summary line 10 times a second to the Serial Monitor
 (commands: `m` start/stop the finger, `c` zero the sensors, `s` status, `p` pause).
 
 > Compiled and tried with the viewer's demo mode (`--demo`, a simulated finger); **not tested on the real board yet**.
 
-#### Example 6: grip-force control with the tactile sensor (grip_control, HLS3606M)
+#### Example 5: grip-force control with the tactile sensor (grip_control, HLS3606M)
 
 [`grip_control/grip_control.ino`](grip_control/grip_control.ino) closes one finger on an object and holds the
 grip force measured by the fingertip Paxini sensor at a target value, by commanding the motor current of the
@@ -516,7 +637,7 @@ Steps:
 
 1. Install the FTServo library ([setting the IDs](#setting-the-servo-ids-servo_id)). Open `grip_control/grip_control.ino` and set at the top:
    `ID_1`, `ID_2`, `MiddlePos_1`, `MiddlePos_2` (as in `ah_finger_test`), `SENSOR` (fingertip sensor of this finger: 0 = A/J1, 1 = B/J2), `PAXINI_GEN`.
-2. Upload it and start the viewer (example 2). The grip panel appears with **Grip** / **Release**, the target force and the PI gains.
+2. Upload it and start the viewer. The grip panel appears with **Grip** / **Release**, the target force and the PI gains.
 3. **Zero the sensors first** (Recalibrate, with nothing touching them; only accepted while idle).
 4. For the first try, use a soft object and a small target (0.5–1 N). Press **Grip**.
    **If the finger opens instead of closing when the grip starts**, press Release and set `CURRENT_SIGN = -1` in the sketch.
@@ -531,32 +652,39 @@ Steps:
 | `F_CONTACT_N`, `F_ABORT_N`, `FLEX_LIMIT_DEG`, `GRIP_TIMEOUT_MS` | 0.3 N, 8 N, 85°, 30 s | Contact detection and safety stops |
 | `APPROACH_SPEED`, `APPROACH_LIMIT` | 1.5 rad/s, 80 (520 mA) | Approach |
 
-The graphs show the grip force with the target (dashed) and the current commands (PI output and the two servos);
-the servo graphs of example 5 are shown as well. **Record CSV** adds the columns `grip_state`, `grip_target_N`, `grip_force_N`,
-`grip_iflex_mA`, `grip_i1_mA`, `grip_i2_mA`, `grip_flex_deg`, `grip_abd_deg`, `grip_kp`, `grip_ki`.
-`python paxini_viewer.py --demo grip` shows the panel with a simulated finger and object.
+**What it sends to the viewer** (every 12 ms, status every second):
+
+| Data | Shown in the viewer |
+|---|---|
+| Sensors A and B (type 1) | Panels of sensors A and B |
+| 2 servos (type 4) | [Servo graphs](#servo-graphs) |
+| Grip (type 5): state, target, grip force, PI output, current commands of the two servos, flexion and sideways angle, Kp, Ki | [Grip panel](#grip-panel) (buttons, force and current graphs) |
+| Status (type 2) | The line at the bottom |
+
+**Record CSV** adds the servo and the grip columns (`grip_…`) ([CSV contents](#csv-contents)).
+`python paxini_viewer.py --demo grip` runs it with a simulated finger and object.
 
 Serial Monitor commands: `g` grip, `r` release, `F<N>` target, `P<val>` Kp, `I<val>` Ki, `c` zero, `s` status, `p` pause.
 
 > Compiled and tried with the viewer's simulation only; **not tested with servos yet**. The gains are only a starting point.
 > The current mode is switched by writing the servo's mode register, as in Feetech's examples. The sketch sets position mode again at start-up and on release.
 
-#### Example 7: pinching with the index finger and thumb (pinch_control, HLS3606M)
+#### Example 6: pinching with the index finger and thumb (pinch_control, HLS3606M)
 
 [`pinch_control/pinch_control.ino`](pinch_control/pinch_control.ino) pinches an object between the index finger and the thumb
-and controls the grip force with both fingertip sensors. It works like example 6, with these differences:
+and controls the grip force with both fingertip sensors. It works like example 5, with these differences:
 
 1. **Approach**: the index and the thumb close together (position mode, low current limit) towards the AmazingHand
    "Pinched" pose (index 80 / −80, thumb −10 / −80 on a right hand).
 2. **Contact** on either sensor: the **thumb stops and holds that position** (position mode, current limit 1.3 A).
    The **index switches to current mode**.
 3. **Grip force** = mean of the two sensors' force magnitudes, |F| = √(Fx² + Fy² + Fz²).
-   PI control turns it into the index closing current, as in example 6. If the index touched first, it pushes the object on until it meets the thumb.
+   PI control turns it into the index closing current, as in example 5. If the index touched first, it pushes the object on until it meets the thumb.
 4. **Release**: both fingers open.
 
 ![Viewer with pinch_control (demo mode, simulated fingers)](images/pinch_control.png)
 
-Settings at the top of the sketch (the others are as in example 6):
+Settings at the top of the sketch (the others are as in example 5):
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -567,18 +695,20 @@ Settings at the top of the sketch (the others are as in example 6):
 | `IDX_OPEN`, `IDX_PINCH`, `THB_OPEN`, `THB_PINCH_R`/`_L` | as `ah_demo` | Open and pinch poses (angles of the two servos) |
 | `THUMB_HOLD_LIMIT` | 200 (1.3 A) | Thumb current limit while holding its position |
 
-The viewer is the same as in example 6; the force graph also shows |F| of the index and the thumb, and the servo graphs show
-all four servos. A side view (y–z) shows the index and the thumb as MCP → PIP → fingertip lines with the fingertip track of the
-last 2 s, and the fingertip x, y, z. The sketch computes them from the servo angles with `FingerKinematics.h` (example 8),
-**each in its own finger frame** (the two fingers are not drawn where they are in the hand).
-The CSV gets `grip_f_index_N`, `grip_f_thumb_N`, the fingertip positions `grip_tip_index_x_mm` … `grip_tip_thumb_z_mm`
-and the servo columns `S1_…` to `S4_…` (index, thumb).
+**What it sends to the viewer** (differences from example 5):
+
+| Data | Shown in the viewer |
+|---|---|
+| 4 servos (type 4; index, then thumb) | [Servo graphs](#servo-graphs) for 4 servos |
+| Grip (type 5) plus \|F\| of the index and the thumb and their fingertip and PIP axis positions (`FingerKinematics.h`, example 7) | In the [grip panel](#grip-panel): \|F\| of both fingers in the force graph, and the side view of the fingers |
+
+**Record CSV** has the servo columns `S1_…` to `S4_…` and adds `grip_f_index_N`, `grip_f_thumb_N` and the fingertip positions.
 `python paxini_viewer.py --demo pinch` shows it with simulated fingers.
 
-> Compiled and tried with the viewer's simulation only; **not tested with servos yet**. Check `CURRENT_SIGN` first, as in example 6.
+> Compiled and tried with the viewer's simulation only; **not tested with servos yet**. Check `CURRENT_SIGN` first, as in example 5.
 > Whether the thumb and the index tip meet well in the pinch pose depends on the real hand; adjust the poses if needed.
 
-#### Example 8: fingertip position from the servo angles (fingertip_monitor)
+#### Example 7: fingertip position from the servo angles (fingertip_monitor)
 
 [`handlib/finger_kinematics.py`](handlib/finger_kinematics.py) (Python) and
 [`fingertip_monitor/FingerKinematics.h`](fingertip_monitor/FingerKinematics.h) (C++, for the Teensy) compute, from the two
@@ -630,28 +760,29 @@ the servo shafts at x ±6.05, y −32.0 (STS3032 drawing), the horn balls 9.9 mm
 leaves the servos limp. Move the finger by hand: the Serial Monitor shows the servo angles, joint angles and fingertip
 position 10 times a second (`t` = torque on/off). Set `ID_1`, `ID_2`, `MiddlePos_1`, `MiddlePos_2` and the servo type at the top.
 The time of one calculation on the Teensy is printed too.
+It sends nothing to the viewer (examples 6 and 8 show fingertip positions in the viewer).
 
 ### Moving the whole hand
 
 Both use the same Teensy sketch, `hand_firmware` ([with or without ROS 2](#using-the-whole-hand-from-the-pc-with-or-without-ros-2)).
 
-#### Example 9: the whole hand from a PC program (hand_firmware, without ROS 2)
+#### Example 8: the whole hand from a PC program (hand_firmware, without ROS 2)
 
 [`hand_firmware/hand_firmware.ino`](hand_firmware/hand_firmware.ino) is a general sketch for PC programs. Every 12 ms it
 reads all 8 servos and the sensors (up to 4) and streams them (the [Stream format (Teensy → PC)](#stream-format-teensy--pc)). It takes commands from the PC:
 - servo targets (degrees from MiddlePos, speed in °/s)
 - torque on/off per servo
-- grip: one finger (the index on an object) or pinch (index and thumb, as in example 7), with target force and PI gains
+- grip: one finger (the index on an object) or pinch (index and thumb, as in example 6), with target force and PI gains
 - release
 - sensor zeroing
 
-The grip works as in examples 6 and 7 and needs **HLS3606M** servos; with STS3032 the grip command is refused and
+The grip works as in examples 5 and 6 and needs **HLS3606M** servos; with STS3032 the grip command is refused and
 position control works as usual. While a grip runs, position commands to the gripping servos are ignored.
 **The servos start with the torque off**; the PC switches it on.
 
-Settings at the top of the sketch: servo type (example 3), `SERVO_ID[8]` (1–8: index 1–2, middle 3–4, ring 5–6, thumb 7–8),
+Settings at the top of the sketch: servo type (example 2), `SERVO_ID[8]` (1–8: index 1–2, middle 3–4, ring 5–6, thumb 7–8),
 `MiddlePos[8]`, `Side`, `SENSOR_GEN` (generation per connector A–D, as in example 1; default A, B = GEN4, C, D = 0),
-`SENSOR_INDEX` / `SENSOR_THUMB` (the sensors the grip uses: 0 = A/J1, 1 = B/J2), and the grip settings of example 6.
+`SENSOR_INDEX` / `SENSOR_THUMB` (the sensors the grip uses: 0 = A/J1, 1 = B/J2), and the grip settings of example 5.
 In the Serial Monitor the single letters of the other sketches still work (`g` pinch, `r`, `F2.0`, `P80`, `I300`, `c`, `s`).
 
 **PC side: [`handlib/`](handlib/)** (Python, no ROS; pyserial + numpy):
@@ -660,7 +791,8 @@ In the Serial Monitor the single letters of the other sketches still work (`g` p
 |---|---|
 | `hand_protocol.py` | Frames, decoders, command encoders, `SerialLink` (USB, reconnects after an upload or unplug), `HandClient` |
 | `hand_sim.py` | Simulated sketches (`FakeHand` = hand_firmware) for tests without hardware |
-| `finger_kinematics.py` | Fingertip position from the servo angles (example 8) |
+| `finger_kinematics.py` | Fingertip position from the servo angles (example 7) |
+| `hand_model.py` | Position and direction of the four fingertips in the wrist frame ([3D hand](#3d-hand-wrist-frame)) |
 | `test_hand_protocol.py` | Tests: `python test_hand_protocol.py` |
 
 [`examples/hand_simple.py`](examples/hand_simple.py) is the smallest program: torque on, move two fingers, pinch at 1 N and
@@ -680,12 +812,21 @@ hand.servos, hand.sensors, hand.grip        # latest data
 hand.release(); hand.close()
 ```
 
-The viewer (example 2) shows everything from `hand_firmware`: the sensors, the 8 servos, the grip panel and the fingertip
-side view. `python paxini_viewer.py --demo hand` runs it with the simulated hand.
+**What it sends to the viewer** (every 12 ms, status every second):
+
+| Data | Shown in the viewer |
+|---|---|
+| Sensors (type 6): the resultant of every sensor set in `SENSOR_GEN` (up to 4, GEN4 and GEN3 may be mixed); taxels of 2 sensors per cycle, in turn | One panel per sensor in use |
+| 8 servos (type 4) | [Servo graphs](#servo-graphs) for 8 servos |
+| Grip (type 5): the same as example 6, plus the grip mode | [Grip panel](#grip-panel) and the side view of the fingers |
+| Status (type 2) | The line at the bottom |
+
+Your program (`HandClient`) and the viewer cannot open the same USB port at the same time: use one of them, or use ROS 2
+(example 9). `python paxini_viewer.py --demo hand` runs it with the simulated hand.
 
 > Compiled and tried with the simulated hand only; **not tested on the real board yet**.
 
-#### Example 10: the whole hand from ROS 2 (hand_firmware, ros2)
+#### Example 9: the whole hand from ROS 2 (hand_firmware, ros2)
 
 ```
 Teensy (hand_firmware) --USB, the stream format--> hand_bridge node --ROS 2 topics / services--> other nodes, viewer, RViz, rosbag2
@@ -722,11 +863,12 @@ Set `middle_pos` in `ros2/enchanting_hand/config/hand.yaml` to the same values a
 | Name | Type | Contents |
 |---|---|---|
 | `/hand/joint_states` | `sensor_msgs/JointState` | 8 servos `index_1` … `thumb_2`: angle from MiddlePos [rad], speed [rad/s], effort = motor current [A] |
-| `/hand/<sensor>/wrench` | `geometry_msgs/WrenchStamped` | Resultant force of each sensor in use [N]. `<sensor>` = `sensor_names` in `hand.yaml`: `index` (A), `thumb` (B), `middle` (C), `ring` (D) |
+| `/hand/<sensor>/wrench` | `geometry_msgs/WrenchStamped` | Resultant force of each sensor in use [N]. `<sensor>` = `sensor_names` in `hand.yaml`: `index` (A), `thumb` (B), `middle` (C), `ring` (D). frame_id `<sensor>_tip` (whether the sensor axes match the fingertip frame is not checked yet) |
 | `/hand/<sensor>/taxels` | `enchanting_hand_msgs/Taxels` | Raw taxel values (85 on GEN4, 52 on GEN3) |
 | `/hand/grip_state` | `enchanting_hand_msgs/GripState` | State, mode, target, grip force, \|F\| of both sensors, current, gains |
 | `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | Input voltage, USB-C PD, sensor error counters (1 Hz) |
-| `/tf` | | `index_tip`, `index_pip` in `index_base`; `thumb_tip`, `thumb_pip` in `thumb_base` (example 8; where the finger bases are in the hand is not defined yet) |
+| `/tf` | | `<finger>_tip` (fingertip position and orientation) and `<finger>_pip` in the wrist frame `hand_wrist`; `<finger>` = `index`, `middle`, `ring`, `thumb` ([3D hand](#3d-hand-wrist-frame)) |
+| `/tf_static` | | `<finger>_base` (finger base = MCP, the finger frame of example 7) in `hand_wrist` |
 | `/hand/joint_commands` (subscribed) | `trajectory_msgs/JointTrajectory` | Last point: positions [rad from MiddlePos], velocities [rad/s] (optional) |
 | `/hand/grip` (service) | `enchanting_hand_msgs/Grip` | Start a grip (mode, target N, Kp, Ki; 0 = unchanged) or change it while gripping |
 | `/hand/release`, `/hand/recalibrate` | `std_srvs/Trigger` | Release; zero the sensors (only while idle) |
@@ -738,17 +880,11 @@ ros2 topic pub --once /hand/joint_commands trajectory_msgs/msg/JointTrajectory \
   "{joint_names: [middle_1, middle_2], points: [{positions: [0.5, -0.5]}]}"
 ros2 service call /hand/grip enchanting_hand_msgs/srv/Grip "{mode: 1, target: 1.5, kp: 0.0, ki: 0.0}"
 ros2 service call /hand/release std_srvs/srv/Trigger
-ros2 bag record /hand/joint_states /hand/index/wrench /hand/thumb/wrench /hand/grip_state /tf    # recording
+ros2 bag record /hand/joint_states /hand/index/wrench /hand/thumb/wrench /hand/grip_state /tf /tf_static    # recording
 ```
 
-**Viewer with ROS 2:** `python3 software/paxini_viewer/paxini_viewer.py --ros` (or "ROS 2" in the port list) shows the same
-screens from the topics, and its buttons call the services. Source ROS 2 and the workspace first. It needs pyqtgraph and
-PySide6 in the Python that has rclpy, e.g.:
-```bash
-sudo apt install python3-venv
-python3 -m venv --system-site-packages ~/eh_venv && ~/eh_venv/bin/pip install pyqtgraph PySide6-Essentials
-~/eh_venv/bin/python software/paxini_viewer/paxini_viewer.py --ros
-```
+**What it sends to the viewer:** the Teensy sends the same data as in example 8, and the `hand_bridge` node turns it into
+topics. With `--ros` the viewer reads those topics and shows the same screens as in example 8 ([With ROS 2](#with-ros-2)).
 Servo goal, load, voltage and temperature are not in the ROS 2 topics and stay empty in this mode.
 
 > Built and tried with the simulated hand (`fake:=true`); **not tested with the real board yet**.

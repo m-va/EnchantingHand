@@ -33,7 +33,7 @@ To build: make the board (1), check the sensors (2), and print the parts (3) for
 >   On both hands the board is held at three points (the two bottom corners in the board pictures and the slot at the top) ([Mechanical](mechanical/README.md#for-the-original-amazinghand-palmoriginal)).
 > - The board has **not been tested on real hardware yet** (hardware tests were done only on an earlier version of the board). Fitting it to the original has been checked in CAD only.
 > - The slim finger with the sensor fingertip has **not been printed or tested yet** (checked in CAD only).
-> - Of the examples with servos ([Software](software/README.md), examples 3–10), example 3 (one finger) has been tested on real hardware with SCS0009 servos. The others compile but have not been tested yet.
+> - Of the examples with servos ([Software](software/README.md), examples 2–9), example 2 (one finger) has been tested on real hardware with SCS0009 servos. The others compile but have not been tested yet.
 
 ## What you need (overview)
 

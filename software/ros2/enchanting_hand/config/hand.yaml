@@ -7,3 +7,5 @@ hand_bridge:
     sensor_names: [index, thumb, middle, ring]   # sensors A (J1), B (J2), C (J15), D (J16): /hand/<name>/...
     default_speed: 3.0       # rad/s for joint commands without velocities
     publish_taxels: true
+    wrist_frame: hand_wrist  # TF: <finger>_base, _pip, _tip of index, middle, ring, thumb in this frame
+    original_hand: false     # finger placement: false = AmazingHand Enhanced, true = original AmazingHand
