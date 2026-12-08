@@ -47,7 +47,6 @@ How to fit the board and route the servo cables is in the [Electronics guide, se
 The board is the same as for Enhanced and is fixed the same way: its two wrist-side ears are clamped by the Top_Shell screws, and its finger-side slot by the middle finger frame's screw (2.5 × 10). The slot joins the screw positions of Enhanced and the original, so on the original the screw sits at one end of it.
 
 The other changes follow the same idea as for Enhanced. The lowered Top_Shell and the extended Palm_Shell are for Enhanced only.
-The board's parts and plugs were checked in CAD not to touch the original parts.
 
 The next two sections describe Enhanced parts.
 
@@ -56,14 +55,12 @@ The next two sections describe Enhanced parts.
 ![Top_Shell before and after](images/palm_Top_Shell_low.png)
 
 The Top_Shell is lower on the finger side of the servos (above the finger bases), so the back of the hand sits closer to the fingers. The roof over the servos and the screw bosses are unchanged.
-Checked in CAD: nothing touches over the range of motion of the three fingers.
 
 ### Palm_Shell side walls extended towards the fingers
 
 ![Palm_Shell before and after (side view)](images/palm_Palm_Shell_sides.png)
 
 Both side walls are extended towards the fingers, beside the index and ring fingers, to hide the rods and servo horns under the finger bases from the side. The visible difference turned out small, so the original `R-Palm_Shell` is fine too.
-Checked in CAD: the fingers do not touch it over their range of motion (the thumb is not checked).
 
 ## Slim finger with a tactile fingertip (`finger/`)
 
@@ -72,9 +69,6 @@ Parts that turn an AmazingHand finger into a slim, round finger (16.2 × 18.3 mm
 `Link`, `Gimbal`, axles and pins are unchanged. The parts fit both Enhanced and the original hand.
 
 ![Assembled finger](images/finger_assembled.png)
-
-> **Status (2026-11)**: not printed or tested yet. Checked in CAD: the parts do not touch each other over the range of motion.
-> The cable path, screws and fits may change after a real print.
 
 Below, looking at the finger from its base, the side the sensor cable runs on is called the **cable side**, and the other the **opposite side**.
 
@@ -88,7 +82,6 @@ Below, looking at the finger from its base, the side the sensor cable runs on is
   - At the finger base (MCP joint) the cable runs outside the finger on the cable side, at the height of the MCP axle, so its length hardly changes when the finger bends. That part is hidden under a bulge on the side (the base cover).
   - Inside the finger, the cable is pressed into a notch in the corner of the cable-side wall and held there by the `Palm_Cover`.
   - From there it runs just under the PIP axle into the fingertip. The length change when the finger bends is taken up by the cable flexing in a hollow inside the fingertip.
-  - Checked in CAD: no part enters the cable path while the finger moves.
 
 ![Cable path (finger cut at the middle, seen from the cable side; the cable in red, its flex as calculated)](images/finger_cable_route.png)
 
@@ -136,7 +129,7 @@ Below, looking at the finger from its base, the side the sensor cable runs on is
 
 ![Bending](images/finger_flexed.png)
 
-The PIP joint moves from slightly hyperextended (−6.5°) to 74°, about the same as the original finger. Checked in CAD: no parts touch over this range.
+The PIP joint moves from slightly hyperextended (−6.5°) to 74°, about the same as the original finger.
 
 ### What you need (per finger)
 

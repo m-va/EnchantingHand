@@ -31,33 +31,26 @@ To build: make the board (1), check the sensors (2), and print the parts (3) for
 > **Status (2026-11)**
 > - Works with both **AmazingHand Enhanced (STS3032 servos)** and the **original AmazingHand (SCS0009 servos)**. The board is the same; the printed palm parts differ.
 >   On both hands the board is held at three points (the two bottom corners in the board pictures and the slot at the top) ([Mechanical](mechanical/README.md#for-the-original-amazinghand-palmoriginal)).
-> - The board has **not been tested on real hardware yet** (hardware tests were done only on an earlier version of the board). Fitting it to the original has been checked in CAD only.
-> - The slim finger with the sensor fingertip has **not been printed or tested yet** (checked in CAD only).
+> - The board has **not been tested on real hardware yet** (hardware tests were done only on an earlier version of the board).
 > - Of the examples with servos ([Software](software/README.md), examples 2–9), example 2 (one finger) has been tested on real hardware with SCS0009 servos. The others compile but have not been tested yet.
-
-## Replacing the servos with the HLS3606M (Enhanced)
-
-On Enhanced, the STS3032 servos can be replaced with the Feetech **HLS3606M**.
-
-- It has **the same dimensions as the STS3032**, so the finger and palm parts are used as they are.
-- It has **more torque** than the STS3032.
-- Besides position, it takes **a motor current (= torque) command**.
-- It **costs more**: about $38 per servo against about $30 for the STS3032, so about $65 more for 8 ([BOM](BOM.md#with-hls3606m-servos)).
-
-The software supports both servos. To build a Teensy sketch for the HLS3606M, remove the `//` in front of `// #define SERVO_HLS3606M` at the top. The sketches take care of the differences between the two servos, such as the speed unit and the current limit ([Software](software/README.md#servo-differences-and-the-boards-servo-bus)).
-With the current command, the force measured by the fingertip sensors can be held at a target. The examples for this are [grip-force control](software/README.md#example-5-grip-force-control-with-the-tactile-sensor-grip_control-hls3606m) (example 5) and [pinching with the index finger and thumb](software/README.md#example-6-pinching-with-the-index-finger-and-thumb-pinch_control-hls3606m) (example 6); both need the HLS3606M.
-
-HLS3606M support has been checked by compiling only; it has not been tried on real servos yet.
 
 ## What you need (overview)
 
-See the **[bill of materials (BOM)](BOM.md)** for every part, US stores, and prices. Rough prices (one right hand, before shipping):
+You can choose from three hand and servo options. The palm board and the software are the same for all three.
 
-| | Enhanced (STS3032) | Enhanced (HLS3606M) | Original (SCS0009) |
+| | Based on the original AmazingHand | Based on AmazingHand Enhanced | Based on Enhanced, with HLS3606M servos |
 |---|---|---|---|
-| One servo | ~$30 | ~$38 | ~$9 |
-| Total (US) | ~$510 | ~$575 | ~$340 |
-| Total (Japan) | ~¥76,000 | ~¥83,500 | ~¥51,000 |
+| Servo | SCS0009 | STS3032 | HLS3606M |
+| One servo | ~$9 | ~$30 | ~$38 |
+| Total (US) | ~$340 | ~$510 | ~$575 |
+| Total (Japan) | ~¥51,000 | ~¥76,000 | ~¥83,500 |
+
+- Totals are rough prices for one right hand, before shipping. See the **[bill of materials (BOM)](BOM.md)** for every part, US stores, and prices.
+- The **HLS3606M** has the same dimensions as the STS3032, so it replaces it with the Enhanced parts unchanged. It has more torque and also takes a motor current (= torque) command.
+  To build a Teensy sketch for it, remove the `//` in front of `// #define SERVO_HLS3606M` at the top ([Software](software/README.md#servo-differences-and-the-boards-servo-bus)).
+  The examples that hold a grip force with the tactile sensors ([example 5](software/README.md#example-5-grip-force-control-with-the-tactile-sensor-grip_control-hls3606m) and [6](software/README.md#example-6-pinching-with-the-index-finger-and-thumb-pinch_control-hls3606m)) need the HLS3606M. HLS3606M support has been checked by compiling only.
+
+Also needed:
 
 - A complete AmazingHand (official BOM and assembly guide: [Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced), [original](https://github.com/pollen-robotics/AmazingHand)), with three palm parts replaced by the STLs in [Mechanical](mechanical/README.md) (Enhanced or original set; replacing the Enhanced Palm_Shell is optional). The servo driver board and the external supply are not needed
 - The palm board (can be ordered fully assembled from JLCPCB)
