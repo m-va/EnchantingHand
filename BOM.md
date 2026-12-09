@@ -97,8 +97,10 @@ Ready-made boards are also planned.
 | | Enhanced (STS3032) | Enhanced (HLS3606M) | Original (SCS0009) |
 |---|---|---|---|
 | 1. AmazingHand parts | ~$305 | ~$370 | ~$135 |
-| 2. Parts added by EnchantingHand (one board) | ~$206 | ~$206 | ~$206 |
+| 2. Parts added by EnchantingHand (one board, two sensors) | ~$206 | ~$206 | ~$206 |
 | **Total** | **~$510** | **~$575** | **~$340** |
+
+These totals are for two tactile sensors (index finger and thumb). Each extra sensor adds about $55; the board takes up to four.
 
 If you order 5 boards, add the other 4 (~$164).
 

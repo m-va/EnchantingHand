@@ -45,7 +45,7 @@ You can choose from three hand and servo options. The palm board and the softwar
 | Total (US) | ~$340 | ~$510 | ~$575 |
 | Total (Japan) | ~¥51,000 | ~¥76,000 | ~¥83,500 |
 
-- Totals are rough prices for one right hand, before shipping. See the **[bill of materials (BOM)](BOM.md)** for every part, US stores, and prices.
+- Totals are rough prices for one right hand **with two tactile sensors (index finger and thumb)**, before shipping. Each extra sensor adds about $55 (¥8,000); the board takes up to four. See the **[bill of materials (BOM)](BOM.md)** for every part, US stores, and prices.
 - The **HLS3606M** has the same dimensions as the STS3032, so it replaces it with the Enhanced parts unchanged. It has more torque and also takes a motor current (= torque) command.
   To build a Teensy sketch for it, remove the `//` in front of `// #define SERVO_HLS3606M` at the top ([Software](software/README.md#servo-differences-and-the-boards-servo-bus)).
   The examples that hold a grip force with the tactile sensors ([example 5](software/README.md#example-5-grip-force-control-with-the-tactile-sensor-grip_control-hls3606m) and [6](software/README.md#example-6-pinching-with-the-index-finger-and-thumb-pinch_control-hls3606m)) need the HLS3606M. HLS3606M support has been checked by compiling only.
