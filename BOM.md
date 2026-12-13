@@ -43,7 +43,7 @@ Each servo costs about $8 more, so **about $65 more** for 8.
 | **Subtotal** | | | | **~$370** |
 
 - Prices vary a lot between sellers; some AliExpress and eBay listings are cheaper.
-- With the HLS3606M you can run the examples that control the grip force with the tactile sensors (examples 5 and 6 in [Software](software/README.md)).
+- With the HLS3606M you can run the examples that control the grip force with the tactile sensors (examples 8 and 9 in [Software](software/README.md)).
 
 ### 1B. Original AmazingHand
 
@@ -82,7 +82,7 @@ Ready-made boards are also planned.
 
 \*\* **Either the GEN4 or the GEN3 Paxini sensor can be used.**
 - Both fit the fingertip part (`Fingertip_S2015`) with the same four M1.4 × 3 screws. According to the manuals, the connector (DF53) and the pinout are also the same.
-- The Teensy sketch and the PC viewer support both. For a GEN3, set `SENSOR_GEN` of its connector to 3 (it can be mixed with GEN4) ([Software guide](software/README.md#example-1-sensor-values-as-text-paxini_test)). The GEN3 support follows the manual and has not been tested on a real sensor yet.
+- The Teensy sketch and the PC viewer support both. For a GEN3, set `SENSOR_GEN` of its connector to 3 (it can be mixed with GEN4) ([Software guide](software/README.md#example-1-tactile-sensors-as-text)). The GEN3 support follows the manual and has not been tested on a real sensor yet.
 - AliExpress prices change a lot (late November 2026: GEN4 ¥8,228 ≈ $55, GEN3 ¥8,735 ≈ $58 on the Japanese site; about a week earlier they were around ¥6,000–7,000).
 
 ### Optional

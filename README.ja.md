@@ -16,7 +16,7 @@
 </tr>
 <tr>
 <td align="center"><a href="electronics/README.ja.md"><img src="electronics/images/palm_top.png" alt="手のひら基板" height="180"></a></td>
-<td align="center"><a href="software/README.ja.md"><img src="software/images/paxini_viewer.png" alt="PC ビューア" height="180"></a></td>
+<td align="center"><a href="software/README.ja.md"><img src="software/images/hand_viewer.png" alt="PC ビューア" height="180"></a></td>
 <td align="center"><a href="mechanical/README.ja.md"><img src="mechanical/images/finger_overview.png" alt="触覚センサ付きの細い指" height="180"></a></td>
 </tr>
 <tr valign="top">
@@ -32,7 +32,7 @@
 > - **AmazingHand Enhanced（STS3032 サーボ）とオリジナルの AmazingHand（SCS0009 サーボ）** の両方に使えます。基板は同じで、手のひらの印刷部品が違います。
 >   基板はどちらの手でも3か所（基板の図の下の左右と、上の長穴）で留めます（[メカ](mechanical/README.ja.md#オリジナルの-amazinghand-用palmoriginal)）。
 > - 基板は**まだ実機で確認していません**（実機での確認は、旧バージョンの基板でのみ行いました）。
-> - サーボを使うサンプル（[ソフト](software/README.ja.md) のサンプル2〜9）のうち、サンプル2（指1本）は SCS0009 で実機確認済みです。ほかはコンパイルまでの確認です。
+> - サーボを使うサンプル（[ソフト](software/README.ja.md) のサンプル3〜10）のうち、サンプル3（指1本）とサンプル4（`ah_demo` で手全体、ビューアの 3D 表示）は SCS0009 で実機確認済みです。ほかはコンパイルや模擬データでの確認までです。
 
 ## 必要なもの（概要）
 
@@ -47,8 +47,8 @@
 
 - 合計は右手1つ分、**触覚センサ2個（人差し指と親指）の場合**の目安（送料別）です。センサを増やす場合は、1個につき約 ¥8,000（約 $55）加わります（基板につなげるのは4個まで）。部品の一覧・日本の購入先・価格は **[部品表（BOM）](BOM.ja.md)** にまとめています。
 - **HLS3606M** は STS3032 と寸法が同じで、Enhanced の部品のまま置き換えられます。トルクが大きく、モーターの電流（＝トルク）も指令できます。
-  Teensy 用のスケッチは、先頭の `// #define SERVO_HLS3606M` の `//` を消すだけで HLS3606M 用になります（[ソフト](software/README.ja.md#サーボの違いとこの基板のサーボ線)）。
-  触覚センサで把持力を保つサンプル（[サンプル5](software/README.ja.md#サンプル5触覚センサを使った把持力の制御grip_controlhls3606m)・[6](software/README.ja.md#サンプル6人差し指と親指でつまむpinch_controlhls3606m)）は HLS3606M が必要です。HLS3606M への対応はコンパイルまでの確認です。
+  Teensy 用のスケッチは、先頭の `// #define SERVO_HLS3606M` の `//` を消すだけで HLS3606M 用になります（[ソフト](software/README.ja.md#サーボの種類の選び方)）。
+  触覚センサで把持力を保つサンプル（[サンプル8](software/README.ja.md#サンプル8把持力を保つhls3606m)・[9](software/README.ja.md#サンプル9人差し指と親指でつまむhls3606m)）は HLS3606M が必要です。HLS3606M への対応はコンパイルまでの確認です。
 
 ほかに必要なもの：
 
@@ -62,7 +62,7 @@
 
 センサの通信手順は Paxini のユーザーマニュアル（製品に付属）に従っています。
 マニュアル、サンプルコード、3D モデル、測定点の座標表などの **Paxini の配布物は、このリポジトリには含めていません**。
-ビューアで測定点を正しい位置に表示するには、製品付属の `PX6AX-GEN4-DP-S2015-Elite.xlsx` を使います（[ソフトウェア編](software/README.ja.md#測定点の座標表)）。
+ビューアで測定点を正しい位置に表示するには、製品付属の `PX6AX-GEN4-DP-S2015-Elite.xlsx` を使います（[ソフトウェア編](software/README.ja.md#2-測定点の位置の表を置く)）。
 
 本プロジェクトは Pollen Robotics、Paxini、PJRC のいずれとも関係のない個人のプロジェクトです。
 
@@ -70,7 +70,7 @@
 
 | 対象 | ライセンス |
 |---|---|
-| ソフト（`software/`） | [MIT](LICENSE)。AmazingHand のサンプルを元にしたもの（`ah_finger_test/`、`ah_demo/`、`finger_monitor/`）は [Apache-2.0](software/LICENSE-Apache-2.0.txt) |
+| ソフト（`software/`） | [MIT](LICENSE)。AmazingHand のサンプルを元にしたもの（`sample3_ah_finger_test/`、`sample4_ah_demo/`、`sample5_finger_monitor/`）は [Apache-2.0](software/LICENSE-Apache-2.0.txt) |
 | 手のひら基板（`electronics/`） | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | 印刷部品（`mechanical/`） | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。AmazingHand の部品を改変したもの |
 

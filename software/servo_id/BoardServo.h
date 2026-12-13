@@ -143,5 +143,8 @@ class BoardServo : public BoardBus<ServoBase> {
 static inline int servoPos(float deg) { return SERVO_CENTRE + (int)lroundf(deg * SERVO_STEPS_PER_DEG); }
 // Steps -> degrees from the centre.
 static inline float servoDeg(int steps) { return (steps - SERVO_CENTRE) / SERVO_STEPS_PER_DEG; }
+// Position / speed in the units of the PC viewer's servo frame (4096 steps per turn, centre 2048) for every servo type.
+static inline int viewerPos(int steps) { return 2048 + (int)lroundf(servoDeg(steps) * 4096.0f / 360.0f); }
+static inline int viewerSpeed(int stepsPerSec) { return (int)lroundf(stepsPerSec / SERVO_STEPS_PER_DEG * 4096.0f / 360.0f); }
 // Speed in rad/s (same unit as rustypot's write_goal_speed) -> steps/s
 static inline int servoSpeed(float radPerSec) { return (int)lroundf(radPerSec * SERVO_STEPS_PER_DEG * 180.0f / PI); }

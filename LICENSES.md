@@ -7,13 +7,13 @@ AmazingHand example ports below.
 
 ### Adapted software — Apache-2.0
 
-`software/ah_finger_test/ah_finger_test.ino` and `software/ah_demo/ah_demo.ino` are C++ ports of
-`AmazingHand-Enhanced_FingerTest.py` and `AmazingHand-Enhanced_Demo_R.py` from **AmazingHand** by **Pollen Robotics**
+`software/sample3_ah_finger_test/sample3_ah_finger_test.ino` and `software/sample4_ah_demo/sample4_ah_demo.ino` are C++ ports of
+`AmazingHand-Enhanced_FingerTest.py` and `AmazingHand-Enhanced_Demo_R.py` (with the SCS0009 poses of `AmazingHand_Demo.py`, branch `main`) from **AmazingHand** by **Pollen Robotics**
 (https://github.com/pollen-robotics/AmazingHand, branch `Amazing-Hand-Enhanced`), licensed under the Apache License 2.0.
 They are distributed under the same license (see [software/LICENSE-Apache-2.0.txt](software/LICENSE-Apache-2.0.txt));
-the changes are listed at the top of each file. `software/finger_monitor/finger_monitor.ino` contains the same finger
-test motion and is also Apache-2.0. `BoardServo.h` in those folders, `software/grip_control/`, `software/pinch_control/`, `software/fingertip_monitor/`, `software/hand_firmware/`,
-`software/handlib/`, `software/examples/` and `software/ros2/` are MIT
+the changes are listed at the top of each file. `software/sample5_finger_monitor/sample5_finger_monitor.ino` contains the same finger
+test motion and is also Apache-2.0. `BoardServo.h` in those folders, `software/sample8_grip_control/`, `software/sample9_pinch_control/`, `software/sample6_fingertip_monitor/`, `software/sample7_hand_firmware/`,
+`software/handlib/`, `software/sample7_hand_simple/` and `software/sample10_ros2/` are MIT
 (the finger dimensions in the kinematics come from the AmazingHand CAD, CC BY 4.0, Pollen Robotics).
 
 ## Hardware — CC BY 4.0

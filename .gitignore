@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 
 # viewer recordings and Paxini data (not redistributable)
-software/paxini_viewer/logs/
+software/hand_viewer/logs/
 *.xlsx
 
 # KiCad intermediates

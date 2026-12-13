@@ -191,12 +191,12 @@ Do this after the power check in 3. gives the right values.
 
 ### 5. Reading the sensors
 
-Before the board goes into the hand, you can try it with just the board, the Teensy and the tactile sensors. After the [preparation](../software/README.md#preparation-teensy-development-environment) in the [Software guide](../software/README.md), check with example 1 and the PC viewer that the sensors can be read.
+Before the board goes into the hand, you can try it with just the board, the Teensy and the tactile sensors. After [setting up](../software/README.md#setting-up) as in the [Software guide](../software/README.md), check with examples 1 and 2 that the sensors can be read.
 
 | Software | What it does |
 |---|---|
-| [Example 1](../software/README.md#example-1-sensor-values-as-text-paxini_test) | Upload the sketch and watch the sensor values in the Serial Monitor |
-| [PC viewer](../software/README.md#pc-viewer-paxini_viewer) | Keep the same sketch, connect the PC viewer and see the force at each taxel and the resultant force |
+| [Example 1](../software/README.md#example-1-tactile-sensors-as-text) | Upload the sketch and watch the sensor values in the Serial Monitor |
+| [Example 2](../software/README.md#example-2-tactile-sensors-in-the-viewer) | Keep the same sketch, connect the PC viewer and see the force at each taxel and the resultant force |
 
 The examples with servos can be tried as soon as one finger is built ([6.](#testing-with-one-finger)).
 
@@ -204,16 +204,16 @@ The examples with servos can be tried as soon as one finger is built ([6.](#test
 
 #### Testing with one finger
 
-Once one index finger is built (servo IDs 1 and 2, see [setting the IDs](../software/README.md#setting-the-servo-ids-servo_id)), run it before it goes into the hand. Leave the board on the desk and plug the two servos into the servo connectors (J3–J10) on the bottom of the board. All 8 are on one bus, so any connector works.
+Once one index finger is built (servo IDs 1 and 2, see [setting the IDs](../software/README.md#servo-preparation-set-the-ids)), run it before it goes into the hand. Leave the board on the desk and plug the two servos into the servo connectors (J3–J10) on the bottom of the board. All 8 are on one bus, so any connector works.
 These examples in the Software guide need only these two servos:
 
 | Example | What it does |
 |---|---|
-| [Example 2](../software/README.md#example-2-one-finger-ah_finger_test) | One finger on the Teensy alone (`ah_finger_test`). Start here |
-| [Example 3](../software/README.md#example-3-the-amazinghand-examples-servo_bridge-ah_demo) | The AmazingHand Python examples from the PC (FingerTest) |
-| [Example 4](../software/README.md#example-4-finger-test-with-sensor-and-servo-graphs-finger_monitor) | Finger test with sensor and servo graphs |
-| [Example 5](../software/README.md#example-5-grip-force-control-with-the-tactile-sensor-grip_control-hls3606m) | Grip-force control with the tactile sensor (HLS3606M only) |
-| [Example 7](../software/README.md#example-7-fingertip-position-from-the-servo-angles-fingertip_monitor) | Fingertip position from the servo angles |
+| [Example 3](../software/README.md#example-3-move-one-finger) | One finger on the Teensy alone (`ah_finger_test`). Start here |
+| [Example 4, way B](../software/README.md#b-the-amazinghand-python-examples-servo_bridge) | The AmazingHand Python examples from the PC (FingerTest) |
+| [Example 5](../software/README.md#example-5-sensors-and-servos) | Finger test with sensor and servo graphs |
+| [Example 8](../software/README.md#example-8-hold-a-grip-force-hls3606m) | Grip-force control with the tactile sensor (HLS3606M only) |
+| [Example 6](../software/README.md#example-6-compute-the-fingertip-position) | Fingertip position from the servo angles |
 
 With the sensor on the fingertip, the cable is not lengthened yet, so keep the board right next to the base of the finger.
 
@@ -249,7 +249,7 @@ SPI runs at 1 MHz, so 20–25 cm in total should be fine. Lightly twisting the S
 
 ### 7. Next step
 
-The remaining examples (`ah_demo` of example 3, examples 6, 8 and 9) use the whole hand. Try them in the [Software guide](../software/README.md).
+The remaining examples (`ah_demo` of example 4, examples 7, 9 and 10) use the whole hand. Try them in the [Software guide](../software/README.md).
 
 ---
 

@@ -16,7 +16,7 @@ The project is developed in three parts: **electronics** (the palm board that dr
 </tr>
 <tr>
 <td align="center"><a href="electronics/README.md"><img src="electronics/images/palm_top.png" alt="Palm board" height="180"></a></td>
-<td align="center"><a href="software/README.md"><img src="software/images/paxini_viewer.png" alt="PC viewer" height="180"></a></td>
+<td align="center"><a href="software/README.md"><img src="software/images/hand_viewer.png" alt="PC viewer" height="180"></a></td>
 <td align="center"><a href="mechanical/README.md"><img src="mechanical/images/finger_overview.png" alt="Slim finger with a tactile fingertip" height="180"></a></td>
 </tr>
 <tr valign="top">
@@ -32,7 +32,7 @@ To build: make the board (1), check the sensors (2), and print the parts (3) for
 > - Works with both **AmazingHand Enhanced (STS3032 servos)** and the **original AmazingHand (SCS0009 servos)**. The board is the same; the printed palm parts differ.
 >   On both hands the board is held at three points (the two bottom corners in the board pictures and the slot at the top) ([Mechanical](mechanical/README.md#for-the-original-amazinghand-palmoriginal)).
 > - The board has **not been tested on real hardware yet** (hardware tests were done only on an earlier version of the board).
-> - Of the examples with servos ([Software](software/README.md), examples 2–9), example 2 (one finger) has been tested on real hardware with SCS0009 servos. The others compile but have not been tested yet.
+> - Of the examples with servos ([Software](software/README.md), examples 3–10), example 3 (one finger) and example 4 (the whole hand with `ah_demo`, and the 3D view in the viewer) have been tested on real hardware with SCS0009 servos. The others have only been checked by compiling or with simulated data.
 
 ## What you need (overview)
 
@@ -47,8 +47,8 @@ You can choose from three hand and servo options. The palm board and the softwar
 
 - Totals are rough prices for one right hand **with two tactile sensors (index finger and thumb)**, before shipping. Each extra sensor adds about $55 (¥8,000); the board takes up to four. See the **[bill of materials (BOM)](BOM.md)** for every part, US stores, and prices.
 - The **HLS3606M** has the same dimensions as the STS3032, so it replaces it with the Enhanced parts unchanged. It has more torque and also takes a motor current (= torque) command.
-  To build a Teensy sketch for it, remove the `//` in front of `// #define SERVO_HLS3606M` at the top ([Software](software/README.md#servo-differences-and-the-boards-servo-bus)).
-  The examples that hold a grip force with the tactile sensors ([example 5](software/README.md#example-5-grip-force-control-with-the-tactile-sensor-grip_control-hls3606m) and [6](software/README.md#example-6-pinching-with-the-index-finger-and-thumb-pinch_control-hls3606m)) need the HLS3606M. HLS3606M support has been checked by compiling only.
+  To build a Teensy sketch for it, remove the `//` in front of `// #define SERVO_HLS3606M` at the top ([Software](software/README.md#choosing-the-servo-type)).
+  The examples that hold a grip force with the tactile sensors ([example 8](software/README.md#example-8-hold-a-grip-force-hls3606m) and [9](software/README.md#example-9-pinch-with-the-index-finger-and-thumb-hls3606m)) need the HLS3606M. HLS3606M support has been checked by compiling only.
 
 Also needed:
 
@@ -62,7 +62,7 @@ Also needed:
 
 The sensor communication follows Paxini's user manual (supplied with the product).
 **Paxini's files (manual, example code, 3D models, taxel coordinate tables, etc.) are not included in this repository.**
-To show the taxels at their real positions, the viewer uses `PX6AX-GEN4-DP-S2015-Elite.xlsx` from the product bundle ([Software guide](software/README.md#taxel-coordinate-table)).
+To show the taxels at their real positions, the viewer uses `PX6AX-GEN4-DP-S2015-Elite.xlsx` from the product bundle ([Software guide](software/README.md#2-add-the-taxel-coordinate-table)).
 
 This is a personal project and is not affiliated with Pollen Robotics, Paxini, or PJRC.
 
@@ -70,7 +70,7 @@ This is a personal project and is not affiliated with Pollen Robotics, Paxini, o
 
 | What | License |
 |---|---|
-| Software (`software/`) | [MIT](LICENSE); the sketches based on the AmazingHand examples (`ah_finger_test/`, `ah_demo/`, `finger_monitor/`) are [Apache-2.0](software/LICENSE-Apache-2.0.txt) |
+| Software (`software/`) | [MIT](LICENSE); the sketches based on the AmazingHand examples (`sample3_ah_finger_test/`, `sample4_ah_demo/`, `sample5_finger_monitor/`) are [Apache-2.0](software/LICENSE-Apache-2.0.txt) |
 | Palm board (`electronics/`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Printed parts (`mechanical/`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted from AmazingHand parts |
 

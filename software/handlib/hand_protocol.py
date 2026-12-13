@@ -1,6 +1,6 @@
 """EnchantingHand palm board <-> PC protocol (USB serial), without ROS.
 
-Used by the PC viewer (tools/paxini_viewer), the ROS 2 bridge node and hand_simple.py.
+Used by the PC viewer (software/hand_viewer), the ROS 2 bridge node and hand_simple.py.
 
 Frames, both directions: 0xA5 0x5A | type u8 | len u16 LE | payload | CRC8 over type..payload (Paxini CRC table).
 Teensy -> PC (after the PC sends b"B"):
@@ -34,7 +34,7 @@ NAMES = ("A", "B", "C", "D")      # J1, J2, J15, J16 (C and D: palm board v0.7)
 MAX_SENSORS = 4
 STEPS_DEG = 360.0 / 4096.0       # STS3032 position / speed units
 CURRENT_MA = 6.5                 # mA per LSB of present_current (STS3215 value, not checked on STS3032)
-PHASES = ("stop", "close", "open", "torque off")
+PHASES = ("stop", "close", "open", "torque off", "demo")
 GRIP_STATES = ("idle", "approach", "grip", "release")
 
 # ---------------------------------------------------------------- protocol
