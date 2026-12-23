@@ -1,0 +1,17 @@
+English | [日本語](README.ja.md)　[← Electronics](../README.md)
+
+# Old board v0.5
+
+An older version of the board, for servo control only. To make a new board, use the [current version](../README.md).
+
+> **Do not plug anything into J1/J2.** They are wired wrongly and can damage a tactile sensor.
+
+| File | Contents |
+|---|---|
+| [`manual_v05.pdf`](manual_v05.pdf) | Manual, in Japanese (power check, soldering, servo connection, assembly, differences from the current version) |
+| [`schematic_v05.pdf`](schematic_v05.pdf) | Schematic |
+| [`R-Hand_Plate_pcb_v05board.stl`](R-Hand_Plate_pcb_v05board.stl) | Hand_Plate for fitting v0.5 to the original AmazingHand (right hand). Modified from Pollen Robotics' AmazingHand (CC BY 4.0) |
+
+The other printed parts are in [`mechanical/palm/`](../../mechanical/palm/) and the sketches in [`software/`](../../software/README.md).
+
+Besides building the AmazingHand from parts, you can buy one already assembled on AliExpress for about ¥20,000 (rough price, December 2026). The printed parts are for the right hand only, so check that it is a right hand and that the servos are SCS0009.

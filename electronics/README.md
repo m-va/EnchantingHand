@@ -86,6 +86,7 @@ With four sensors, all of them share one SPI bus. At 1 MHz, reading every taxel 
 | [`palm/`](palm/) | KiCad 10 project of the palm board (4 layers, 1.6 mm, about 53 × 51.5 mm), routed. `palm.pretty/` has the custom footprints (Teensy 4.0 THT, Hirose DF53-8S-0.6H, slot) |
 | [`palm/fab/`](palm/fab/) | Manufacturing data: Gerbers, JLCPCB BOM / CPL, list of hand-soldered parts |
 | [`images/`](images/) | Board renders and the schematic PDF |
+| [`v0.5/`](v0.5/README.md) | Manual and schematic of the old board v0.5 (servo control only) |
 
 ## Build steps
 

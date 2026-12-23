@@ -86,6 +86,7 @@ Paxini に問い合わせたところ（2026年11月）、次の回答でした�
 | [`palm/`](palm/) | 手のひら基板の KiCad 10 プロジェクト（4層、1.6 mm、約 53 × 51.5 mm、配線済み）。`palm.pretty/` は独自フットプリント（Teensy 4.0 THT、Hirose DF53-8S-0.6H、長穴） |
 | [`palm/fab/`](palm/fab/) | 発注用データ：ガーバー、JLCPCB 用 BOM / CPL、手はんだ部品の一覧 |
 | [`images/`](images/) | 基板の画像と回路図の PDF |
+| [`v0.5/`](v0.5/README.ja.md) | 旧版の基板 v0.5（サーボ制御専用）の説明書と回路図 |
 
 ## 作業手順
 
