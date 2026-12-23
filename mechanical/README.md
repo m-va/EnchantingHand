@@ -80,7 +80,7 @@ Below, looking at the finger from its base, the side the sensor cable runs on is
 - The palm side is closed by the `Palm_Cover`.
 - Sensor cable path:
   - At the finger base (MCP joint) the cable runs outside the finger on the cable side, at the height of the MCP axle, so its length hardly changes when the finger bends. That part is hidden under a bulge on the side (the base cover).
-  - Inside the finger, the cable is pressed into a notch in the corner of the cable-side wall and held there by the `Palm_Cover`.
+  - Inside the finger, the cable is pressed up into a slot of its own width in the middle of the cable-side wall (open downwards), and a tongue on the `Palm_Cover` holds it there from below. Sideways only the `Proximal`'s slot holds it, so the cable stays in even if the `Palm_Cover` sits a little off to the side.
   - From there it runs just under the PIP axle into the fingertip. The length change when the finger bends is taken up by the cable flexing in a hollow inside the fingertip.
 
 ![Cable path (finger cut at the middle, seen from the cable side; the cable in red, its flex as calculated)](images/finger_cable_route.png)
