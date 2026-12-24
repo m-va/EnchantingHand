@@ -76,11 +76,11 @@ Below, looking at the finger from its base, the side the sensor cable runs on is
 
 ![Proximal_Slim](images/finger_Proximal_Slim.png)
 
-- The original `Proximal`, cut down to a section with rounded corners. The axle holes and the inside are unchanged.
+- The original `Proximal`, reshaped to a section with rounded corners. The axle holes are where they were.
 - The palm side is closed by the `Palm_Cover`.
 - Sensor cable path:
   - At the finger base (MCP joint) the cable runs outside the finger on the cable side, at the height of the MCP axle, so its length hardly changes when the finger bends. That part is hidden under a bulge on the side (the base cover).
-  - Inside the finger, the cable is pressed up into a slot of its own width in the middle of the cable-side wall (open downwards), and a tongue on the `Palm_Cover` holds it there from below. Sideways only the `Proximal`'s slot holds it, so the cable stays in even if the `Palm_Cover` sits a little off to the side.
+  - Inside the finger, the cable is pressed up into a slot in the cable-side wall (a constant 2.3 mm wide, open downwards), and a tongue on the `Palm_Cover` holds it there from below. The slot is almost straight, with a single gentle bend. Sideways only the `Proximal`'s slot holds it, so the cable stays in even if the `Palm_Cover` sits a little off to the side.
   - From there it runs just under the PIP axle into the fingertip. The length change when the finger bends is taken up by the cable flexing in a hollow inside the fingertip.
 
 ![Cable path (finger cut at the middle, seen from the cable side; the cable in red, its flex as calculated)](images/finger_cable_route.png)
@@ -103,7 +103,7 @@ Below, looking at the finger from its base, the side the sensor cable runs on is
 - The sensor goes in from the pad side and is held from the back by **four M1.4 × 3 pan-head self-tapping screws**.
 - The sensor stands slightly proud of the fingertip, so it is the first thing to touch an object.
 - **Both GEN4 and GEN3 fit.** Only the mechanical fit is checked; GEN3 has not been tested with the palm board and firmware.
-- It is hollow inside; the cable flexes there when the finger bends.
+- It is hollow inside; the cable flexes there when the finger bends. The hollow is a single passage without steps, from the joint to the plug.
 
 ### Fingertip_Cover_S2015 (pad-side cover of the fingertip)
 
@@ -111,6 +111,7 @@ Below, looking at the finger from its base, the side the sensor cable runs on is
 
 - Covers the pad side of the fingertip and closes the pocket for the plug and cable.
 - Fitted like the `Palm_Cover`; the cable side is held by **one M1.4 × 3 pan-head self-tapping screw** (the same screw as for the sensor).
+- Use `Fingertip_S2015` with `Fingertip_Cover_S2015`, and `Proximal_Slim` with `Palm_Cover`, from the same version. Their shape and screw positions changed on 2026-12-24, so they do not fit parts printed from earlier files.
 - PLA or PETG. Print it with its flat face on the bed; no supports needed.
 
 ### Dummy_S2015_TPU (pad for fingers without a sensor)
@@ -148,16 +149,16 @@ The PIP joint moves from slightly hyperextended (−6.5°) to 74°, about the sa
 2. Fit the sensor into the fingertip from the pad side and fasten it from the back with four M1.4 × 3 screws.
 3. Lay the cable in the fingertip's hollow, pointing towards the finger base, then fit the fingertip cover and fasten it with one M1.4 × 3. Do not pinch the cable.
 4. Assemble the fingertip, `Proximal_Slim`, Link and Gimbal with the axles and pins, as in the original instructions.
-5. Pass the cable under the PIP shaft into `Proximal_Slim` and press it into the notch in the corner of the cable-side wall.
+5. Pass the cable under the PIP shaft into `Proximal_Slim` and press it into the slot in the cable-side wall.
    - **With the finger fully extended**, feed the cable so it is just taut on the fingertip side, then fix it. The slack when the finger bends then all goes into the fingertip's hollow.
-6. Fit the `Palm_Cover` and fasten it with one M2 × 6 (its rib presses the cable into the notch).
+6. Fit the `Palm_Cover` and fasten it with one M2 × 6 (its tongue holds the cable in the slot).
 7. Run the cable coming out at the base through the base cover and on to the palm. The supplied cable does not reach the board, so lengthen it ([Electronics guide](../electronics/README.md#extending-the-sensor-cables-splicing)).
 
 ### To check on real hardware
 
-- Whether the cable and plug fit; whether the cable holds in the notch without slipping or damage; whether it flexes cleanly in the fingertip's hollow when the finger bends
+- Whether the cable and plug fit; whether the cable holds in the slot without slipping or damage; whether it flexes cleanly in the fingertip's hollow when the finger bends
 - Whether the screw lengths are right
-- Whether the joints (0.4 mm gaps) move freely after printing
+- Whether the joints (about 0.25 mm between the fingertip and `Proximal_Slim` at the closest point) move freely after printing
 - Whether the cover hooks survive printing and fit without play; whether a TPU `Palm_Cover` stays on
 - The size of the servo rod ball joints (assumed in the design)
 - Whether the thumb base touches the palm parts (not checked)
