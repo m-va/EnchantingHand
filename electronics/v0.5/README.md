@@ -10,6 +10,10 @@ An older version of the board, for servo control only. To make a new board, use 
 
 An AmazingHand bought assembled on AliExpress runs the sample programs with a v0.5 board.
 
+[<img src="demo_v05.webp" width="270" alt="An AmazingHand moving with the v0.5 board">](demo_v05.mp4)
+
+[Video (33 s, no sound)](demo_v05.mp4): plug USB-C power into the board and the hand moves with the Teensy alone. The board is outside the hand so that you can see it.
+
 If your board still has its manufacturing frame, break the frame off first. The USB-C cable does not fit with the frame on. The manual explains how.
 
 ## Files
