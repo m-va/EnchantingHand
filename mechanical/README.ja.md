@@ -12,7 +12,7 @@
 <tr><th width="170"></th><th>ファイル</th><th>置き換える元の部品</th><th>数</th><th>変更点</th></tr>
 <tr><th colspan="5" align="left">手のひら：AmazingHand Enhanced 用（<code>palm/enhanced/</code>）</th></tr>
 <tr><td width="170" align="center"><img src="images/palm_Hand_Plate.png" width="160" alt="Hand_Plate"></td><td><a href="palm/enhanced/R-Hand_Plate_pcb.stl"><code>palm/enhanced/R-Hand_Plate_pcb.stl</code></a></td><td><code>R-Hand_Plate</code></td><td>1</td><td>上面にサーボケーブル用の溝を3本（指ごと）。基板の手先側の辺の下をくぐって、手のひら側の空間へ抜ける</td></tr>
-<tr><td width="170" align="center"><img src="images/palm_Top_Shell.png" width="160" alt="Top_Shell"></td><td><a href="palm/enhanced/R-Top_Shell_pcbmount.stl"><code>palm/enhanced/R-Top_Shell_pcbmount.stl</code></a></td><td><code>R-Top_Shell</code></td><td>1</td><td>手首側の2つのネジボスを短くし、基板の耳をはさむようにした。手首側の壁に Teensy の micro-USB と USB-C 用の切り欠き。サーボより手先側を低くした（下記）</td></tr>
+<tr><td width="170" align="center"><img src="images/palm_Top_Shell.png" width="160" alt="Top_Shell"></td><td><a href="palm/enhanced/R-Top_Shell_pcbmount.stl"><code>palm/enhanced/R-Top_Shell_pcbmount.stl</code></a></td><td><code>R-Top_Shell</code></td><td>1</td><td>手首側の2つのネジボスを短くし、基板の耳をはさむようにした。手首側の壁に Teensy の micro-USB と USB-C 用の切り欠き。甲の面を滑らかな曲面に作り直し、サーボの上の四角い穴を細い穴に縮めた（下記）</td></tr>
 <tr><td width="170" align="center"><img src="images/palm_Palm_Shell.png" width="160" alt="Palm_Shell"></td><td><a href="palm/enhanced/R-Palm_Shell_sides.stl"><code>palm/enhanced/R-Palm_Shell_sides.stl</code></a></td><td><code>R-Palm_Shell</code></td><td>1</td><td>両側面を、人差し指と薬指の横で手先側へ延ばした。交換は任意（下記）</td></tr>
 <tr><td width="170" align="center"><img src="images/palm_Wrist_Interface.png" width="160" alt="Wrist_Interface"></td><td><a href="palm/enhanced/R-Wrist_Interface_pcb.stl"><code>palm/enhanced/R-Wrist_Interface_pcb.stl</code></a></td><td><code>R-Wrist_Interface</code></td><td>1</td><td>Teensy のピン列と USB-C の固定脚の下を、大きくくぼませた（ピンヘッダのピンを切らなくてよい）</td></tr>
 <tr><th colspan="5" align="left">手のひら：オリジナルの AmazingHand 用（<code>palm/original/</code>）</th></tr>
@@ -27,7 +27,7 @@
 <tr><td width="170" align="center"><img src="images/thumb_Dummy_S2015_TPU.png" width="160" alt="Dummy_S2015_TPU"></td><td><a href="finger/Dummy_S2015_TPU.stl"><code>finger/Dummy_S2015_TPU.stl</code></a></td><td>（センサ）</td><td>必要数</td><td>センサのない指用のパッド（センサと同じ大きさ）。<b>TPU 推奨</b></td></tr>
 </table>
 
-- 手のひらの部品：変更した所をオレンジで示しています。材料・印刷の向き・設定は元の部品に合わせてください。
+- 手のひらの部品：変更した所をオレンジで示しています（Enhanced 用の Top_Shell は全体を作り直したので、色分けしていません）。材料・印刷の向き・設定は元の部品に合わせてください。
 - 指の部品：センサを付ける指1本につき1組（人差し指と親指で2組）。`Proximal_Slim`、`Fingertip_S2015`、`Fingertip_Cover_S2015` は PLA または PETG。`Palm_Cover` とダミーのパッドは、腹側と指先が柔らかくなるよう **TPU（95A）推奨**。センサを付けない細い指には、センサの代わりにダミーのパッドを付けます。
 - 座標は元の STL と同じです。
 
@@ -46,15 +46,21 @@
 
 基板は Enhanced と同じもので、留め方も同じです。基板の手首側の左右の耳を Top_Shell のネジではさみ、手先側の長穴を中指フレームのネジ（2.5 × 10）で共締めします。長穴は Enhanced とオリジナルのネジの位置をつないだもので、オリジナルではネジが長穴の片方の端に来ます。
 
-ほかの変更も Enhanced 用と同じ考え方です。Top_Shell を低くする変更と Palm_Shell の延長は、Enhanced 用だけです。
+ほかの変更も Enhanced 用と同じ考え方です。Top_Shell の曲面の作り直しと Palm_Shell の延長は、Enhanced 用だけです。
 
 次の2つは Enhanced 用の部品の説明です。
 
-### Top_Shell の指の付け根側を低くした
+### Top_Shell を滑らかな曲面にした
 
-![Top_Shell の変更前と変更後](images/palm_Top_Shell_low.png)
+![元の Top_Shell と、このリポジトリの Top_Shell](images/palm_Top_Shell_smooth.png)
 
-サーボより手先側（指の付け根の上）を低くして、手の甲を指に近づけました。サーボの上の屋根とネジボスは元のままです。
+手の甲を、手首側から指側へなだらかに下がる一つながりの曲面にしました（図のオレンジはサーボ）。
+
+- **サーボの上の穴**：元は幅 12.5 mm の四角い穴が2つありました。両肩を 0.5〜1.5 mm ほど上げて、両端のサーボの角がちょうど表面に来るようにしたので、幅 1.5〜4.6 mm の細い穴だけになりました。
+- **指側**：前の縁は中央で元より約 4 mm 低く、手の甲が指に近づきます。
+- **内側**：屋根のたわみを抑えるリブを3本入れました。
+- ネジの位置と長さは元と同じです。
+- 甲の面をきれいに出すには、甲を上にして印刷し、内側にサポートを付けます。サーボとのすき間は 0.3 mm ほどなので、当たるときは穴の縁を軽く削ってください。
 
 ### Palm_Shell の側面を手先側へ延ばした
 
