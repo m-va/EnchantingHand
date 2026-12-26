@@ -6,9 +6,17 @@
 
 > **J1/J2 には何も挿さないでください。** 配線に誤りがあり、触覚センサが壊れるおそれがあります。
 
+## 動作確認
+
+AliExpress で買った AmazingHand の完成品を v0.5 の基板につなぎ、サンプルプログラムで動くことを確認しました。
+
+製造用の枠が付いた基板は、枠を折って外してから使います。付いたままでは、USB-C のケーブルが挿さりません。外し方は説明書にあります。
+
+## ファイル
+
 | ファイル | 内容 |
 |---|---|
-| [`manual_v05.pdf`](manual_v05.pdf) | 説明書（電源の確認、はんだ付け、サーボの接続、組み込み、今の版との違い） |
+| [`manual_v05.pdf`](manual_v05.pdf) | 説明書（枠の外し方、電源の確認、はんだ付け、サーボの接続、組み込み、今の版との違い） |
 | [`schematic_v05.pdf`](schematic_v05.pdf) | 回路図 |
 | [`R-Hand_Plate_pcb_v05board.stl`](R-Hand_Plate_pcb_v05board.stl) | オリジナルの AmazingHand（右手）に v0.5 を付けるときの Hand_Plate。Pollen Robotics の AmazingHand の部品を改変したもの（CC BY 4.0） |
 

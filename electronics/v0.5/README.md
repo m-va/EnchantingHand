@@ -6,9 +6,17 @@ An older version of the board, for servo control only. To make a new board, use 
 
 > **Do not plug anything into J1/J2.** They are wired wrongly and can damage a tactile sensor.
 
+## Tested
+
+An AmazingHand bought assembled on AliExpress runs the sample programs with a v0.5 board.
+
+If your board still has its manufacturing frame, break the frame off first. The USB-C cable does not fit with the frame on. The manual explains how.
+
+## Files
+
 | File | Contents |
 |---|---|
-| [`manual_v05.pdf`](manual_v05.pdf) | Manual, in Japanese (power check, soldering, servo connection, assembly, differences from the current version) |
+| [`manual_v05.pdf`](manual_v05.pdf) | Manual, in Japanese (removing the frame, power check, soldering, servo connection, assembly, differences from the current version) |
 | [`schematic_v05.pdf`](schematic_v05.pdf) | Schematic |
 | [`R-Hand_Plate_pcb_v05board.stl`](R-Hand_Plate_pcb_v05board.stl) | Hand_Plate for fitting v0.5 to the original AmazingHand (right hand). Modified from Pollen Robotics' AmazingHand (CC BY 4.0) |
 
