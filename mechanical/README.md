@@ -17,7 +17,7 @@ and are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 <tr><td width="170" align="center"><img src="images/palm_Wrist_Interface.png" width="160" alt="Wrist_Interface"></td><td><a href="palm/enhanced/R-Wrist_Interface_pcb.stl"><code>palm/enhanced/R-Wrist_Interface_pcb.stl</code></a></td><td><code>R-Wrist_Interface</code></td><td>1</td><td>A wide pocket under the Teensy pin rows and the USB-C mounting legs, so the header pins need not be cut</td></tr>
 <tr><th colspan="5" align="left">Palm: for the original AmazingHand (<code>palm/original/</code>)</th></tr>
 <tr><td width="170" align="center"><img src="images/palm_orig_Hand_Plate.png" width="160" alt="Hand_Plate (original)"></td><td><a href="palm/original/R-Hand_Plate_pcb.stl"><code>palm/original/R-Hand_Plate_pcb.stl</code></a></td><td><code>R-Hand_Plate</code></td><td>1</td><td>Three grooves on the top for the servo cables (placed for the original servo positions)</td></tr>
-<tr><td width="170" align="center"><img src="images/palm_orig_Top_Shell.png" width="160" alt="Top_Shell (original)"></td><td><a href="palm/original/R-Top_Shell_pcbmount.stl"><code>palm/original/R-Top_Shell_pcbmount.stl</code></a></td><td><code>R-Top_Shell</code></td><td>1</td><td>The two wrist-side screw bosses are shorter, to clamp the board's ears. A cut-out in the wrist-side wall for the Teensy micro-USB</td></tr>
+<tr><td width="170" align="center"><img src="images/palm_orig_Top_Shell.png" width="160" alt="Top_Shell (original)"></td><td><a href="palm/original/R-Top_Shell_pcbmount.stl"><code>palm/original/R-Top_Shell_pcbmount.stl</code></a></td><td><code>R-Top_Shell</code></td><td>1</td><td>The two wrist-side screw bosses are shorter, to clamp the board's ears. A cut-out in the wrist-side wall for the Teensy micro-USB. The back of the hand is redrawn as one smooth surface, lower on the finger side (see below)</td></tr>
 <tr><td width="170" align="center"><img src="images/palm_orig_Wrist_Interface.png" width="160" alt="Wrist_Interface (original)"></td><td><a href="palm/original/R-Wrist_Interface_pcb.stl"><code>palm/original/R-Wrist_Interface_pcb.stl</code></a></td><td><code>R-Wrist_Interface</code></td><td>1</td><td>A wide pocket under the Teensy pin rows and the USB-C mounting legs, so the header pins need not be cut</td></tr>
 <tr><th colspan="5" align="left">Fingers (<code>finger/</code>, for both Enhanced and the original)</th></tr>
 <tr><td width="170" align="center"><img src="images/thumb_Proximal_Slim.png" width="160" alt="Proximal_Slim"></td><td><a href="finger/Proximal_Slim.stl"><code>finger/Proximal_Slim.stl</code></a></td><td><code>Proximal</code> + <code>Proximal_Shell</code></td><td>2</td><td>Slim base segment with a rounded section</td></tr>
@@ -27,7 +27,7 @@ and are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 <tr><td width="170" align="center"><img src="images/thumb_Dummy_S2015_TPU.png" width="160" alt="Dummy_S2015_TPU"></td><td><a href="finger/Dummy_S2015_TPU.stl"><code>finger/Dummy_S2015_TPU.stl</code></a></td><td>(the sensor)</td><td>as needed</td><td>Pad with the sensor's size, for fingers without a sensor. <b>TPU recommended</b></td></tr>
 </table>
 
-- Palm parts: changed areas are shown in orange (not on the Enhanced Top_Shell, which is redrawn as a whole). Print them with the same material, orientation, and settings as the original parts.
+- Palm parts: changed areas are shown in orange (not on the Top_Shells, which are redrawn as a whole). Print them with the same material, orientation, and settings as the original parts.
 - Finger parts: print one set per finger that gets a sensor (index finger and thumb). `Proximal_Slim`, `Fingertip_S2015`, and `Fingertip_Cover_S2015`: PLA or PETG. `Palm_Cover` and the dummy pad: **TPU (95A) recommended**, so the palm side and the pad are soft. For a slim finger without a sensor, use the dummy pad instead of the sensor.
 - Coordinates are the same as the original STLs.
 
@@ -46,23 +46,25 @@ How to fit the board and route the servo cables is in the [Electronics guide, se
 
 The board is the same as for Enhanced and is fixed the same way: its two wrist-side ears are clamped by the Top_Shell screws, and its finger-side slot by the middle finger frame's screw (2.5 × 10). The slot joins the screw positions of Enhanced and the original, so on the original the screw sits at one end of it.
 
-The other changes follow the same idea as for Enhanced. The smooth Top_Shell and the extended Palm_Shell are for Enhanced only.
-
-The next two sections describe Enhanced parts.
+The other changes follow the same idea as for Enhanced. The extended Palm_Shell is for Enhanced only.
 
 ### Top_Shell redrawn as one smooth surface
 
 ![The original Top_Shell and the one in this repository](images/palm_Top_Shell_smooth.png)
 
-The back of the hand is now one continuous surface that slopes gently from the wrist side down to the fingers (the servos are shown in orange).
+The back of the hand is now one continuous surface that slopes gently from the wrist side down to the fingers (the picture shows the Enhanced part, with the servos in orange).
 
-- **Holes over the servos**: the original has two square holes, 12.5 mm wide. The shoulders are raised by about 0.5 to 1.5 mm so that the corners of the outer servos just reach the surface, which leaves only slits 1.5 to 4.6 mm wide.
-- **Finger side**: the front edge is about 4 mm lower than the original in the middle, so the back of the hand sits closer to the fingers.
-- **Inside**: three ribs keep the roof from flexing.
+- **Holes over the servos** (Enhanced): the original has two square holes, 12.5 mm wide. The shoulders are raised by about 0.5 to 1.5 mm so that the corners of the outer servos just reach the surface, which leaves only slits 1.5 to 4.6 mm wide.
+- **Finger side**: the front edge is lower than the original in the middle, by about 4 mm (Enhanced) or 6.5 mm (original AmazingHand), so the back of the hand sits closer to the fingers.
+- **Inside**: ribs keep the roof from flexing.
 - The screw positions and lengths are the same as the original.
-- For a clean outer surface, print it with the back of the hand facing up and supports inside. The gap to the servos is about 0.3 mm; if a servo touches, trim the edge of the slit lightly.
+- For a clean outer surface, print it with the back of the hand facing up and supports inside. The gap to the servos is about 0.3 mm; if a servo touches, trim that spot lightly.
 
-### Palm_Shell side walls extended towards the fingers
+The part for the original AmazingHand has no holes over the servos, like the part it replaces.
+
+![The original Top_Shell and the one in this repository (original AmazingHand)](images/palm_orig_Top_Shell_smooth.png)
+
+### Palm_Shell side walls extended towards the fingers (Enhanced)
 
 ![Palm_Shell before and after (side view)](images/palm_Palm_Shell_sides.png)
 
