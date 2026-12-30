@@ -16,8 +16,8 @@ The project is developed in three parts: **electronics** (the palm board that dr
 </tr>
 <tr>
 <td align="center"><a href="electronics/README.md"><img src="electronics/images/palm_top.png" alt="Palm board" height="180"></a></td>
-<td align="center"><a href="software/README.md"><img src="software/images/hand_viewer.png" alt="PC viewer" height="180"></a></td>
-<td align="center"><a href="mechanical/README.md"><img src="mechanical/images/finger_overview.png" alt="Slim finger with a tactile fingertip" height="180"></a></td>
+<td align="center"><a href="software/README.md"><img src="software/images/tactile_map.png" alt="Tactile sensor map in the PC viewer (simulated data)" height="180"></a></td>
+<td align="center"><a href="mechanical/README.md"><img src="mechanical/images/hand_rotating_thumb.png" alt="The hand with the rotating thumb" height="180"></a></td>
 </tr>
 <tr valign="top">
 <td>Palm board with a Teensy 4.0, connectors for 8 servos and up to 4 tactile sensors, and USB-C PD power. KiCad project, Gerbers and JLCPCB data, circuit and Teensy pins, ordering, soldering, installation (Hardware guide).</td>

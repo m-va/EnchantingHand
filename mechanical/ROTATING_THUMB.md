@@ -80,16 +80,86 @@ The thumb has a single rod. Set it to 27.0 mm between the ball centres.
 
 This order has been checked by calculation, without the wiring.
 
-1. Build the three fingers with the new base segments and covers.
-2. Put the M4 countersunk screw through the servo frame from the inside, then fit the two servos.
-3. With the thumb in the open position, put the shaft of the turning servo into the splined hole of the wrist part and fasten it with its screw through the hole on the wrist side.
-4. Bend the fingers about 45° and insert them into `Hand_Plate` from the palm side. Insert the index and middle fingers shifted towards the fingertips, then move them back towards the wrist as you lower them. With a finger bent 60° or more, a tool reaches the screws at its base.
-5. Press the bearing into the bracket. Straighten the fingers, insert the bracket into `Hand_Plate` from the palm side and fasten it with the four 2.5 × 10 screws.
-6. Pass the thumb servo cables through the slot in the wrist part and turn the thumb to 30–60°. Lower `Hand_Plate` from the back of the hand, shifted slightly towards the fingertips, and move it back towards the wrist so that the bearing slides onto the end of the M4 screw. Fasten it to the wrist part with three screws.
-7. Fit the thumb, the rod and the base covers.
-8. Turn the thumb to about 90°, straighten the fingers and fit `Palm_Shell` from the palm side. Pushed straight in, it rubs lightly on the balls at the finger bases, so ease it towards the wrist as you fit it.
-9. Put on `Top_Shell` from the back of the hand and fasten it with the original screws.
-10. Before switching on the power, move everything slowly by hand through its full range and check that nothing touches.
+In the pictures, orange marks the parts added in that step, and the blue arrows show how they move. Servos, rods, screws and the board are simplified.
+
+<table>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_1.png" alt="1" width="346"></td>
+<td valign="top">
+
+**1.** Build the three fingers with the new base segments and covers.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_2.png" alt="2" width="450"></td>
+<td valign="top">
+
+**2.** Put the M4 countersunk screw through the servo frame from the inside, then fit the two servos.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_3.png" alt="3" width="324"></td>
+<td valign="top">
+
+**3.** With the thumb in the open position, put the shaft of the turning servo into the splined hole of the wrist part and fasten it with its screw through the hole on the wrist side.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_4.png" alt="4" width="411"></td>
+<td valign="top">
+
+**4.** Bend the fingers about 45° and insert them into `Hand_Plate` from the palm side. Insert the index and middle fingers shifted towards the fingertips, then move them back towards the wrist as you lower them. With a finger bent 60° or more, a tool reaches the screws at its base.
+
+</td>
+</tr>
+<tr><td colspan="2">
+
+**5.** Press the bearing into the bracket. Straighten the fingers, insert the bracket into `Hand_Plate` from the palm side and fasten it with the four 2.5 × 10 screws.
+
+<img src="images/assembly/rotating_5.png" alt="5" width="760">
+
+</td></tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_6.png" alt="6" width="367"></td>
+<td valign="top">
+
+**6.** Pass the thumb servo cables through the slot in the wrist part and turn the thumb to 30–60°. Lower `Hand_Plate` from the back of the hand, shifted slightly towards the fingertips, and move it back towards the wrist so that the bearing slides onto the end of the M4 screw. Fasten it to the wrist part with three screws.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_7.png" alt="7" width="450"></td>
+<td valign="top">
+
+**7.** Fit the thumb, the rod and the base covers.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_8.png" alt="8" width="307"></td>
+<td valign="top">
+
+**8.** Turn the thumb to about 90°, straighten the fingers and fit `Palm_Shell` from the palm side. Pushed straight in, it rubs lightly on the balls at the finger bases, so ease it towards the wrist as you fit it. Fasten it with one 2 × 8 screw from the palm side and four screws from the wrist side.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_9.png" alt="9" width="312"></td>
+<td valign="top">
+
+**9.** Mount the palm board ([Electronics guide, section 6](../electronics/README.md#6-assembly)), then put on `Top_Shell` from the back of the hand and fasten it with the original screws.
+
+</td>
+</tr>
+<tr><td colspan="2">
+
+**10.** Before switching on the power, move everything slowly by hand through its full range and check that nothing touches.
+
+</td></tr>
+</table>
 
 ## To check on a real hand
 

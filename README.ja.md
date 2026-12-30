@@ -16,8 +16,8 @@
 </tr>
 <tr>
 <td align="center"><a href="electronics/README.ja.md"><img src="electronics/images/palm_top.png" alt="手のひら基板" height="180"></a></td>
-<td align="center"><a href="software/README.ja.md"><img src="software/images/hand_viewer.png" alt="PC ビューア" height="180"></a></td>
-<td align="center"><a href="mechanical/README.ja.md"><img src="mechanical/images/finger_overview.png" alt="触覚センサ付きの細い指" height="180"></a></td>
+<td align="center"><a href="software/README.ja.md"><img src="software/images/tactile_map.png" alt="PC ビューアの触覚センサの表示（模擬データ）" height="180"></a></td>
+<td align="center"><a href="mechanical/README.ja.md"><img src="mechanical/images/hand_rotating_thumb.png" alt="親指回転版の完成イメージ" height="180"></a></td>
 </tr>
 <tr valign="top">
 <td>Teensy 4.0、サーボ8個と触覚センサ4個までのコネクタ、USB-C PD の電源をまとめた手のひら基板。KiCad プロジェクト、ガーバーと JLCPCB 用データ、回路と Teensy のピン、注文、はんだ付け、取り付け（ハードウェア編）。</td>

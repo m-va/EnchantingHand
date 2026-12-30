@@ -157,14 +157,70 @@ The PIP joint moves from slightly hyperextended (−6.5°) to 74°, about the sa
 
 ### Assembly
 
-1. With the fingertip cover off, plug the cable into the sensor.
-2. Fit the sensor into the fingertip from the pad side and fasten it from the back with four M1.4 × 3 screws.
-3. Lay the cable in the fingertip's hollow, pointing towards the finger base, then fit the fingertip cover and fasten it with one M1.4 × 3. Do not pinch the cable.
-4. Assemble the fingertip, `Proximal_Slim`, Link and Gimbal with the axles and pins, as in the original instructions.
-5. Pass the cable under the PIP shaft into `Proximal_Slim` and press it into the slot in the cable-side wall.
-   - **With the finger fully extended**, feed the cable so it is just taut on the fingertip side, then fix it. The slack when the finger bends then all goes into the fingertip's hollow.
-6. Fit the `Palm_Cover` and fasten it with one M2 × 6 (its tongue holds the cable in the slot).
-7. Run the cable coming out at the base through the base cover and on to the palm. The supplied cable does not reach the board, so lengthen it ([Electronics guide](../electronics/README.md#extending-the-sensor-cables-splicing)).
+
+In the pictures, orange marks the parts added in that step, and the blue arrows show how they move. The sensor is drawn as the dummy pad, and the cable and plug are simplified.
+For the palm parts, see [Electronics guide, section 6](../electronics/README.md#6-assembly).
+
+<table>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_1.png" alt="1" width="156"></td>
+<td valign="top">
+
+**1.** With the fingertip cover off, plug the cable into the sensor.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_2.png" alt="2" width="428"></td>
+<td valign="top">
+
+**2.** Fit the sensor into the fingertip from the pad side and fasten it from the back with four M1.4 × 3 screws.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_3.png" alt="3" width="348"></td>
+<td valign="top">
+
+**3.** Lay the cable in the fingertip's hollow, pointing towards the finger base, then fit the fingertip cover and fasten it with one M1.4 × 3. Do not pinch the cable.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_4.png" alt="4" width="265"></td>
+<td valign="top">
+
+**4.** Assemble the fingertip, `Proximal_Slim`, Link and Gimbal with the axles and pins, as in the original instructions.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_5.png" alt="5" width="131"></td>
+<td valign="top">
+
+**5.** Pass the cable under the PIP shaft (①) into `Proximal_Slim` and press it into the slot in the cable-side wall (②).
+
+- **With the finger fully extended**, feed the cable so it is just taut on the fingertip side, then fix it. The slack when the finger bends then all goes into the fingertip's hollow.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_6.png" alt="6" width="228"></td>
+<td valign="top">
+
+**6.** Fit the `Palm_Cover` and fasten it with one M2 × 6 (its tongue holds the cable in the slot).
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_7.png" alt="7" width="99"></td>
+<td valign="top">
+
+**7.** Run the cable coming out at the base through the base cover and on to the palm. The supplied cable does not reach the board, so lengthen it ([Electronics guide](../electronics/README.md#extending-the-sensor-cables-splicing)).
+
+</td>
+</tr>
+</table>
 
 ### To check on real hardware
 

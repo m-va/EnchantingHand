@@ -80,16 +80,86 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 
 計算で確かめた順です。配線は計算に含めていません。
 
-1. 3本の指を、新しい根元側とカバーで組みます。
-2. サーボ枠に、内側から M4 皿ネジを通し、サーボ2個を付けます。
-3. 親指を開いた位置で、手首の部品の溝付きの穴に回転用サーボの軸を差し、手首側の穴からネジで留めます。
-4. 指を約 45° 曲げて、`Hand_Plate` に手のひら側から入れます。人差し指と中指は指先側へずらして入れ、下ろしながら手首側へ戻します。指を 60° 以上曲げると、付け根のネジに工具が届きます。
-5. ブラケットにベアリングを圧入します。指を伸ばし、ブラケットを `Hand_Plate` へ手のひら側から入れて、2.5 × 10 の4本で留めます。
-6. 親指のサーボの線を手首の部品の長穴に通し、親指を 30〜60° に回しておきます。`Hand_Plate` を少し指先側へずらして手の甲側から下ろし、手首側へ戻しながら、ベアリングを M4 ネジの先へ差します。手首の部品とは3本のネジで留めます。
-7. 親指、ロッド、付け根カバーを付けます。
-8. 親指を約 90° に向けて指を伸ばし、`Palm_Shell` を手のひら側からはめます。まっすぐ押すと指の付け根の球に軽くこすれるので、少し手首側へ寄せながらはめます。
-9. `Top_Shell` を手の甲側からかぶせ、元のネジで留めます。
-10. 電源を入れる前に、手でゆっくり全範囲を動かし、当たりがないか確かめます。
+図のオレンジが、その手順で付ける部品です。青い矢印は動かす向きです。サーボ、ロッド、ネジ、基板は簡略な形で描いています。
+
+<table>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_1.png" alt="1" width="346"></td>
+<td valign="top">
+
+**1.** 3本の指を、新しい根元側とカバーで組みます。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_2.png" alt="2" width="450"></td>
+<td valign="top">
+
+**2.** サーボ枠に、内側から M4 皿ネジを通し、サーボ2個を付けます。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_3.png" alt="3" width="324"></td>
+<td valign="top">
+
+**3.** 親指を開いた位置で、手首の部品の溝付きの穴に回転用サーボの軸を差し、手首側の穴からネジで留めます。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_4.png" alt="4" width="411"></td>
+<td valign="top">
+
+**4.** 指を約 45° 曲げて、`Hand_Plate` に手のひら側から入れます。人差し指と中指は指先側へずらして入れ、下ろしながら手首側へ戻します。指を 60° 以上曲げると、付け根のネジに工具が届きます。
+
+</td>
+</tr>
+<tr><td colspan="2">
+
+**5.** ブラケットにベアリングを圧入します。指を伸ばし、ブラケットを `Hand_Plate` へ手のひら側から入れて、2.5 × 10 の4本で留めます。
+
+<img src="images/assembly/rotating_5.png" alt="5" width="760">
+
+</td></tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_6.png" alt="6" width="367"></td>
+<td valign="top">
+
+**6.** 親指のサーボの線を手首の部品の長穴に通し、親指を 30〜60° に回しておきます。`Hand_Plate` を少し指先側へずらして手の甲側から下ろし、手首側へ戻しながら、ベアリングを M4 ネジの先へ差します。手首の部品とは3本のネジで留めます。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_7.png" alt="7" width="450"></td>
+<td valign="top">
+
+**7.** 親指、ロッド、付け根カバーを付けます。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_8.png" alt="8" width="307"></td>
+<td valign="top">
+
+**8.** 親指を約 90° に向けて指を伸ばし、`Palm_Shell` を手のひら側からはめます。まっすぐ押すと指の付け根の球に軽くこすれるので、少し手首側へ寄せながらはめます。手のひら側から 2 × 8 の1本、手首側から4本で留めます。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_9.png" alt="9" width="312"></td>
+<td valign="top">
+
+**9.** 手のひら基板を載せ（[ハードウェア編 6.](../electronics/README.ja.md#6-組み立て)）、`Top_Shell` を手の甲側からかぶせ、元のネジで留めます。
+
+</td>
+</tr>
+<tr><td colspan="2">
+
+**10.** 電源を入れる前に、手でゆっくり全範囲を動かし、当たりがないか確かめます。
+
+</td></tr>
+</table>
 
 ## 実物で確かめること
 

@@ -157,14 +157,70 @@ PIP 関節の可動範囲は、少し反った位置（−6.5°）から 74° �
 
 ### 組み立て
 
-1. 指先のカバーを外した状態で、ケーブルのプラグをセンサにつなぎます。
-2. センサを腹側から指先にはめ、背面から M1.4 × 3 で4か所を留めます。
-3. ケーブルを根元側へ向けて指先の空洞に入れ、指先のカバーを付けて M1.4 × 3 で1か所を留めます。ケーブルをはさまないようにしてください。
-4. 元の手順どおり、指先と `Proximal_Slim`、Link、Gimbal を軸とピンで組みます。
-5. ケーブルを PIP のシャフトの下から `Proximal_Slim` の中に入れ、ケーブル側の壁の溝に押し込みます。
-   - **指をいちばん反らせた状態で**、指先側のケーブルが軽く張るようにしてから固定します。こうすると、曲げたときの余りが指先の空洞に行きます。
-6. `Palm_Cover` を付けて、M2 × 6 で1か所を留めます（カバーの突起がケーブルを溝へ押さえます）。
-7. 根元側に出たケーブルを付け根のカバーの中に通し、手のひらへ通します。付属のケーブルは基板まで届かないので、継ぎ足します（[ハードウェア編](../electronics/README.ja.md#センサケーブルの延長継ぎ足し)）。
+
+図のオレンジが、その手順で付ける部品です。青い矢印は動かす向きです。センサはダミーのパッドの形で、ケーブルとプラグは簡略な形で描いています。
+手のひらの部品の組み立ては[ハードウェア編 6.](../electronics/README.ja.md#6-組み立て)にあります。
+
+<table>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_1.png" alt="1" width="156"></td>
+<td valign="top">
+
+**1.** 指先のカバーを外した状態で、ケーブルのプラグをセンサにつなぎます。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_2.png" alt="2" width="428"></td>
+<td valign="top">
+
+**2.** センサを腹側から指先にはめ、背面から M1.4 × 3 で4か所を留めます。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_3.png" alt="3" width="348"></td>
+<td valign="top">
+
+**3.** ケーブルを根元側へ向けて指先の空洞に入れ、指先のカバーを付けて M1.4 × 3 で1か所を留めます。ケーブルをはさまないようにしてください。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_4.png" alt="4" width="265"></td>
+<td valign="top">
+
+**4.** 元の手順どおり、指先と `Proximal_Slim`、Link、Gimbal を軸とピンで組みます。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_5.png" alt="5" width="131"></td>
+<td valign="top">
+
+**5.** ケーブルを PIP のシャフトの下（①）から `Proximal_Slim` の中に入れ、ケーブル側の壁の溝（②）に押し込みます。
+
+- **指をいちばん反らせた状態で**、指先側のケーブルが軽く張るようにしてから固定します。こうすると、曲げたときの余りが指先の空洞に行きます。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_6.png" alt="6" width="228"></td>
+<td valign="top">
+
+**6.** `Palm_Cover` を付けて、M2 × 6 で1か所を留めます（カバーの突起がケーブルを溝へ押さえます）。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/finger_7.png" alt="7" width="99"></td>
+<td valign="top">
+
+**7.** 根元側に出たケーブルを付け根のカバーの中に通し、手のひらへ通します。付属のケーブルは基板まで届かないので、継ぎ足します（[ハードウェア編](../electronics/README.ja.md#センサケーブルの延長継ぎ足し)）。
+
+</td>
+</tr>
+</table>
 
 ### 実物で確かめること
 
