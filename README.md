@@ -42,10 +42,11 @@ You can choose from three hand and servo options. The palm board and the softwar
 |---|---|---|---|
 | Servo | SCS0009 | STS3032 | HLS3606M |
 | One servo | ~$9 | ~$30 | ~$38 |
-| Total (US) | ~$340 | ~$510 | ~$575 |
-| Total (Japan) | ~¥51,000 | ~¥76,000 | ~¥83,500 |
+| Total (no sensors) | ~$230 | ~$425 | ~$485 |
+| Total (2 sensors) | ~$340 | ~$535 | ~$595 |
+| Total (4 sensors) | ~$450 | ~$645 | ~$705 |
 
-- Totals are rough prices for one right hand **with two tactile sensors (index finger and thumb)**, before shipping. Each extra sensor adds about $55 (¥8,000); the board takes up to four. See the **[bill of materials (BOM)](BOM.md)** for every part, US stores, and prices.
+- Totals are rough prices for one right hand, before shipping. The Enhanced-based totals are for the [rotating thumb](mechanical/ROTATING_THUMB.md) (in design), and the original-based ones for the [fixed thumb](mechanical/FIXED_THUMB.md), because the rotating thumb is for Enhanced only. See the **[bill of materials (BOM)](BOM.md)** for every part, US stores, and prices.
 - The **HLS3606M** has the same dimensions as the STS3032, so it replaces it with the Enhanced parts unchanged. It has more torque and also takes a motor current (= torque) command.
   To build a Teensy sketch for it, remove the `//` in front of `// #define SERVO_HLS3606M` at the top ([Software](software/README.md#choosing-the-servo-type)).
   The examples that hold a grip force with the tactile sensors ([example 8](software/README.md#example-8-hold-a-grip-force-hls3606m) and [9](software/README.md#example-9-pinch-with-the-index-finger-and-thumb-hls3606m)) need the HLS3606M. HLS3606M support has been checked by compiling only.
@@ -55,7 +56,7 @@ Also needed:
 - A complete AmazingHand (official BOM and assembly guide: [Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced), [original](https://github.com/pollen-robotics/AmazingHand)), with three palm parts replaced by the STLs in [Mechanical](mechanical/FIXED_THUMB.md) (Enhanced or original set; replacing the Enhanced Palm_Shell is optional). The servo driver board and the external supply are not needed
 - The palm board (can be ordered fully assembled from JLCPCB)
 - Teensy 4.0, 2.54 mm pin headers
-- 2 × Paxini PX6AX DP-S2015-Elite (GEN4, or GEN3) and DF53 cables
+- Paxini PX6AX DP-S2015-Elite sensors (GEN4, or GEN3) and DF53 cables, as many as you use (up to four)
 - A USB-C PD charger or power bank with 9 V output
 
 ## About Paxini data

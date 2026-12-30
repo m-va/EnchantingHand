@@ -72,6 +72,8 @@ Left: without the covers. Right: the back of the hand.
 | 2 × 16 self-tapping screw | 1 | Joins the two base covers |
 | Screws for the slim fingers | for 4 fingers | Same as [in the fixed-thumb version](FIXED_THUMB.md#what-you-need-per-finger) |
 
+See the [BOM](../BOM.md#3-parts-added-by-the-rotating-thumb) for where to buy them and prices.
+
 The thumb has a single rod. Set it to 27.0 mm between the ball centres.
 
 ## Assembly

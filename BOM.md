@@ -3,21 +3,22 @@ English | [日本語](BOM.ja.md) · [← Top page](README.md)
 # Bill of materials (BOM)
 
 Everything needed for one EnchantingHand (right hand), with stores that are easy to order from in the US.
-It covers both **AmazingHand Enhanced** and the **original AmazingHand**. Only section 1 (the hand itself) and one screw in section 2 differ.
+It covers both the **original AmazingHand** and **AmazingHand Enhanced**. Only section 1 (the hand itself) and one screw in section 2 differ.
+For the [rotating-thumb version](mechanical/ROTATING_THUMB.md) (in design, for Enhanced), add the parts in section 3.
 
-- Prices are **rough estimates as of November 2026**, before tax and shipping. Check the store for current prices and stock.
+- Prices are **rough estimates as of November 2026 (section 3: December 2026)**, before tax and shipping. Check the store for current prices and stock.
 - Many links are search pages. Any part with the same specification is fine.
 
 ## 1. AmazingHand parts
 
-### 1A. AmazingHand Enhanced
+### 1A. Original AmazingHand
 
-From the [official AmazingHand Enhanced BOM](https://docs.google.com/spreadsheets/d/180ta_jQhF-YGHinabTnSPGtvGcQORVJ9lFrNiKcSqUE/edit?gid=1269903342#gid=1269903342),
-**without the WaveShare servo driver board and the external 6 V supply**, which the palm board replaces.
+From the [official BOM of the original AmazingHand](https://docs.google.com/spreadsheets/d/1QH2ePseqXjAhkWdS9oBYAcHPrxaxkSRCgM_kOK0m52E/edit?gid=1269903342#gid=1269903342),
+**without the WaveShare servo driver board (or the Arduino Mega and Feetech TTL Linker) and the external 5 V supply**, which the palm board replaces.
 
 | Part | Qty | Where to buy (example) | Unit price (approx.) | Subtotal |
 |---|---|---|---|---|
-| Feetech STS3032 serial bus servo | 8 | [AliExpress](https://www.aliexpress.us/item/1005007827813221.html) (the official BOM's link) | ~$30 | ~$240 |
+| Feetech SCS0009 serial bus servo | 8 | [Seeed Studio](https://www.seeedstudio.com/) (search "SCS0009") | ~$9 | ~$72 |
 | Ball joint M2 × L19 | 16 | [Search Amazon](https://www.amazon.com/s?k=M2+L19+ball+joint+tie+rod+end) (20-pack) | ~$10 / 20 | ~$10 |
 | Threaded rod M2 × 300 mm | 1 | [Search Amazon](https://www.amazon.com/s?k=M2+threaded+rod+300mm) | ~$6 | ~$6 |
 | Dowel pin Ø2 × 10 mm | 8 | [Search Amazon](https://www.amazon.com/s?k=2mm+x+10mm+dowel+pin) | ~$7 / pack | ~$7 |
@@ -27,9 +28,23 @@ From the [official AmazingHand Enhanced BOM](https://docs.google.com/spreadsheet
 | Self-tapping screw for plastic, 2.5 × 8 | 30 | same as above | | |
 | Washer M2.5, 8 mm OD | 4 | [Search Amazon](https://www.amazon.com/s?k=M2.5+washer+8mm+OD) | ~$5 / pack | ~$5 |
 | 3D-printing filament (PLA / PETG) | ~300 g | your own | | ~$7 |
-| **Subtotal** | | | | **~$305** |
+| **Subtotal** | | | | **~$135** |
 
 - An M2 tap is also handy for assembling AmazingHand (see the notes in the official BOM).
+- The official build plugs the SCS0009 straight into the same WaveShare board as the STS3032, and it also plugs straight into the palm board's servo connectors (3-pin, Molex 5264 type). Checked on the old board v0.5.
+- The servos run from the board's 6 V (SCS0009 rating 4.8–6 V). The official BOM's 5 V supply is not needed.
+
+### 1B. AmazingHand Enhanced
+
+From the [official AmazingHand Enhanced BOM](https://docs.google.com/spreadsheets/d/180ta_jQhF-YGHinabTnSPGtvGcQORVJ9lFrNiKcSqUE/edit?gid=1269903342#gid=1269903342),
+**without the WaveShare servo driver board and the external 6 V supply**, which the palm board replaces.
+Everything except the servos is the same as for the original.
+
+| Part | Qty | Where to buy (example) | Unit price (approx.) | Subtotal |
+|---|---|---|---|---|
+| Feetech STS3032 serial bus servo | 8 | [AliExpress](https://www.aliexpress.us/item/1005007827813221.html) (the official BOM's link) | ~$30 | ~$240 |
+| Ball joints, threaded rod, dowel pins, bushings, self-tapping screws, washers, filament | | same as the table in 1A | | ~$64 |
+| **Subtotal** | | | | **~$305** |
 
 #### With HLS3606M servos
 
@@ -39,26 +54,11 @@ Each servo costs about $8 more, so **about $65 more** for 8.
 | Part | Qty | Where to buy (example) | Unit price (approx.) | Subtotal |
 |---|---|---|---|---|
 | Feetech HLS3606M serial bus servo | 8 | [Amazon](https://www.amazon.com/dp/B0GVJZ658G) (4-pack, $150.99) | ~$38 | ~$302 |
-| Ball joints, threaded rod, dowel pins, bushings, self-tapping screws, washers, filament | | same as the table above | | ~$65 |
+| Ball joints, threaded rod, dowel pins, bushings, self-tapping screws, washers, filament | | same as the table in 1A | | ~$64 |
 | **Subtotal** | | | | **~$370** |
 
 - Prices vary a lot between sellers; some AliExpress and eBay listings are cheaper.
 - With the HLS3606M you can run the examples that control the grip force with the tactile sensors (examples 8 and 9 in [Software](software/README.md)).
-
-### 1B. Original AmazingHand
-
-From the [official BOM of the original AmazingHand](https://docs.google.com/spreadsheets/d/1QH2ePseqXjAhkWdS9oBYAcHPrxaxkSRCgM_kOK0m52E/edit?gid=1269903342#gid=1269903342),
-**without the WaveShare servo driver board (or the Arduino Mega and Feetech TTL Linker) and the external 5 V supply**, which the palm board replaces.
-Everything except the servos is the same as for Enhanced.
-
-| Part | Qty | Where to buy (example) | Unit price (approx.) | Subtotal |
-|---|---|---|---|---|
-| Feetech SCS0009 serial bus servo | 8 | [Seeed Studio](https://www.seeedstudio.com/) (search "SCS0009") | ~$9 | ~$72 |
-| Ball joints, threaded rod, dowel pins, bushings, self-tapping screws, washers, filament | | same as the table in 1A | | ~$64 |
-| **Subtotal** | | | | **~$135** |
-
-- The official build plugs the SCS0009 straight into the same WaveShare board as the STS3032, and it also plugs straight into the palm board's servo connectors (3-pin, Molex 5264 type). Checked on the old board v0.5.
-- The servos run from the board's 6 V (SCS0009 rating 4.8–6 V). The official BOM's 5 V supply is not needed.
 
 ## 2. Parts added by EnchantingHand
 
@@ -85,6 +85,8 @@ Ready-made boards are also planned.
 - The Teensy sketch and the PC viewer support both. For a GEN3, set `SENSOR_GEN` of its connector to 3 (it can be mixed with GEN4) ([Software guide](software/README.md#example-1-tactile-sensors-as-text)). The GEN3 support follows the manual and has not been tested on a real sensor yet.
 - AliExpress prices change a lot (late November 2026: GEN4 ¥8,228 ≈ $55, GEN3 ¥8,735 ≈ $58 on the Japanese site; about a week earlier they were around ¥6,000–7,000).
 
+- The quantities are for two slim fingers with sensors. For four, you need 4 sensors and cables, 20 of the M1.4 × 3 screws, and 4 of the M2 × 6 screws.
+
 ### Optional
 
 | Part | Qty | Where to buy (example) | Use |
@@ -92,15 +94,36 @@ Ready-made boards are also planned.
 | 1.27 mm pin header | a few | [Search DigiKey](https://www.digikey.com/en/products/result?keywords=1.27mm%20pin%20header%201x10) | J13 (UART4), J14 (PROG button) |
 | TPU filament | a little | your own | Pads for fingers without a sensor (`Dummy_S2015_TPU`) |
 
+## 3. Parts added by the rotating thumb
+
+Add these to 1B and 2 only for the [rotating-thumb version](mechanical/ROTATING_THUMB.md) (for AmazingHand Enhanced, in design).
+It has not been printed or assembled yet, so details such as screw lengths may change.
+
+| Part | Qty | Where to buy (example) | Unit price (approx.) | Subtotal |
+|---|---|---|---|---|
+| Ball bearing MR84ZZ (4 mm ID × 8 mm OD × 3 mm; thumb rotation axis) | 1 | [Search Amazon](https://www.amazon.com/s?k=MR84ZZ+bearing+4x8x3) (10-pack) | ~$10 / 10 | ~$10 |
+| Countersunk machine screw M4 × 20 (thumb rotation axis) | 1 | [Search Amazon](https://www.amazon.com/s?k=M4+x+20mm+countersunk+machine+screw) | ~$7 / pack | ~$7 |
+| Pan-head self-tapping screw 2 × 8 (base covers, `Palm_Shell`) | 4 | [Search Amazon](https://www.amazon.com/s?k=M2+self+tapping+screw+assortment+8mm+16mm) (assortment) | ~$9 | ~$9 (both sizes) |
+| Pan-head self-tapping screw 2 × 16 (joins the two base covers) | 1 | same as above | | |
+| Self-tapping screw 2.5 × 10 (bearing bracket) | 4 | same as the 2.5 × 10 in section 2 | | |
+| **Subtotal** | | | | **~$26** |
+
+- The numbers of servos (8), bushings and dowel pins are the same as for the fixed thumb. The thumb has a single rod, so you need 14 ball joints, two fewer.
+- Use the printed parts in [`mechanical/rotating_thumb/`](mechanical/ROTATING_THUMB.md).
+
 ## Estimated total (one right hand)
 
-| | Enhanced (STS3032) | Enhanced (HLS3606M) | Original (SCS0009) |
+| | Original (SCS0009) | Enhanced (STS3032) | Enhanced (HLS3606M) |
 |---|---|---|---|
-| 1. AmazingHand parts | ~$305 | ~$370 | ~$135 |
-| 2. Parts added by EnchantingHand (one board, two sensors) | ~$206 | ~$206 | ~$206 |
-| **Total** | **~$510** | **~$575** | **~$340** |
+| 1. AmazingHand parts | ~$135 | ~$305 | ~$370 |
+| 2. Parts added by EnchantingHand (one board, without sensors) | ~$93 | ~$93 | ~$93 |
+| 3. Parts added by the rotating thumb | (not supported) | ~$26 | ~$26 |
+| **Total, no sensors** | **~$230** | **~$425** | **~$485** |
+| **Total, 2 sensors** | **~$340** | **~$535** | **~$595** |
+| **Total, 4 sensors** | **~$450** | **~$645** | **~$705** |
 
-These totals are for two tactile sensors (index finger and thumb). Each extra sensor adds about $55; the board takes up to four.
+The Enhanced totals are for the rotating thumb. The fixed thumb costs about $26 less. The original AmazingHand totals are for the fixed thumb.
+Each tactile sensor is counted as about $55; the board takes up to four.
 
 If you order 5 boards, add the other 4 (~$164).
 

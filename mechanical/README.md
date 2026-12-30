@@ -14,10 +14,12 @@ There are two versions, with different thumbs. Click a picture or a name for its
 <td align="center"><a href="ROTATING_THUMB.md"><img src="images/hand_rotating_thumb.png" alt="The hand with the rotating thumb" width="380"></a></td>
 </tr>
 <tr valign="top">
-<td>The thumb is placed as on the AmazingHand. You replace the palm parts, to hold the board, and the index finger and thumb, with slim ones that can hold a tactile sensor.</td>
+<td>The thumb is placed as on the AmazingHand. The palm parts are replaced to hold the board, and the fingers can be replaced with slim ones that can hold a tactile sensor.</td>
 <td>The thumb turns widely from its base and also reaches the middle and ring fingers. With the hand open, the palm is flat.</td>
 </tr>
 </table>
+
+The pictures show examples with two slim fingers (fixed thumb) and four (rotating thumb). In both versions, you can choose how many fingers to replace.
 
 **[Move it in 3D](https://m-va.github.io/EnchantingHand/?lang=en)**: switch between the two versions and move the fingers with sliders.
 
@@ -31,7 +33,6 @@ There are two versions, with different thumbs. Click a picture or a name for its
 | Thumb motion | Bend, side swing | Rotation at the base (0–150°), bend |
 | Thumb length | Same as AmazingHand | 20 mm shorter |
 | Fingers the thumb reaches | Index | Index, middle, ring |
-| Slim fingers | Index finger and thumb | All four |
 | Finger bases | Open | Ball-shaped covers |
 | Extra hardware | Screws for the slim fingers | Screws for the slim fingers, one bearing, an M4 countersunk screw and others |
 
@@ -45,7 +46,7 @@ The thumb moved towards the ring finger (left: fixed, right: rotating). The clos
 | Middle | 26 mm | 5 mm |
 | Ring | 57 mm | 3 mm |
 
-These values are calculated from the dimensions, with slim fingers on all four in both versions.
+These values are calculated from the dimensions. For the distances, all four fingers are slim in both versions.
 
 The palm parts of the two versions are different and cannot be mixed.
 

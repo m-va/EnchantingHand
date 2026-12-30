@@ -42,10 +42,11 @@
 |---|---|---|---|
 | サーボ | SCS0009 | STS3032 | HLS3606M |
 | サーボ1個 | ¥1,738 | ¥4,862 | ¥5,830 |
-| 合計（日本） | 約 ¥51,000 | 約 ¥76,000 | 約 ¥83,500 |
-| 合計（米国） | 約 $340 | 約 $510 | 約 $575 |
+| 合計（センサなし） | 約 ¥34,000 | 約 ¥61,000 | 約 ¥69,000 |
+| 合計（センサ2個） | 約 ¥50,000 | 約 ¥77,000 | 約 ¥85,000 |
+| 合計（センサ4個） | 約 ¥66,000 | 約 ¥93,000 | 約 ¥101,000 |
 
-- 合計は右手1つ分、**触覚センサ2個（人差し指と親指）の場合**の目安（送料別）です。センサを増やす場合は、1個につき約 ¥8,000（約 $55）加わります（基板につなげるのは4個まで）。部品の一覧・日本の購入先・価格は **[部品表（BOM）](BOM.ja.md)** にまとめています。
+- 合計は右手1つ分の目安（送料別）です。Enhanced ベースは[親指回転版](mechanical/ROTATING_THUMB.ja.md)（設計中）、オリジナルベースは[親指固定版](mechanical/FIXED_THUMB.ja.md)の価格です（親指回転版は Enhanced 用）。部品の一覧・購入先・価格は **[部品表（BOM）](BOM.ja.md)** にまとめています。
 - **HLS3606M** は STS3032 と寸法が同じで、Enhanced の部品のまま置き換えられます。トルクが大きく、モーターの電流（＝トルク）も指令できます。
   Teensy 用のスケッチは、先頭の `// #define SERVO_HLS3606M` の `//` を消すだけで HLS3606M 用になります（[ソフト](software/README.ja.md#サーボの種類の選び方)）。
   触覚センサで把持力を保つサンプル（[サンプル8](software/README.ja.md#サンプル8把持力を保つhls3606m)・[9](software/README.ja.md#サンプル9人差し指と親指でつまむhls3606m)）は HLS3606M が必要です。HLS3606M への対応はコンパイルまでの確認です。
@@ -55,7 +56,7 @@
 - AmazingHand 一式（公式の部品表と組立説明：[Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced)、[オリジナル](https://github.com/pollen-robotics/AmazingHand)）。ただし手のひらの部品3つは [メカ](mechanical/FIXED_THUMB.ja.md) の STL（Enhanced 用またはオリジナル用）に置き換えます（Enhanced の Palm_Shell の交換は任意）。サーボドライバ基板と外付けの電源はいりません
 - 手のひら基板（JLCPCB で部品実装まで注文できます）
 - Teensy 4.0、2.54 mm ピンヘッダ
-- Paxini PX6AX DP-S2015-Elite（GEN4、または GEN3）×2 と DF53 ケーブル
+- Paxini PX6AX DP-S2015-Elite（GEN4、または GEN3）と DF53 ケーブル（使う数だけ。4個まで）
 - USB-C PD 充電器かモバイルバッテリー（9 V 出力対応）
 
 ## Paxini のデータについて
