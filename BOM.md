@@ -57,7 +57,7 @@ Everything except the servos is the same as for Enhanced.
 | Ball joints, threaded rod, dowel pins, bushings, self-tapping screws, washers, filament | | same as the table in 1A | | ~$64 |
 | **Subtotal** | | | | **~$135** |
 
-- The official build plugs the SCS0009 straight into the same WaveShare board as the STS3032, so it should also plug straight into the palm board's servo connectors (3-pin, Molex 5264 type). Not yet checked with real servos.
+- The official build plugs the SCS0009 straight into the same WaveShare board as the STS3032, and it also plugs straight into the palm board's servo connectors (3-pin, Molex 5264 type). Checked on the old board v0.5.
 - The servos run from the board's 6 V (SCS0009 rating 4.8–6 V). The official BOM's 5 V supply is not needed.
 
 ## 2. Parts added by EnchantingHand

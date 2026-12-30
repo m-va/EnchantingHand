@@ -36,7 +36,7 @@ For building AmazingHand itself, follow the official guide ([Enhanced](https://g
 
 ### Testing status
 
-This board has not been tested on real hardware yet. Hardware tests were done only on an earlier version of the board. On your first board, always do the [first power check](#3-first-power-check).
+This board (v0.7) has been tested on real hardware with one tactile sensor at a time, on J1 and on J2. Two sensors at the same time do not read correctly yet; this is being investigated. J15/J16 and the servos have not been tested on this board (the servos were tested on the [old board v0.5](v0.5/README.md)). On your first board, always do the [first power check](#3-first-power-check).
 
 ### Circuit
 
@@ -104,7 +104,7 @@ Stores and prices are in the [bill of materials (BOM)](../BOM.md).
 | Paxini PX6AX DP-S2015-Elite (GEN4 or GEN3) | 2 | Fingertip tactile sensors (the board takes up to 4) |
 | DF53 cable (8 pin, supplied) | 2 | Supplied with the sensor (about 130 mm). Too short to reach the board, so it is lengthened ([6.](#extending-the-sensor-cables-splicing)) |
 | Wire for the extension, about AWG30 stranded; heat-shrink tubing Ø1.5 / Ø5 mm | as needed | Splicing the sensor cables (8 wires × about 10 cm × 2) |
-| Servos: Feetech STS3032 (Enhanced) or SCS0009 (original) | 8 | AmazingHand servos with 3-pin cables (Molex 5264 on the STS3032; the SCS0009 should be the same type, not yet checked with real servos) |
+| Servos: Feetech STS3032 (Enhanced) or SCS0009 (original) | 8 | AmazingHand servos with 3-pin cables (Molex 5264 on the STS3032; the SCS0009 plugs straight in too) |
 | Power | 1 | USB-C PD charger or power bank (with **9 V output**) |
 | 1.27 mm pin header | optional | J13 (UART4), J14 (PROG button) |
 | Multimeter | 1 | For the power check |

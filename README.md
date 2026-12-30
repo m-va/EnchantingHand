@@ -28,10 +28,10 @@ The project is developed in three parts: **electronics** (the palm board that dr
 
 To build: make the board (1), check the sensors (2), and print the parts (3) for assembly.
 
-> **Status (2026-11)**
+> **Status (2026-12)**
 > - Works with both **AmazingHand Enhanced (STS3032 servos)** and the **original AmazingHand (SCS0009 servos)**. The board is the same; the printed palm parts differ.
 >   On both hands the board is held at three points (the two bottom corners in the board pictures and the slot at the top) ([Mechanical](mechanical/README.md#for-the-original-amazinghand-palmoriginal)).
-> - The board has **not been tested on real hardware yet** (hardware tests were done only on an earlier version of the board).
+> - The board (v0.7) has been tested on real hardware with one tactile sensor connected. **Two sensors at the same time do not read correctly yet; this is being investigated.** Servos have been tested only on the old board v0.5.
 > - Of the examples with servos ([Software](software/README.md), examples 3–10), example 3 (one finger) and example 4 (the whole hand with `ah_demo`, and the 3D view in the viewer) have been tested on real hardware with SCS0009 servos. The others have only been checked by compiling or with simulated data.
 
 ## What you need (overview)
