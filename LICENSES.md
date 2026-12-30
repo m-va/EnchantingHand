@@ -29,7 +29,10 @@ The STL files in `mechanical/palm/` and `mechanical/finger/` are modified versio
 `mechanical/palm/enhanced/` from branch `Amazing-Hand-Enhanced`; `mechanical/palm/original/` and the finger parts `Proximal` and `Distal`
 from `cad/` on the main branch), whose mechanical design is licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes are listed in
-[mechanical/README.md](mechanical/README.md). Pollen Robotics does not endorse this project.
+[mechanical/FIXED_THUMB.md](mechanical/FIXED_THUMB.md).
+`mechanical/rotating_thumb/` is adapted from `Amazing-Hand-Enhanced`, from `cad/` on the main branch and from the parts above; its changes are listed in
+[mechanical/ROTATING_THUMB.md](mechanical/ROTATING_THUMB.md). The 3D page `docs/index.html` contains simplified versions of all these parts and of the original
+`Finger_Frame`, `Link`, `Gimbal`, `Proximal`, `Proximal_Shell`, `Distal` and `Distal_Shell` (its shapes: CC BY 4.0, its code: MIT). Pollen Robotics does not endorse this project.
 
 ## Third-party components (not included)
 
@@ -39,6 +42,7 @@ from `cad/` on the main branch), whose mechanical design is licensed under
 | FTServo Arduino library (FEETECH, MIT) | installed separately through the Arduino IDE Library Manager |
 | rustypot (Pollen Robotics) and the AmazingHand Python examples | installed / downloaded separately; not included |
 | pyqtgraph (MIT), pyserial (BSD), numpy (BSD), matplotlib (PSF-based), PySide6 (LGPL-3.0) | installed separately with pip; not bundled |
+| three.js (MIT) | loaded by `docs/index.html` from cdnjs; not included |
 | KiCad standard symbols/footprints (CC BY-SA 4.0 with an exception for designs) | used in the PCB design |
 | Paxini PX6AX GEN4 documentation, example code, 3D models, taxel tables | **not redistributed**. The firmware implements the communication protocol described in Paxini's user manual. The PC viewer reads the taxel table from the user's own copy of the product bundle. |
 

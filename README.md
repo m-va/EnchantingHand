@@ -22,7 +22,7 @@ The project is developed in three parts: **electronics** (the palm board that dr
 <tr valign="top">
 <td>Palm board with a Teensy 4.0, connectors for 8 servos and up to 4 tactile sensors, and USB-C PD power. KiCad project, Gerbers and JLCPCB data, circuit and Teensy pins, ordering, soldering, installation (Hardware guide).</td>
 <td>Teensy sketch that reads the two tactile sensors, and a PC viewer for the taxel maps and forces. Running the AmazingHand servo examples from the PC or on the Teensy alone. Extra: finger linkage viewer (Software guide).</td>
-<td>Palm parts modified to hold the board (for Enhanced and for the original), and a slim finger whose tip holds the tactile sensor, for the index finger and thumb.</td>
+<td>Palm parts modified to hold the board (for Enhanced and for the original), and a slim finger whose tip holds the tactile sensor, for the index finger and thumb. A version with a thumb that rotates from its base is in design.</td>
 </tr>
 </table>
 
@@ -30,7 +30,7 @@ To build: make the board (1), check the sensors (2), and print the parts (3) for
 
 > **Status (2026-12)**
 > - Works with both **AmazingHand Enhanced (STS3032 servos)** and the **original AmazingHand (SCS0009 servos)**. The board is the same; the printed palm parts differ.
->   On both hands the board is held at three points (the two bottom corners in the board pictures and the slot at the top) ([Mechanical](mechanical/README.md#for-the-original-amazinghand-palmoriginal)).
+>   On both hands the board is held at three points (the two bottom corners in the board pictures and the slot at the top) ([Mechanical](mechanical/FIXED_THUMB.md#for-the-original-amazinghand-palmoriginal)).
 > - The board (v0.7) has been tested on real hardware with one tactile sensor connected. **Two sensors at the same time do not read correctly yet; this is being investigated.** Servos have been tested only on the old board v0.5.
 > - Of the examples with servos ([Software](software/README.md), examples 3–10), example 3 (one finger) and example 4 (the whole hand with `ah_demo`, and the 3D view in the viewer) have been tested on real hardware with SCS0009 servos. The others have only been checked by compiling or with simulated data.
 
@@ -52,7 +52,7 @@ You can choose from three hand and servo options. The palm board and the softwar
 
 Also needed:
 
-- A complete AmazingHand (official BOM and assembly guide: [Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced), [original](https://github.com/pollen-robotics/AmazingHand)), with three palm parts replaced by the STLs in [Mechanical](mechanical/README.md) (Enhanced or original set; replacing the Enhanced Palm_Shell is optional). The servo driver board and the external supply are not needed
+- A complete AmazingHand (official BOM and assembly guide: [Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced), [original](https://github.com/pollen-robotics/AmazingHand)), with three palm parts replaced by the STLs in [Mechanical](mechanical/FIXED_THUMB.md) (Enhanced or original set; replacing the Enhanced Palm_Shell is optional). The servo driver board and the external supply are not needed
 - The palm board (can be ordered fully assembled from JLCPCB)
 - Teensy 4.0, 2.54 mm pin headers
 - 2 × Paxini PX6AX DP-S2015-Elite (GEN4, or GEN3) and DF53 cables
@@ -79,4 +79,4 @@ See [LICENSES.md](LICENSES.md) for details.
 ### Based on
 
 - **AmazingHand / AmazingHand Enhanced** by Pollen Robotics, https://github.com/pollen-robotics/AmazingHand
-  The mechanical design is CC BY 4.0. The STLs in `mechanical/` are modified from its `R-Hand_Plate`, `R-Top_Shell`, `R-Wrist_Interface` (Enhanced and original versions), the Enhanced `R-Palm_Shell`, and the finger parts `Proximal` and `Distal` (changes are listed in [mechanical/README.md](mechanical/README.md)).
+  The mechanical design is CC BY 4.0. The STLs in `mechanical/` are modified from its `R-Hand_Plate`, `R-Top_Shell`, `R-Wrist_Interface` (Enhanced and original versions), the Enhanced `R-Palm_Shell`, and the finger parts `Proximal` and `Distal` (changes are listed on the [fixed-thumb](mechanical/FIXED_THUMB.md) and [rotating-thumb](mechanical/ROTATING_THUMB.md) pages).

@@ -118,7 +118,7 @@ The board is fixed at the same three points in Enhanced and in the original hand
 
 #### Printed parts
 
-Three palm parts are replaced to hold the board (there is a set for [Enhanced](../mechanical/palm/enhanced/) and one for the [original](../mechanical/palm/original/)), and the index finger and thumb get the slim finger with the sensor fingertip. See [Mechanical](../mechanical/README.md).
+Three palm parts are replaced to hold the board (there is a set for [Enhanced](../mechanical/palm/enhanced/) and one for the [original](../mechanical/palm/original/)), and the index finger and thumb get the slim finger with the sensor fingertip. See [Mechanical](../mechanical/FIXED_THUMB.md).
 
 ### 2. Ordering the board (JLCPCB)
 
@@ -237,7 +237,7 @@ So the cable is cut and lengthened with thin wire.
 
 You need: 8 pieces of thin stranded wire, about AWG30, 10 cm each (different colors help), heat-shrink tubing Ø1.5 mm (for 16 joints) and Ø5 mm (about 4 cm, over the whole splice).
 
-1. Build the finger first, lay the cable in the finger's grooves, fit the covers, and bring it out to the palm side past the outer end of the MCP axle (see [Mechanical](../mechanical/README.md)).
+1. Build the finger first, lay the cable in the finger's grooves, fit the covers, and bring it out to the palm side past the outer end of the MCP axle (see [Mechanical](../mechanical/FIXED_THUMB.md)).
 2. Cut the cable leaving about 30 mm on the board-side plug. About 100 mm stays on the sensor side, so the splice sits around the base of the finger (on the palm side of the MCP joint). Never put the splice inside a finger joint.
 3. Find the length to add by laying the cable to the board and measuring.
 4. Splice each wire to the same wire of the other piece (do not swap any). The cable connects pin 1 at one end to pin 8 at the other; J1/J2/J15/J16 are made for that.

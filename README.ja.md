@@ -22,7 +22,7 @@
 <tr valign="top">
 <td>Teensy 4.0、サーボ8個と触覚センサ4個までのコネクタ、USB-C PD の電源をまとめた手のひら基板。KiCad プロジェクト、ガーバーと JLCPCB 用データ、回路と Teensy のピン、注文、はんだ付け、取り付け（ハードウェア編）。</td>
 <td>触覚センサ2個を読む Teensy のスケッチと、測定点マップや力を表示する PC ビューア。AmazingHand のサーボのサンプルを PC から、または Teensy 単独で動かす方法。おまけ：指のリンク機構ビューア（ソフトウェア編）。</td>
-<td>基板を載せるために改造した手のひらの部品（Enhanced 用とオリジナル用）と、人差し指・親指用の、指先に触覚センサを付けた細い指。</td>
+<td>基板を載せるために改造した手のひらの部品（Enhanced 用とオリジナル用）と、人差し指・親指用の、指先に触覚センサを付けた細い指。親指が付け根から回る版も設計中。</td>
 </tr>
 </table>
 
@@ -30,7 +30,7 @@
 
 > **現在の状態（2026-12）**
 > - **AmazingHand Enhanced（STS3032 サーボ）とオリジナルの AmazingHand（SCS0009 サーボ）** の両方に使えます。基板は同じで、手のひらの印刷部品が違います。
->   基板はどちらの手でも3か所（基板の図の下の左右と、上の長穴）で留めます（[メカ](mechanical/README.ja.md#オリジナルの-amazinghand-用palmoriginal)）。
+>   基板はどちらの手でも3か所（基板の図の下の左右と、上の長穴）で留めます（[メカ](mechanical/FIXED_THUMB.ja.md#オリジナルの-amazinghand-用palmoriginal)）。
 > - 基板（v0.7）は、触覚センサを1個つないで読めることまで実機で確認しました。**センサ2個の同時接続は、まだ正しく読めておらず調査中です。** サーボは旧版の基板 v0.5 でのみ確認しています。
 > - サーボを使うサンプル（[ソフト](software/README.ja.md) のサンプル3〜10）のうち、サンプル3（指1本）とサンプル4（`ah_demo` で手全体、ビューアの 3D 表示）は SCS0009 で実機確認済みです。ほかはコンパイルや模擬データでの確認までです。
 
@@ -52,7 +52,7 @@
 
 ほかに必要なもの：
 
-- AmazingHand 一式（公式の部品表と組立説明：[Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced)、[オリジナル](https://github.com/pollen-robotics/AmazingHand)）。ただし手のひらの部品3つは [メカ](mechanical/README.ja.md) の STL（Enhanced 用またはオリジナル用）に置き換えます（Enhanced の Palm_Shell の交換は任意）。サーボドライバ基板と外付けの電源はいりません
+- AmazingHand 一式（公式の部品表と組立説明：[Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced)、[オリジナル](https://github.com/pollen-robotics/AmazingHand)）。ただし手のひらの部品3つは [メカ](mechanical/FIXED_THUMB.ja.md) の STL（Enhanced 用またはオリジナル用）に置き換えます（Enhanced の Palm_Shell の交換は任意）。サーボドライバ基板と外付けの電源はいりません
 - 手のひら基板（JLCPCB で部品実装まで注文できます）
 - Teensy 4.0、2.54 mm ピンヘッダ
 - Paxini PX6AX DP-S2015-Elite（GEN4、または GEN3）×2 と DF53 ケーブル
@@ -79,4 +79,4 @@
 ### 元にした作品
 
 - **AmazingHand / AmazingHand Enhanced** — Pollen Robotics, https://github.com/pollen-robotics/AmazingHand
-  機械設計は CC BY 4.0 です。`mechanical/` の STL は、その `R-Hand_Plate`、`R-Top_Shell`、`R-Wrist_Interface`（Enhanced 版とオリジナル版）、Enhanced の `R-Palm_Shell` と、指の部品 `Proximal`、`Distal` を改変したものです（変更内容は [mechanical/README.ja.md](mechanical/README.ja.md)）。
+  機械設計は CC BY 4.0 です。`mechanical/` の STL は、その `R-Hand_Plate`、`R-Top_Shell`、`R-Wrist_Interface`（Enhanced 版とオリジナル版）、Enhanced の `R-Palm_Shell` と、指の部品 `Proximal`、`Distal` を改変したものです（変更内容は[親指固定版](mechanical/FIXED_THUMB.ja.md)と[親指回転版](mechanical/ROTATING_THUMB.ja.md)のページ）。
