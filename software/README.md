@@ -20,7 +20,7 @@ Examples for the Teensy 4.0 on the palm board and for the PC. Try them from the 
 
 "All types" means SCS0009, STS3032 and HLS3606M. The [viewer](#viewer-in-detail) (`hand_viewer/`) is shared by all examples.
 
-**Tested on real hardware:** examples 1–4, on an earlier version of the board with SCS0009 servos (example 4: `ah_demo` and the 3D view in the viewer).
+**Tested on real hardware:** examples 1 and 2 on board v0.7 with one GEN4 sensor, and examples 3 and 4 on board v0.5 with SCS0009 servos (example 4: `ah_demo` and the 3D view in the viewer).
 The other examples, and the STS3032 and HLS3606M, have only been checked by compiling or with simulated data.
 
 ## Setting up
