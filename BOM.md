@@ -105,9 +105,9 @@ It has not been printed or assembled yet, so details such as screw lengths may c
 | Countersunk machine screw M4 × 20 (thumb rotation axis) | 1 | [Search Amazon](https://www.amazon.com/s?k=M4+x+20mm+countersunk+machine+screw) | ~$7 / pack | ~$7 |
 | Pan-head self-tapping screw 2 × 8 (base covers, `Palm_Shell`) | 4 | [Search Amazon](https://www.amazon.com/s?k=M2+self+tapping+screw+assortment+8mm+16mm) (assortment) | ~$9 | ~$9 (both sizes) |
 | Pan-head self-tapping screw 2 × 16 (joins the two base covers) | 1 | same as above | | |
-| Self-tapping screw 2.5 × 12 (bearing bar, next to the ring; head under 5 mm) | 1 | [Search Amazon](https://www.amazon.com/s?k=M2.5+x+12+self+tapping+screw) | not checked | not included |
+| Pan-head self-tapping screw 2.5 × 12 (bearing bar, next to the ring; check that the head is under 5 mm) | 1 | [Harfington](https://www.harfington.com/products/p-1068958) (100-pack) | $8.86 / pack | $8.86 |
 | Self-tapping screw 2.5 × 10 (bearing bar, other end) | 1 | same as the 2.5 × 10 in section 2 | | |
-| **Subtotal** | | | | **~$26** |
+| **Subtotal** | | | | **~$35** |
 
 - The numbers of servos (8), bushings and dowel pins are the same as for the fixed thumb. The thumb has a single rod, so you need 14 ball joints, two fewer.
 - Use the printed parts in [`mechanical/rotating_thumb/`](mechanical/ROTATING_THUMB.md).
@@ -118,12 +118,12 @@ It has not been printed or assembled yet, so details such as screw lengths may c
 |---|---|---|---|
 | 1. AmazingHand parts | ~$135 | ~$305 | ~$370 |
 | 2. Parts added by EnchantingHand (one board, without sensors) | ~$93 | ~$93 | ~$93 |
-| 3. Parts added by the rotating thumb | (not supported) | ~$26 | ~$26 |
-| **Total, no sensors** | **~$230** | **~$425** | **~$485** |
-| **Total, 2 sensors** | **~$340** | **~$535** | **~$595** |
-| **Total, 4 sensors** | **~$450** | **~$645** | **~$705** |
+| 3. Parts added by the rotating thumb | (not supported) | ~$35 | ~$35 |
+| **Total, no sensors** | **~$230** | **~$430** | **~$495** |
+| **Total, 2 sensors** | **~$340** | **~$540** | **~$605** |
+| **Total, 4 sensors** | **~$450** | **~$650** | **~$715** |
 
-The Enhanced totals are for the rotating thumb. The fixed thumb costs about $26 less. The original AmazingHand totals are for the fixed thumb.
+The Enhanced totals are for the rotating thumb. The fixed thumb costs about $35 less. The original AmazingHand totals are for the fixed thumb.
 Each tactile sensor is counted as about $55; the board takes up to four.
 
 If you order 5 boards, add the other 4 (~$164).
