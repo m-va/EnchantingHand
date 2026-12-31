@@ -67,7 +67,7 @@ open:'Open',pi:'Thumb to index',pm:'Thumb to middle',pr:'Thumb to ring',grip:'Gr
 more:'Read more',lang:'日本語',err:'This browser cannot show 3D. Please open the page in a browser with WebGL.',
 note:'Drag to turn, scroll or pinch to zoom. The motion is calculated from the dimensions; parts are not stopped when they touch. Servos, rods and horns are simplified. The shapes are light versions of parts adapted from the AmazingHand by Pollen Robotics (CC BY 4.0).'}};
 const POSE={fixed:{open:[0,0,0,0,0],pi:[20,43.8,63,0,0],pm:[30,40.3,0,60.7,0],pr:[30,35.4,0,0,59.2],grip:[0,35,60,60,60]},
-turn:{open:[0,0,0,0,0],pi:[56.9,42.1,70.8,0,0],pm:[114.7,26,0,56.8,0],pr:[149.2,5.3,0,0,51.1],grip:[100,35,60,60,60]}};
+turn:{open:[0,0,0,0,0],pi:[62,38,64,0,0],pm:[110,26,0,55,0],pr:[143,7,0,0,51],grip:[100,35,60,60,60]}};
 const K=['a','b','index','middle','ring'],LIM={fixed:{a:[-30,30],b:[-4,83]},turn:{a:[0,150],b:[0,60]}};
 let ver=q.get('v')==='turn'?'turn':'fixed',cur='open',cov=q.get('cover')!=='0',S={a:0,b:0,index:0,middle:0,ring:0};
 if(q.has('clean'))document.documentElement.classList.add('clean');
