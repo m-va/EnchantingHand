@@ -19,7 +19,7 @@ From the left: the open hand, then the thumb moved to the index, middle and ring
 - One of the two thumb servos turns the base and the other bends the thumb. There is no side swing. With only one servo bending it, the bending force is about half that of the [fixed thumb](FIXED_THUMB.md), which uses two.
 - The base turns 0–150°. From 120° on, bend the thumb no more than 50°.
 - The gap between the base cover and the palm opens to about 4–5 mm as the thumb turns and closes to about 1 mm as it opens again. **Keep fingers and cables out of it.**
-- The index, middle and ring fingers move almost as in the fixed-thumb version. Only when the middle finger is fully bent and the ring finger swings towards it do they touch slightly earlier.
+- The index, middle and ring fingers move almost as in the fixed-thumb version. When only one of two neighbouring fingers is deeply bent, however, they touch earlier as they swing together (for example, with the middle finger bent 80° and the ring finger 15°, the ring finger can swing only about 32° towards the middle finger). Limit the side swing in these poses.
 
 ## How it works
 
@@ -36,10 +36,8 @@ Left: without the covers. Right: the back of the hand.
 
 | File | Qty | Part |
 |---|---|---|
-| [`Index_Proximal_ball.stl`](rotating_thumb/Index_Proximal_ball.stl) | 1 | Index finger, base segment with a ball-shaped root |
-| [`Index_Palm_Cover_ball.stl`](rotating_thumb/Index_Palm_Cover_ball.stl) | 1 | Index finger, palm-side cover |
-| [`Middle_Ring_Proximal_ball_x2.stl`](rotating_thumb/Middle_Ring_Proximal_ball_x2.stl) | 2 | Middle and ring fingers, base segment with a ball-shaped root |
-| [`Middle_Ring_Palm_Cover_ball_x2.stl`](rotating_thumb/Middle_Ring_Palm_Cover_ball_x2.stl) | 2 | Middle and ring fingers, palm-side cover |
+| [`Finger_Proximal_ball_x3.stl`](rotating_thumb/Finger_Proximal_ball_x3.stl) | 3 | Index, middle and ring fingers (same part), base segment with a ball-shaped root |
+| [`Finger_Palm_Cover_ball_x3.stl`](rotating_thumb/Finger_Palm_Cover_ball_x3.stl) | 3 | Index, middle and ring fingers (same part), palm-side cover |
 | [`Thumb_Proximal_Short.stl`](rotating_thumb/Thumb_Proximal_Short.stl) | 1 | Thumb, base segment, 20 mm shorter |
 | [`Thumb_Palm_Cover_Short.stl`](rotating_thumb/Thumb_Palm_Cover_Short.stl) | 1 | Thumb, palm-side cover |
 | [`Thumb_Link_Short.stl`](rotating_thumb/Thumb_Link_Short.stl) | 1 | Thumb Link, 20 mm shorter |
@@ -52,7 +50,7 @@ Left: without the covers. Right: the back of the hand.
 | [`R-Palm_Shell_thumb.stl`](rotating_thumb/R-Palm_Shell_thumb.stl) | 1 | Replaces <code>R-Palm_Shell</code> |
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | Replaces <code>R-Top_Shell</code> |
 
-- Always use these parts as a set. The shapes changed a lot in December 2026, so do not mix them with parts downloaded before that (the set with `Thumb_Bearing_Bracket`). They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
+- Always use these parts as a set. The shapes changed a lot in December 2026, so do not mix them with parts downloaded before that (a set with `Thumb_Bearing_Bracket` or `Index_Proximal_ball`). They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
 - All four fingertips are the same as in the fixed-thumb version: [`Fingertip_S2015`](finger/Fingertip_S2015.stl), [`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl), and a sensor or the [dummy pad](finger/Dummy_S2015_TPU.stl) (see [Fingertip](FIXED_THUMB.md#fingertip_s2015)).
 - The Links of the three fingers, all four Gimbals, the Finger_Frames of the three fingers, the axles and the rods are the original AmazingHand Enhanced parts.
 
@@ -85,7 +83,7 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 
 <table>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_1.png" alt="1" width="346"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_1.png" alt="1" width="282"></td>
 <td valign="top">
 
 **1.** Build the three fingers with the new base segments and covers.
@@ -156,7 +154,7 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_10.png" alt="10" width="312"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_10.png" alt="10" width="361"></td>
 <td valign="top">
 
 **10.** Mount the palm board ([Electronics guide, section 6](../electronics/README.md#6-assembly)), then put on `Top_Shell` from the back of the hand and fasten it with the original screws.
@@ -172,7 +170,7 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 
 ## To check on a real hand
 
-- Rubbing caused by oversize prints or support marks, especially between the balls at the finger bases and the edges around them, the balls and `Hand_Plate`, and the thumb base covers and the parts around them. If you need to file, file the surrounding part, not the ball
+- Rubbing caused by oversize prints or support marks, especially between the bent fingers and the finger-side edge of `Palm_Shell` (the gap is about 0.6 mm at its narrowest), the balls at the finger bases and the edges around them, the balls and `Hand_Plate`, and the thumb base covers and the parts around them. If you need to file, file the surrounding part, not the ball
 - Strength of the legs of `Hand_Plate`, of the three screws between `Hand_Plate` and the wrist part, of the finger parts and of the covers
 - Whether the ends of the finger base screws touch anything (their seats are 1.45 mm deeper than the original)
 - Whether the flat front of the thumb base cover can hold objects, and with enough force

@@ -19,7 +19,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 - 親指のサーボ2個のうち1個が付け根の回転、もう1個が曲げを受け持ちます。横振りはありません。曲げるサーボが1個なので、曲げる力は[親指固定版](FIXED_THUMB.ja.md)（2個で曲げる）の約半分です。
 - 付け根の回転は 0〜150° です。120° 以上では、親指の曲げを 50° までにしてください。
 - 付け根カバーと手のひらのすき間は、回す途中で最大約 4〜5 mm まで開き、親指を開く向きに戻すと約 1 mm まで閉じます。**指やケーブルを挟まないよう注意してください。**
-- 人差し指、中指、薬指の動きは、親指固定版とほぼ同じです。中指をいっぱいに曲げたまま薬指を中指側へ振るときだけ、少し早く当たります。
+- 人差し指、中指、薬指の動きは、親指固定版とほぼ同じです。ただし、片方だけを深く曲げた隣どうしの指を横に寄せると、早く当たります（例：中指を 80° 曲げ、薬指を 15° 曲げたとき、薬指を中指側へ振れるのは約 32° まで）。この姿勢では、横振りの範囲を狭めてください。
 
 ## しくみ
 
@@ -36,10 +36,8 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 
 | ファイル | 数 | 内容 |
 |---|---|---|
-| [`Index_Proximal_ball.stl`](rotating_thumb/Index_Proximal_ball.stl) | 1 | 人差し指の根元側。付け根が球状 |
-| [`Index_Palm_Cover_ball.stl`](rotating_thumb/Index_Palm_Cover_ball.stl) | 1 | 人差し指の腹側のカバー |
-| [`Middle_Ring_Proximal_ball_x2.stl`](rotating_thumb/Middle_Ring_Proximal_ball_x2.stl) | 2 | 中指と薬指の根元側。付け根が球状 |
-| [`Middle_Ring_Palm_Cover_ball_x2.stl`](rotating_thumb/Middle_Ring_Palm_Cover_ball_x2.stl) | 2 | 中指と薬指の腹側のカバー |
+| [`Finger_Proximal_ball_x3.stl`](rotating_thumb/Finger_Proximal_ball_x3.stl) | 3 | 人差し指、中指、薬指の根元側（3本共通）。付け根が球状 |
+| [`Finger_Palm_Cover_ball_x3.stl`](rotating_thumb/Finger_Palm_Cover_ball_x3.stl) | 3 | 人差し指、中指、薬指の腹側のカバー（3本共通） |
 | [`Thumb_Proximal_Short.stl`](rotating_thumb/Thumb_Proximal_Short.stl) | 1 | 親指の根元側。20 mm 短い |
 | [`Thumb_Palm_Cover_Short.stl`](rotating_thumb/Thumb_Palm_Cover_Short.stl) | 1 | 親指の腹側のカバー |
 | [`Thumb_Link_Short.stl`](rotating_thumb/Thumb_Link_Short.stl) | 1 | 親指の Link。20 mm 短い |
@@ -52,7 +50,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 | [`R-Palm_Shell_thumb.stl`](rotating_thumb/R-Palm_Shell_thumb.stl) | 1 | <code>R-Palm_Shell</code> の代わり |
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | <code>R-Top_Shell</code> の代わり |
 
-- この一式は必ず組で使ってください。2026年12月に形を大きく変えたので、それより前にダウンロードした部品（`Thumb_Bearing_Bracket` のある一式）とも混ぜられません。[親指固定版](FIXED_THUMB.ja.md)の手のひらの部品とは混ぜられません。
+- この一式は必ず組で使ってください。2026年12月に形を大きく変えたので、それより前にダウンロードした部品（`Thumb_Bearing_Bracket` や `Index_Proximal_ball` のある一式）とも混ぜられません。[親指固定版](FIXED_THUMB.ja.md)の手のひらの部品とは混ぜられません。
 - 指先は4本とも、親指固定版と共通の [`Fingertip_S2015`](finger/Fingertip_S2015.stl)、[`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl) と、センサまたは[ダミーのパッド](finger/Dummy_S2015_TPU.stl)です（[指先の説明](FIXED_THUMB.ja.md#fingertip_s2015指先)）。
 - 3本の指の Link、4本の Gimbal、3本の指の Finger_Frame、軸、ロッドは元の AmazingHand Enhanced と同じです。
 
@@ -85,7 +83,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 
 <table>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_1.png" alt="1" width="346"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_1.png" alt="1" width="282"></td>
 <td valign="top">
 
 **1.** 3本の指を、新しい根元側とカバーで組みます。
@@ -156,7 +154,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_10.png" alt="10" width="312"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_10.png" alt="10" width="361"></td>
 <td valign="top">
 
 **10.** 手のひら基板を載せ（[ハードウェア編 6.](../electronics/README.ja.md#6-組み立て)）、`Top_Shell` を手の甲側からかぶせ、元のネジで留めます。
@@ -172,7 +170,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 
 ## 実物で確かめること
 
-- 印刷の太りや支えの跡で、こすれないか。特に、指の付け根の球とまわりの縁、球と `Hand_Plate`、親指の付け根カバーとまわりの部品。削るときは球ではなく、まわりの部品の側を軽く削ってください
+- 印刷の太りや支えの跡で、こすれないか。特に、曲げた指と `Palm_Shell` の指側の縁（すき間は狭い所で約 0.6 mm）、指の付け根の球とまわりの縁、球と `Hand_Plate`、親指の付け根カバーとまわりの部品。削るときは球ではなく、まわりの部品の側を軽く削ってください
 - `Hand_Plate` の脚、`Hand_Plate` と手首の部品を留めるネジ3本、指の部品、カバーの強さ
 - 指の付け根のネジの先が、何かに当たらないか（座面が元より 1.45 mm 深い）
 - 親指の付け根カバーの平らな面で物を挟めるか、力が足りるか
