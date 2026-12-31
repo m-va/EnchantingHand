@@ -8,7 +8,7 @@ English | [日本語](ROTATING_THUMB.ja.md) · [← Mechanical](README.md)
 
 A design for the AmazingHand Enhanced (right hand) whose thumb turns widely from its base. It still uses 8 servos.
 
-> **The shapes and the motion have only been checked by calculation. Nothing has been printed or assembled.** Apart from the bracket, the strength of the parts has not been checked either.
+> **The shapes and the motion have only been checked by calculation. Nothing has been printed or assembled.** Strength has been calculated only for the bearing bar and the legs of `Hand_Plate` (a rough estimate for the legs).
 
 ## Motion
 
@@ -18,6 +18,7 @@ From the left: the open hand, then the thumb moved to the index, middle and ring
 
 - One of the two thumb servos turns the base and the other bends the thumb. There is no side swing.
 - The base turns 0–150°. From 120° on, bend the thumb no more than 50°.
+- The gap between the base cover and the palm opens to about 4–5 mm as the thumb turns and closes to about 1 mm as it opens again. **Keep fingers and cables out of it.**
 - The index, middle and ring fingers move almost as in the fixed-thumb version. Only when the middle finger is fully bent and the ring finger swings towards it do they touch slightly earlier.
 
 ## How it works
@@ -27,8 +28,8 @@ From the left: the open hand, then the thumb moved to the index, middle and ring
 Left: without the covers. Right: the back of the hand.
 
 - Both thumb servos sit in one frame (`Thumb_Servo_Frame`), and the whole frame turns.
-- The output shaft of the turning servo is fixed to the wrist part. A bearing supports the other end.
-- Covers that turn with the thumb enclose the servos and the linkage.
+- The output shaft of the turning servo is fixed to the wrist part. A bearing supports the other end, held by a bar on two legs that are part of `Hand_Plate`.
+- Covers that turn with the thumb enclose the servos and the linkage. With the thumb open, the front of the cover is nearly flat and continues the palm. Whether it can hold objects has not been tried yet.
 - The bases of the three fingers also have ball-shaped covers, centred on the joints.
 
 ## STL files (`rotating_thumb/`)
@@ -43,22 +44,21 @@ Left: without the covers. Right: the back of the hand.
 | [`Thumb_Palm_Cover_Short.stl`](rotating_thumb/Thumb_Palm_Cover_Short.stl) | 1 | Thumb, palm-side cover |
 | [`Thumb_Link_Short.stl`](rotating_thumb/Thumb_Link_Short.stl) | 1 | Thumb Link, 20 mm shorter |
 | [`Thumb_Servo_Frame.stl`](rotating_thumb/Thumb_Servo_Frame.stl) | 1 | Holds both thumb servos and turns at the base |
-| [`Thumb_Bearing_Bracket.stl`](rotating_thumb/Thumb_Bearing_Bracket.stl) | 1 | Supports the fingertip end of the rotation axis with a bearing |
+| [`Thumb_Bearing_Bar.stl`](rotating_thumb/Thumb_Bearing_Bar.stl) | 1 | Bar that holds the bearing and supports the fingertip end of the rotation axis |
 | [`Thumb_Base_Cover_Palm.stl`](rotating_thumb/Thumb_Base_Cover_Palm.stl) | 1 | Thumb base cover, palm side |
 | [`Thumb_Base_Cover_Back.stl`](rotating_thumb/Thumb_Base_Cover_Back.stl) | 1 | Thumb base cover, back side |
-| [`R-Hand_Plate_pcb_thumb.stl`](rotating_thumb/R-Hand_Plate_pcb_thumb.stl) | 1 | Replaces <code>R-Hand_Plate</code> |
+| [`R-Hand_Plate_pcb_thumb.stl`](rotating_thumb/R-Hand_Plate_pcb_thumb.stl) | 1 | Replaces <code>R-Hand_Plate</code>; includes the two legs for the bar |
 | [`R-Wrist_Interface_pcb_thumb.stl`](rotating_thumb/R-Wrist_Interface_pcb_thumb.stl) | 1 | Replaces <code>R-Wrist_Interface</code>; includes the fixed end of the thumb axis |
 | [`R-Palm_Shell_thumb.stl`](rotating_thumb/R-Palm_Shell_thumb.stl) | 1 | Replaces <code>R-Palm_Shell</code> |
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | Replaces <code>R-Top_Shell</code> |
 
-- Always use these parts as a set. They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
+- Always use these parts as a set. The shapes changed a lot in December 2026, so do not mix them with parts downloaded before that (the set with `Thumb_Bearing_Bracket`). They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
 - All four fingertips are the same as in the fixed-thumb version: [`Fingertip_S2015`](finger/Fingertip_S2015.stl), [`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl), and a sensor or the [dummy pad](finger/Dummy_S2015_TPU.stl) (see [Fingertip](FIXED_THUMB.md#fingertip_s2015)).
 - The Links of the three fingers, all four Gimbals, the Finger_Frames of the three fingers, the axles and the rods are the original AmazingHand Enhanced parts.
 
 ### Printing
 
 - Standing the finger base segments and their covers on the fingertip end leaves the least area to support. Add supports under the flare of the ball.
-- Print `Thumb_Bearing_Bracket` with the wrist end down, so that the layers follow both legs. It needs supports.
 - The covers have thin walls in places. Remove the supports slowly.
 
 ## Extra hardware
@@ -67,7 +67,8 @@ Left: without the covers. Right: the back of the hand.
 |---|---|---|
 | Bearing MR84ZZ (4 × 8 × 3 mm) | 1 | Thumb rotation axis |
 | M4 × 20 countersunk screw | 1 | Thumb rotation axis |
-| 2.5 × 10 self-tapping screw | 4 | Bracket |
+| 2.5 × 12 self-tapping screw | 1 | Bearing bar (next to the ring) |
+| 2.5 × 10 self-tapping screw | 1 | Bearing bar (other end) |
 | 2 × 8 self-tapping screw | 4 | Base covers (3), `Palm_Shell` (1) |
 | 2 × 16 self-tapping screw | 1 | Joins the two base covers |
 | Screws for the slim fingers | for 4 fingers | Same as [in the fixed-thumb version](FIXED_THUMB.md#what-you-need-per-finger) |
@@ -100,7 +101,7 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_3.png" alt="3" width="324"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_3.png" alt="3" width="330"></td>
 <td valign="top">
 
 **3.** With the thumb in the open position, put the shaft of the turning servo into the splined hole of the wrist part and fasten it with its screw through the hole on the wrist side.
@@ -108,7 +109,7 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_4.png" alt="4" width="411"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_4.png" alt="4" width="420"></td>
 <td valign="top">
 
 **4.** Bend the fingers about 45° and insert them into `Hand_Plate` from the palm side. Insert the index and middle fingers shifted towards the fingertips, then move them back towards the wrist as you lower them. With a finger bent 60° or more, a tool reaches the screws at its base.
@@ -117,13 +118,13 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 </tr>
 <tr><td colspan="2">
 
-**5.** Press the bearing into the bracket. Straighten the fingers, insert the bracket into `Hand_Plate` from the palm side and fasten it with the four 2.5 × 10 screws.
+**5.** Press the bearing into the ring of the bar. Straighten the fingers, place the bar on the two legs of `Hand_Plate` from the palm side and fasten it with two screws: 2.5 × 12 next to the ring, 2.5 × 10 at the other end. The screw heads must fit into 5 mm holes.
 
 <img src="images/assembly/rotating_5.png" alt="5" width="760">
 
 </td></tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_6.png" alt="6" width="367"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_6.png" alt="6" width="300"></td>
 <td valign="top">
 
 **6.** Pass the thumb servo cables through the slot in the wrist part and turn the thumb to 30–60°. Lower `Hand_Plate` from the back of the hand, shifted slightly towards the fingertips, and move it back towards the wrist so that the bearing slides onto the end of the M4 screw. Fasten it to the wrist part with three screws.
@@ -131,41 +132,50 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_7.png" alt="7" width="450"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_7.png" alt="7" width="300"></td>
 <td valign="top">
 
-**7.** Fit the thumb, the rod and the base covers.
+**7.** Fit the thumb and the rod. Of the base covers, fit only `Thumb_Base_Cover_Back`: turn the thumb to 135–150° and fasten it with one 2 × 8 screw. Leave `Thumb_Base_Cover_Palm` off for now; with it on, `Palm_Shell` does not go in.
 
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_8.png" alt="8" width="307"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_8.png" alt="8" width="340"></td>
 <td valign="top">
 
-**8.** Turn the thumb to about 90°, straighten the fingers and fit `Palm_Shell` from the palm side. Pushed straight in, it rubs lightly on the balls at the finger bases, so ease it towards the wrist as you fit it. Fasten it with one 2 × 8 screw from the palm side and four screws from the wrist side.
+**8.** Turn the thumb to about 90°, straighten the fingers and fit `Palm_Shell` from the palm side. Push it straight in: 1 mm to either side, it rubs or catches. Fasten it with one 2 × 8 screw from the palm side and four screws from the wrist side.
 
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_9.png" alt="9" width="312"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_9.png" alt="9" width="300"></td>
 <td valign="top">
 
-**9.** Mount the palm board ([Electronics guide, section 6](../electronics/README.md#6-assembly)), then put on `Top_Shell` from the back of the hand and fasten it with the original screws.
+**9.** Turn the thumb to 0–60°, put on `Thumb_Base_Cover_Palm` from the outside and fasten it with two 2 × 8 screws and one 2 × 16 screw. Use a thin screwdriver, because one of the holes is deep.
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_10.png" alt="10" width="312"></td>
+<td valign="top">
+
+**10.** Mount the palm board ([Electronics guide, section 6](../electronics/README.md#6-assembly)), then put on `Top_Shell` from the back of the hand and fasten it with the original screws.
 
 </td>
 </tr>
 <tr><td colspan="2">
 
-**10.** Before switching on the power, move everything slowly by hand through its full range and check that nothing touches.
+**11.** Before switching on the power, move everything slowly by hand through its full range and check that nothing touches.
 
 </td></tr>
 </table>
 
 ## To check on a real hand
 
-- Rubbing caused by oversize prints or support marks, especially between the balls at the finger bases and the edges around them, the balls and `Hand_Plate`, and the ring finger and the bracket. If you need to file, file the surrounding part, not the ball
-- Strength of the three screws between `Hand_Plate` and the wrist part, of the finger parts and of the covers
+- Rubbing caused by oversize prints or support marks, especially between the balls at the finger bases and the edges around them, the balls and `Hand_Plate`, and the thumb base covers and the parts around them. If you need to file, file the surrounding part, not the ball
+- Strength of the legs of `Hand_Plate`, of the three screws between `Hand_Plate` and the wrist part, of the finger parts and of the covers
 - Whether the ends of the finger base screws touch anything (their seats are 1.45 mm deeper than the original)
+- Whether the flat front of the thumb base cover can hold objects, and with enough force
 - Routing of the servo and sensor cables
 - Clearance between `Top_Shell` and the servos
 

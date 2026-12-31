@@ -8,7 +8,7 @@
 
 AmazingHand Enhanced（右手）用に、親指が付け根から大きく回るようにした設計です。サーボは8個のままです。
 
-> **形と動きは計算だけで確かめたもので、印刷も組み立てもしていません。** 部品の強さも、ブラケットのほかは調べていません。
+> **形と動きは計算だけで確かめたもので、印刷も組み立てもしていません。** 部品の強さは、ベアリングを支える梁と `Hand_Plate` の脚だけを計算しました（脚は粗い見積もりです）。
 
 ## 動き
 
@@ -18,6 +18,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 
 - 親指のサーボ2個のうち1個が付け根の回転、もう1個が曲げを受け持ちます。横振りはありません。
 - 付け根の回転は 0〜150° です。120° 以上では、親指の曲げを 50° までにしてください。
+- 付け根カバーと手のひらのすき間は、回す途中で最大約 4〜5 mm まで開き、親指を開く向きに戻すと約 1 mm まで閉じます。**指やケーブルを挟まないよう注意してください。**
 - 人差し指、中指、薬指の動きは、親指固定版とほぼ同じです。中指をいっぱいに曲げたまま薬指を中指側へ振るときだけ、少し早く当たります。
 
 ## しくみ
@@ -27,8 +28,8 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 左はカバーを外したところ、右は手の甲側です。
 
 - 親指のサーボ2個を1つの枠（`Thumb_Servo_Frame`）にまとめ、枠ごと回します。
-- 回転用サーボの出力軸を手首の部品に固定し、反対側の端をベアリングで支えます。
-- サーボとリンクは、親指と一緒に回るカバーで包みます。
+- 回転用サーボの出力軸を手首の部品に固定し、反対側の端をベアリングで支えます。ベアリングの梁は、`Hand_Plate` と一体の2本の脚に載ります。
+- サーボとリンクは、親指と一緒に回るカバーで包みます。親指を開くと、カバーの正面が平らに近くなり、手のひらとつながります。この面で物を挟めるかは、まだ試していません。
 - 3本の指の付け根にも、関節を中心にした球状のカバーを付けました。
 
 ## STL ファイル（`rotating_thumb/`）
@@ -43,22 +44,21 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 | [`Thumb_Palm_Cover_Short.stl`](rotating_thumb/Thumb_Palm_Cover_Short.stl) | 1 | 親指の腹側のカバー |
 | [`Thumb_Link_Short.stl`](rotating_thumb/Thumb_Link_Short.stl) | 1 | 親指の Link。20 mm 短い |
 | [`Thumb_Servo_Frame.stl`](rotating_thumb/Thumb_Servo_Frame.stl) | 1 | 親指のサーボ2個を持ち、付け根で回る枠 |
-| [`Thumb_Bearing_Bracket.stl`](rotating_thumb/Thumb_Bearing_Bracket.stl) | 1 | 回転軸の指先側をベアリングで支える |
+| [`Thumb_Bearing_Bar.stl`](rotating_thumb/Thumb_Bearing_Bar.stl) | 1 | ベアリングを持つ梁。回転軸の指先側を支える |
 | [`Thumb_Base_Cover_Palm.stl`](rotating_thumb/Thumb_Base_Cover_Palm.stl) | 1 | 親指の付け根カバー（手のひら側） |
 | [`Thumb_Base_Cover_Back.stl`](rotating_thumb/Thumb_Base_Cover_Back.stl) | 1 | 親指の付け根カバー（手の甲側） |
-| [`R-Hand_Plate_pcb_thumb.stl`](rotating_thumb/R-Hand_Plate_pcb_thumb.stl) | 1 | <code>R-Hand_Plate</code> の代わり |
+| [`R-Hand_Plate_pcb_thumb.stl`](rotating_thumb/R-Hand_Plate_pcb_thumb.stl) | 1 | <code>R-Hand_Plate</code> の代わり。梁を載せる脚2本と一体 |
 | [`R-Wrist_Interface_pcb_thumb.stl`](rotating_thumb/R-Wrist_Interface_pcb_thumb.stl) | 1 | <code>R-Wrist_Interface</code> の代わり。親指の軸の固定部と一体 |
 | [`R-Palm_Shell_thumb.stl`](rotating_thumb/R-Palm_Shell_thumb.stl) | 1 | <code>R-Palm_Shell</code> の代わり |
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | <code>R-Top_Shell</code> の代わり |
 
-- この一式は必ず組で使ってください。[親指固定版](FIXED_THUMB.ja.md)の手のひらの部品とは混ぜられません。
+- この一式は必ず組で使ってください。2026年12月に形を大きく変えたので、それより前にダウンロードした部品（`Thumb_Bearing_Bracket` のある一式）とも混ぜられません。[親指固定版](FIXED_THUMB.ja.md)の手のひらの部品とは混ぜられません。
 - 指先は4本とも、親指固定版と共通の [`Fingertip_S2015`](finger/Fingertip_S2015.stl)、[`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl) と、センサまたは[ダミーのパッド](finger/Dummy_S2015_TPU.stl)です（[指先の説明](FIXED_THUMB.ja.md#fingertip_s2015指先)）。
 - 3本の指の Link、4本の Gimbal、3本の指の Finger_Frame、軸、ロッドは元の AmazingHand Enhanced と同じです。
 
 ### 印刷
 
 - 指の根元側とそのカバーは、指先側を下に立てる向きが、支えの要る面がいちばん少なくなります。球の広がりの下に支えを付けてください。
-- `Thumb_Bearing_Bracket` は手首側の端を下にし、層が両脚に沿う向きで印刷します。支えが要ります。
 - カバーには壁の薄い所があります。支えはゆっくり外してください。
 
 ## 追加で必要なもの
@@ -67,7 +67,8 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 |---|---|---|
 | ベアリング MR84ZZ（4 × 8 × 3 mm） | 1 | 親指の回転軸 |
 | M4 × 20 皿ネジ | 1 | 親指の回転軸 |
-| 2.5 × 10 タッピングネジ | 4 | ブラケット |
+| 2.5 × 12 タッピングネジ | 1 | ベアリングの梁（輪に近い側） |
+| 2.5 × 10 タッピングネジ | 1 | ベアリングの梁（反対側） |
 | 2 × 8 タッピングネジ | 4 | 付け根カバー（3）、`Palm_Shell`（1） |
 | 2 × 16 タッピングネジ | 1 | 付け根カバーどうし |
 | 細い指のネジ | 4本分 | [親指固定版の「必要なもの」](FIXED_THUMB.ja.md#必要なもの指1本あたり)と同じ |
@@ -100,7 +101,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_3.png" alt="3" width="324"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_3.png" alt="3" width="330"></td>
 <td valign="top">
 
 **3.** 親指を開いた位置で、手首の部品の溝付きの穴に回転用サーボの軸を差し、手首側の穴からネジで留めます。
@@ -108,7 +109,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_4.png" alt="4" width="411"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_4.png" alt="4" width="420"></td>
 <td valign="top">
 
 **4.** 指を約 45° 曲げて、`Hand_Plate` に手のひら側から入れます。人差し指と中指は指先側へずらして入れ、下ろしながら手首側へ戻します。指を 60° 以上曲げると、付け根のネジに工具が届きます。
@@ -117,13 +118,13 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 </tr>
 <tr><td colspan="2">
 
-**5.** ブラケットにベアリングを圧入します。指を伸ばし、ブラケットを `Hand_Plate` へ手のひら側から入れて、2.5 × 10 の4本で留めます。
+**5.** 梁の輪にベアリングを圧入します。指を伸ばし、梁を手のひら側から `Hand_Plate` の脚2本に載せて、ネジ2本で留めます。輪に近い側が 2.5 × 12、反対側が 2.5 × 10 です。ネジは、頭が直径 5 mm の穴に入るものを使います。
 
 <img src="images/assembly/rotating_5.png" alt="5" width="760">
 
 </td></tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_6.png" alt="6" width="367"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_6.png" alt="6" width="300"></td>
 <td valign="top">
 
 **6.** 親指のサーボの線を手首の部品の長穴に通し、親指を 30〜60° に回しておきます。`Hand_Plate` を少し指先側へずらして手の甲側から下ろし、手首側へ戻しながら、ベアリングを M4 ネジの先へ差します。手首の部品とは3本のネジで留めます。
@@ -131,41 +132,50 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_7.png" alt="7" width="450"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_7.png" alt="7" width="300"></td>
 <td valign="top">
 
-**7.** 親指、ロッド、付け根カバーを付けます。
+**7.** 親指とロッドを付けます。付け根カバーは `Thumb_Base_Cover_Back` だけを付け、親指を 135〜150° に回して 2 × 8 の1本で留めます。`Thumb_Base_Cover_Palm` はまだ付けません（先に付けると `Palm_Shell` が入りません）。
 
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_8.png" alt="8" width="307"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_8.png" alt="8" width="340"></td>
 <td valign="top">
 
-**8.** 親指を約 90° に向けて指を伸ばし、`Palm_Shell` を手のひら側からはめます。まっすぐ押すと指の付け根の球に軽くこすれるので、少し手首側へ寄せながらはめます。手のひら側から 2 × 8 の1本、手首側から4本で留めます。
+**8.** 親指を約 90° に向けて指を伸ばし、`Palm_Shell` を手のひら側からはめます。横に 1 mm ずれるとこすれるか当たるので、まっすぐはめます。手のひら側から 2 × 8 の1本、手首側から4本で留めます。
 
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_9.png" alt="9" width="312"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_9.png" alt="9" width="300"></td>
 <td valign="top">
 
-**9.** 手のひら基板を載せ（[ハードウェア編 6.](../electronics/README.ja.md#6-組み立て)）、`Top_Shell` を手の甲側からかぶせ、元のネジで留めます。
+**9.** 親指を 0〜60° に回し、`Thumb_Base_Cover_Palm` を外からはめて、2 × 8 の2本と 2 × 16 の1本で留めます。深い穴の底に入るネジがあるので、細いドライバーを使います。
+
+</td>
+</tr>
+<tr>
+<td width="470" align="center"><img src="images/assembly/rotating_10.png" alt="10" width="312"></td>
+<td valign="top">
+
+**10.** 手のひら基板を載せ（[ハードウェア編 6.](../electronics/README.ja.md#6-組み立て)）、`Top_Shell` を手の甲側からかぶせ、元のネジで留めます。
 
 </td>
 </tr>
 <tr><td colspan="2">
 
-**10.** 電源を入れる前に、手でゆっくり全範囲を動かし、当たりがないか確かめます。
+**11.** 電源を入れる前に、手でゆっくり全範囲を動かし、当たりがないか確かめます。
 
 </td></tr>
 </table>
 
 ## 実物で確かめること
 
-- 印刷の太りや支えの跡で、こすれないか。特に、指の付け根の球とまわりの縁、球と `Hand_Plate`、薬指とブラケット。削るときは球ではなく、まわりの部品の側を軽く削ってください
-- `Hand_Plate` と手首の部品を留めるネジ3本、指の部品、カバーの強さ
+- 印刷の太りや支えの跡で、こすれないか。特に、指の付け根の球とまわりの縁、球と `Hand_Plate`、親指の付け根カバーとまわりの部品。削るときは球ではなく、まわりの部品の側を軽く削ってください
+- `Hand_Plate` の脚、`Hand_Plate` と手首の部品を留めるネジ3本、指の部品、カバーの強さ
 - 指の付け根のネジの先が、何かに当たらないか（座面が元より 1.45 mm 深い）
+- 親指の付け根カバーの平らな面で物を挟めるか、力が足りるか
 - サーボとセンサのケーブルの通し方
 - `Top_Shell` とサーボのすき間
 

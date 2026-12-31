@@ -105,7 +105,8 @@ It has not been printed or assembled yet, so details such as screw lengths may c
 | Countersunk machine screw M4 × 20 (thumb rotation axis) | 1 | [Search Amazon](https://www.amazon.com/s?k=M4+x+20mm+countersunk+machine+screw) | ~$7 / pack | ~$7 |
 | Pan-head self-tapping screw 2 × 8 (base covers, `Palm_Shell`) | 4 | [Search Amazon](https://www.amazon.com/s?k=M2+self+tapping+screw+assortment+8mm+16mm) (assortment) | ~$9 | ~$9 (both sizes) |
 | Pan-head self-tapping screw 2 × 16 (joins the two base covers) | 1 | same as above | | |
-| Self-tapping screw 2.5 × 10 (bearing bracket) | 4 | same as the 2.5 × 10 in section 2 | | |
+| Self-tapping screw 2.5 × 12 (bearing bar, next to the ring; head under 5 mm) | 1 | [Search Amazon](https://www.amazon.com/s?k=M2.5+x+12+self+tapping+screw) | not checked | not included |
+| Self-tapping screw 2.5 × 10 (bearing bar, other end) | 1 | same as the 2.5 × 10 in section 2 | | |
 | **Subtotal** | | | | **~$26** |
 
 - The numbers of servos (8), bushings and dowel pins are the same as for the fixed thumb. The thumb has a single rod, so you need 14 ball joints, two fewer.
