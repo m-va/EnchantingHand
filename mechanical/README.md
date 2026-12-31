@@ -31,6 +31,7 @@ The pictures show examples with two slim fingers (fixed thumb) and four (rotatin
 | Hands | AmazingHand Enhanced, original AmazingHand | AmazingHand Enhanced (right hand) |
 | Servos | 8 | 8 |
 | Thumb motion | Bend, side swing | Rotation at the base (0–150°), bend |
+| Thumb bending force | Two servos | One servo: **about half that of the fixed thumb** |
 | Thumb length | Same as AmazingHand | 20 mm shorter |
 | Fingers the thumb reaches | Index | Index, middle, ring |
 | Finger bases | Open | Ball-shaped covers |
@@ -38,15 +39,9 @@ The pictures show examples with two slim fingers (fixed thumb) and four (rotatin
 
 ![The thumb moved to the ring finger: fixed thumb on the left, rotating thumb on the right](images/thumb_to_ring.png)
 
-The thumb moved towards the ring finger (left: fixed, right: rotating). The closest distance between the centres of the two fingertip pads is:
+The thumb moved towards the ring finger (left: fixed, right: rotating). The fixed thumb does not reach the middle and ring fingers. The rotating thumb can touch the index, middle and ring fingers (calculated from the dimensions).
 
-| Finger | Fixed thumb | Rotating thumb |
-|---|---|---|
-| Index | 3 mm | 3 mm |
-| Middle | 26 mm | 5 mm |
-| Ring | 57 mm | 3 mm |
-
-These values are calculated from the dimensions. For the distances, all four fingers are slim in both versions.
+The fixed thumb is bent by two servos. The rotating thumb uses one of its two servos to turn the base, so only one bends it.
 
 The palm parts of the two versions are different and cannot be mixed.
 

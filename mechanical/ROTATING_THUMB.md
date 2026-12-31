@@ -16,7 +16,7 @@ A design for the AmazingHand Enhanced (right hand) whose thumb turns widely from
 
 From the left: the open hand, then the thumb moved to the index, middle and ring fingers.
 
-- One of the two thumb servos turns the base and the other bends the thumb. There is no side swing.
+- One of the two thumb servos turns the base and the other bends the thumb. There is no side swing. With only one servo bending it, the bending force is about half that of the [fixed thumb](FIXED_THUMB.md), which uses two.
 - The base turns 0–150°. From 120° on, bend the thumb no more than 50°.
 - The gap between the base cover and the palm opens to about 4–5 mm as the thumb turns and closes to about 1 mm as it opens again. **Keep fingers and cables out of it.**
 - The index, middle and ring fingers move almost as in the fixed-thumb version. Only when the middle finger is fully bent and the ring finger swings towards it do they touch slightly earlier.
