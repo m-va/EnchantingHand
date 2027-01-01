@@ -8,9 +8,9 @@ English | [日本語](FIXED_THUMB.ja.md) · [← Mechanical](README.md)
 
 Printed parts for **AmazingHand Enhanced** and the **original AmazingHand**: palm parts that hold the palm board, and slim fingers that can hold a tactile sensor.
 
-The Enhanced parts changed shape a lot on January 1, 2027. All four fingers are now the same, with ball-shaped covers at their bases. **The new Enhanced parts have only been checked by calculation. They have not been printed or assembled yet.** The previous parts are on [the page before the change](https://github.com/m-va/EnchantingHand/blob/e132902/mechanical/FIXED_THUMB.md).
+Both sets changed shape a lot on January 1, 2027. All four fingers are now the same, with ball-shaped covers at their bases. The finger parts are shared; only the four palm parts differ between Enhanced and the original.
 
-For the original, there are three palm parts and a slim finger for the index finger and thumb. The fingertip with the tactile sensor is the same for both.
+**The new parts have only been checked by calculation. They have not been printed or assembled yet.** The previous parts are on the pages before the change ([Enhanced](https://github.com/m-va/EnchantingHand/blob/e132902/mechanical/FIXED_THUMB.md), [original](https://github.com/m-va/EnchantingHand/blob/f4dbb15/mechanical/FIXED_THUMB.md)).
 
 All parts are modified from Pollen Robotics' **AmazingHand** (https://github.com/pollen-robotics/AmazingHand, CC BY 4.0)
 and are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -24,30 +24,27 @@ and are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 <tr><td width="170" align="center"><img src="images/palm_Top_Shell.png" width="130" alt="R-Top_Shell_pcbmount_fixed"></td><td><a href="palm/enhanced/R-Top_Shell_pcbmount_fixed.stl"><code>palm/enhanced/R-Top_Shell_pcbmount_fixed.stl</code></a></td><td><code>R-Top_Shell</code></td><td>1</td><td>Back cover, redrawn as a whole. With cut-outs for the Teensy micro-USB and the USB-C</td></tr>
 <tr><td width="170" align="center"><img src="images/palm_Hand_Plate.png" width="130" alt="R-Hand_Plate_pcb_fixed"></td><td><a href="palm/enhanced/R-Hand_Plate_pcb_fixed.stl"><code>palm/enhanced/R-Hand_Plate_pcb_fixed.stl</code></a></td><td><code>R-Hand_Plate</code></td><td>1</td><td>Walls between the fingers cut back on both sides to clear the balls. With grooves for the servo cables</td></tr>
 <tr><td width="170" align="center"><img src="images/palm_Wrist_Interface.png" width="130" alt="R-Wrist_Interface_pcb_fixed"></td><td><a href="palm/enhanced/R-Wrist_Interface_pcb_fixed.stl"><code>palm/enhanced/R-Wrist_Interface_pcb_fixed.stl</code></a></td><td><code>R-Wrist_Interface</code></td><td>1</td><td>Cut back to clear the ball of the thumb. With pockets under the Teensy pin rows and the USB-C legs</td></tr>
-<tr><th colspan="5" align="left">Finger bases for AmazingHand Enhanced (<code>finger/</code>)</th></tr>
+<tr><th colspan="5" align="left">Palm for the original AmazingHand (<code>palm/original/</code>). Use it with the finger bases below</th></tr>
+<tr><td width="170" align="center"><img src="images/palm_orig_Palm_Shell.png" width="130" alt="R-Palm_Shell_original_fixed"></td><td><a href="palm/original/R-Palm_Shell_original_fixed.stl"><code>palm/original/R-Palm_Shell_original_fixed.stl</code></a></td><td><code>R-Palm_Shell</code></td><td>1</td><td>Palm-side cover, redrawn as a whole. About 2.1 mm thick</td></tr>
+<tr><td width="170" align="center"><img src="images/palm_orig_Top_Shell.png" width="130" alt="R-Top_Shell_original_fixed"></td><td><a href="palm/original/R-Top_Shell_original_fixed.stl"><code>palm/original/R-Top_Shell_original_fixed.stl</code></a></td><td><code>R-Top_Shell</code></td><td>1</td><td>Back cover, redrawn as a whole. With a cut-out for the Teensy micro-USB</td></tr>
+<tr><td width="170" align="center"><img src="images/palm_orig_Hand_Plate.png" width="130" alt="R-Hand_Plate_original_fixed"></td><td><a href="palm/original/R-Hand_Plate_original_fixed.stl"><code>palm/original/R-Hand_Plate_original_fixed.stl</code></a></td><td><code>R-Hand_Plate</code></td><td>1</td><td>Walls between the fingers cut back on both sides to clear the balls. With grooves for the servo cables (placed for the original servo positions)</td></tr>
+<tr><td width="170" align="center"><img src="images/palm_orig_Wrist_Interface.png" width="130" alt="R-Wrist_Interface_original_fixed"></td><td><a href="palm/original/R-Wrist_Interface_original_fixed.stl"><code>palm/original/R-Wrist_Interface_original_fixed.stl</code></a></td><td><code>R-Wrist_Interface</code></td><td>1</td><td>Cut back to clear the ball of the thumb. With pockets under the Teensy pin rows and the USB-C legs</td></tr>
+<tr><th colspan="5" align="left">Finger bases (<code>finger/</code>, for both Enhanced and the original)</th></tr>
 <tr><td width="170" align="center"><img src="images/ball_Finger_Proximal.png" width="130" alt="Finger_Proximal_ball_x4"></td><td><a href="finger/Finger_Proximal_ball_x4.stl"><code>finger/Finger_Proximal_ball_x4.stl</code></a></td><td><code>Proximal</code> + <code>Proximal_Shell</code></td><td>4</td><td>Base segment with a ball-shaped root. Same part for all four fingers</td></tr>
 <tr><td width="170" align="center"><img src="images/ball_Finger_Palm_Cover.png" width="130" alt="Finger_Palm_Cover_ball_x4"></td><td><a href="finger/Finger_Palm_Cover_ball_x4.stl"><code>finger/Finger_Palm_Cover_ball_x4.stl</code></a></td><td><code>Proximal_Shell</code></td><td>4</td><td>Palm-side cover. Same part for all four fingers</td></tr>
-<tr><th colspan="5" align="left">Palm: for the original AmazingHand (<code>palm/original/</code>)</th></tr>
-<tr><td width="170" align="center"><img src="images/palm_orig_Hand_Plate.png" width="160" alt="Hand_Plate (original)"></td><td><a href="palm/original/R-Hand_Plate_pcb.stl"><code>palm/original/R-Hand_Plate_pcb.stl</code></a></td><td><code>R-Hand_Plate</code></td><td>1</td><td>Three grooves on the top for the servo cables (placed for the original servo positions)</td></tr>
-<tr><td width="170" align="center"><img src="images/palm_orig_Top_Shell.png" width="160" alt="Top_Shell (original)"></td><td><a href="palm/original/R-Top_Shell_pcbmount.stl"><code>palm/original/R-Top_Shell_pcbmount.stl</code></a></td><td><code>R-Top_Shell</code></td><td>1</td><td>The two wrist-side screw bosses are shorter, to clamp the board's ears. A cut-out in the wrist-side wall for the Teensy micro-USB. The back of the hand is redrawn as one smooth surface, lower on the finger side (see below)</td></tr>
-<tr><td width="170" align="center"><img src="images/palm_orig_Wrist_Interface.png" width="160" alt="Wrist_Interface (original)"></td><td><a href="palm/original/R-Wrist_Interface_pcb.stl"><code>palm/original/R-Wrist_Interface_pcb.stl</code></a></td><td><code>R-Wrist_Interface</code></td><td>1</td><td>A wide pocket under the Teensy pin rows and the USB-C mounting legs, so the header pins need not be cut</td></tr>
-<tr><th colspan="5" align="left">Finger bases for the original AmazingHand (<code>finger/</code>)</th></tr>
-<tr><td width="170" align="center"><img src="images/thumb_Proximal_Slim.png" width="160" alt="Proximal_Slim"></td><td><a href="finger/Proximal_Slim.stl"><code>finger/Proximal_Slim.stl</code></a></td><td><code>Proximal</code> + <code>Proximal_Shell</code></td><td>2</td><td>Slim base segment with a rounded section</td></tr>
-<tr><td width="170" align="center"><img src="images/thumb_Palm_Cover.png" width="160" alt="Palm_Cover"></td><td><a href="finger/Palm_Cover.stl"><code>finger/Palm_Cover.stl</code></a></td><td><code>Proximal_Shell</code></td><td>2</td><td>Palm-side cover. <b>TPU recommended</b></td></tr>
 <tr><th colspan="5" align="left">Fingertips (<code>finger/</code>, for both Enhanced and the original)</th></tr>
-<tr><td width="170" align="center"><img src="images/thumb_Fingertip_S2015.png" width="160" alt="Fingertip_S2015"></td><td><a href="finger/Fingertip_S2015.stl"><code>finger/Fingertip_S2015.stl</code></a></td><td><code>Distal</code> + <code>Distal_Shell</code></td><td>Enhanced 4, original 2</td><td>Fingertip that holds the Paxini sensor (GEN4 DP-S2015-Elite or GEN3 15 mm fingertip sensor)</td></tr>
-<tr><td width="170" align="center"><img src="images/thumb_Fingertip_Cover_S2015.png" width="160" alt="Fingertip_Cover_S2015"></td><td><a href="finger/Fingertip_Cover_S2015.stl"><code>finger/Fingertip_Cover_S2015.stl</code></a></td><td><code>Distal_Shell</code></td><td>Enhanced 4, original 2</td><td>Pad-side cover of the fingertip (closes the plug pocket)</td></tr>
+<tr><td width="170" align="center"><img src="images/thumb_Fingertip_S2015.png" width="160" alt="Fingertip_S2015"></td><td><a href="finger/Fingertip_S2015.stl"><code>finger/Fingertip_S2015.stl</code></a></td><td><code>Distal</code> + <code>Distal_Shell</code></td><td>4</td><td>Fingertip that holds the Paxini sensor (GEN4 DP-S2015-Elite or GEN3 15 mm fingertip sensor)</td></tr>
+<tr><td width="170" align="center"><img src="images/thumb_Fingertip_Cover_S2015.png" width="160" alt="Fingertip_Cover_S2015"></td><td><a href="finger/Fingertip_Cover_S2015.stl"><code>finger/Fingertip_Cover_S2015.stl</code></a></td><td><code>Distal_Shell</code></td><td>4</td><td>Pad-side cover of the fingertip (closes the plug pocket)</td></tr>
 <tr><td width="170" align="center"><img src="images/thumb_Dummy_S2015_TPU.png" width="160" alt="Dummy_S2015_TPU"></td><td><a href="finger/Dummy_S2015_TPU.stl"><code>finger/Dummy_S2015_TPU.stl</code></a></td><td>(the sensor)</td><td>as needed</td><td>Pad with the sensor's size, for fingers without a sensor. <b>TPU recommended</b></td></tr>
 </table>
 
-- **Always use the four Enhanced palm parts and the two Enhanced finger-base parts as a set.** They cannot be mixed with parts from before January 1, 2027, with the palm parts of the [rotating thumb](ROTATING_THUMB.md), or with `Proximal_Slim`. The two finger-base parts and the Top_Shell have the same shapes as those of the rotating thumb (`Finger_*_ball_x3`, `R-Top_Shell_pcbmount_thumb`).
-- Palm parts for the original: changed areas are shown in orange (not on the Top_Shell, which is redrawn as a whole). Print them with the same material, orientation, and settings as the original parts.
-- Finger parts: four sets for Enhanced; for the original, one set per finger that gets a sensor (index finger and thumb). Finger bases, `Fingertip_S2015`, and `Fingertip_Cover_S2015`: PLA or PETG. `Finger_Palm_Cover_ball_x4` (Enhanced) is also meant for PLA or PETG. The original's `Palm_Cover` and the dummy pad: **TPU (95A) recommended**, so the palm side and the pad are soft. For a slim finger without a sensor, use the dummy pad instead of the sensor.
+- **Always use the four palm parts from one folder together with the two finger-base parts as a set.** Do not mix the Enhanced and original palm parts, and do not use them with parts from before January 1, 2027 (including `Proximal_Slim` and `Palm_Cover`) or with the palm parts of the [rotating thumb](ROTATING_THUMB.md). The two finger-base parts and the Enhanced Top_Shell have the same shapes as those of the rotating thumb (`Finger_*_ball_x3`, `R-Top_Shell_pcbmount_thumb`).
+- You need four sets of finger parts. The two finger-base parts, `Fingertip_S2015`, and `Fingertip_Cover_S2015` are meant for PLA or PETG. For the dummy pad, **TPU (95A) is recommended**, so the pad is soft. For a finger without a sensor, use the dummy pad instead of the sensor.
 - Coordinates are the same as the original STLs.
 
 ## Palm parts (`palm/`)
 
-The palm parts of Enhanced and the original have different shapes. Use all the parts in the folder that matches your hand (four for Enhanced, three for the original).
+The palm parts of Enhanced and the original have different shapes. Use all four parts in the folder that matches your hand.
 
 | Hand | Folder | Modified from | Board screws |
 |---|---|---|---|
@@ -107,18 +104,12 @@ For the print orientation, see [Printing on the rotating-thumb page](ROTATING_TH
 
 The board is the same as for Enhanced and is fixed the same way: its two wrist-side ears are clamped by the Top_Shell screws, and its finger-side slot by the middle finger frame's screw (2.5 × 10). The slot joins the screw positions of Enhanced and the original, so on the original the screw sits at one end of it.
 
-Keep the original `Palm_Shell`.
+The design and the [order of assembly](#for-amazinghand-enhanced-palmenhanced) are the same as for Enhanced. The differences are:
 
-#### Top_Shell redrawn as one smooth surface
-
-![The original Top_Shell and the one in this repository (original AmazingHand)](images/palm_orig_Top_Shell_smooth.png)
-
-The back of the hand is now one continuous surface that slopes gently from the wrist towards the fingers.
-
-- **Finger side**: at the middle, the front edge is about 6.5 mm lower than on the original part, so the back of the hand comes closer to the fingers.
-- **Inside**: ribs keep the roof from flexing.
-- The screw positions and lengths are the same as on the original part.
-- For a clean surface, print it with the back of the hand facing up and supports inside. The gap to the servos is only about 0.3 mm, so lightly file any spot that touches.
+- **Finger spread**: the fingers of the original are spread wider than on Enhanced (middle 6°, ring 13.5°). The palm and back covers are shaped for this spread, and the wrist end is 5 mm shorter.
+- **Range of motion** (calculated): the index, middle and ring fingers should not touch the palm parts within their normal range. **Keep the thumb bend within 75°.** At about 76° the fingertip touches the palm cover (about 78° with the previous shape). Two neighbouring fingers touch when both swing towards each other (when straight, after about 8 to 10° each).
+- **Tight places** (calculated): about 0.3 mm between the thumb base and both `Wrist_Interface` and the palm cover, about 0.4 to 0.5 mm between the balls of the fingers and `Hand_Plate`, and about 0.5 to 0.7 mm between the bent fingers and the palm and back covers.
+- **Not checked yet**: the strength of the parts, the wiring, and how the fingers go into `Hand_Plate`.
 
 ## Slim finger with a tactile fingertip (`finger/`)
 
@@ -126,31 +117,31 @@ Parts that turn an AmazingHand finger into a slim, round finger (16.2 × 18.3 mm
 **Paxini PX6AX GEN4 DP-S2015-Elite** (or a **PX6AX-GEN3 15 mm fingertip sensor**) on the fingertip.
 `Link`, `Gimbal`, axles and pins are unchanged.
 
-The base segment depends on the hand: `Finger_Proximal_ball_x4` and `Finger_Palm_Cover_ball_x4` (with a ball-shaped root) for Enhanced, `Proximal_Slim` and `Palm_Cover` for the original. The fingertips are the same. The pictures and text below show `Proximal_Slim` and `Palm_Cover`, but the cable path inside the finger and the screws are the same for the ball-shaped parts.
+For the base segment, use `Finger_Proximal_ball_x4` and `Finger_Palm_Cover_ball_x4` (with a ball-shaped root). The pictures below show the previous base segment (`Proximal_Slim` and `Palm_Cover`), but the cable path inside the finger and the screws are the same for the ball-shaped parts.
 
 ![Assembled finger](images/finger_assembled.png)
 
 Below, looking at the finger from its base, the side the sensor cable runs on is called the **cable side**, and the other the **opposite side**.
 
-### Proximal_Slim (base segment)
+### Finger_Proximal_ball_x4 (base segment)
 
-![Proximal_Slim](images/finger_Proximal_Slim.png)
+![Base segment (the picture shows the previous Proximal_Slim)](images/finger_Proximal_Slim.png)
 
 - The original `Proximal`, reshaped to a section with rounded corners. The axle holes are where they were.
-- The palm side is closed by the `Palm_Cover`.
+- The palm side is closed by `Finger_Palm_Cover_ball_x4`.
 - Sensor cable path:
   - At the finger base (MCP joint) the cable runs outside the finger on the cable side, at the height of the MCP axle, so its length hardly changes when the finger bends. That part is hidden under a bulge on the side (the base cover).
-  - Inside the finger, the cable is pressed up into a slot in the cable-side wall (a constant 2.3 mm wide, open downwards), and a tongue on the `Palm_Cover` holds it there from below. The slot is almost straight, with a single gentle bend. Sideways only the `Proximal`'s slot holds it, so the cable stays in even if the `Palm_Cover` sits a little off to the side.
+  - Inside the finger, the cable is pressed up into a slot in the cable-side wall (a constant 2.3 mm wide, open downwards), and a tongue on the palm-side cover holds it there from below. The slot is almost straight, with a single gentle bend. Sideways only the slot in the base segment holds it, so the cable stays in even if the cover sits a little off to the side.
   - From there it runs just under the PIP axle into the fingertip. The length change when the finger bends is taken up by the cable flexing in a hollow inside the fingertip.
 
 ![Cable path (finger cut at the middle, seen from the cable side; the cable in red, its flex as calculated)](images/finger_cable_route.png)
 
-### Palm_Cover
+### Finger_Palm_Cover_ball_x4 (palm-side cover)
 
-![Palm_Cover](images/finger_Palm_Cover.png)
+![Palm-side cover (the picture shows the previous Palm_Cover)](images/finger_Palm_Cover.png)
 
 - Replaces the `Proximal_Shell`, covering only the palm side.
-- **TPU (95A) recommended**, so the palm side is soft and grippy. PLA or PETG also work. With TPU, do not overtighten the screw, or its head sinks in.
+- Meant for PLA or PETG.
 - The opposite side hooks into a groove in the wall; the cable side is held by **one M2 × 6 pan-head self-tapping screw**.
 - An arm reaches out to the cable side at the base end and closes the underside of the base cover.
 - To fit it: tilt it slightly with the cable side down, put the hook on the opposite side into the groove, swing the cable side up and fasten the screw.
@@ -170,8 +161,8 @@ Below, looking at the finger from its base, the side the sensor cable runs on is
 ![Fingertip_Cover_S2015](images/finger_Fingertip_Cover_S2015.png)
 
 - Covers the pad side of the fingertip and closes the pocket for the plug and cable.
-- Fitted like the `Palm_Cover`; the cable side is held by **one M1.4 × 3 pan-head self-tapping screw** (the same screw as for the sensor).
-- Use `Fingertip_S2015` with `Fingertip_Cover_S2015`, and `Proximal_Slim` with `Palm_Cover`, from the same version. Their shape and screw positions changed on 2026-12-24, so they do not fit parts printed from earlier files.
+- Fitted like the palm-side cover of the base segment; the cable side is held by **one M1.4 × 3 pan-head self-tapping screw** (the same screw as for the sensor).
+- Use `Fingertip_S2015` with `Fingertip_Cover_S2015` from the same version. Their shape and screw positions changed on 2026-12-24, so they do not fit parts printed from earlier files.
 - PLA or PETG. Print it with its flat face on the bed; no supports needed.
 
 ### Dummy_S2015_TPU (pad for fingers without a sensor)
@@ -199,7 +190,7 @@ The PIP joint moves from slightly hyperextended (−6.5°) to 74°, about the sa
 | Paxini PX6AX GEN4 DP-S2015-Elite (or PX6AX-GEN3 15 mm fingertip sensor, mechanical fit only) | 1 | Tactile sensor |
 | DF53 cable (included with the sensor or sold separately) | 1 | Sensor → palm board |
 | M1.4 × 3 pan-head self-tapping screw | 4 + 1 | Sensor and fingertip cover |
-| M2 × 6 pan-head self-tapping screw | 1 | `Palm_Cover` |
+| M2 × 6 pan-head self-tapping screw | 1 | `Finger_Palm_Cover_ball_x4` |
 | (without a sensor) `Dummy_S2015_TPU` + M1.4 × 3 pan-head self-tapping screws | 1 + 4 | Instead of the sensor and its cable |
 | Axles, pins, Link, Gimbal | — | Same as the original AmazingHand |
 
@@ -238,7 +229,7 @@ For the palm parts, see [Electronics guide, section 6](../electronics/README.md#
 <td width="470" align="center"><img src="images/assembly/finger_4.png" alt="4" width="265"></td>
 <td valign="top">
 
-**4.** Assemble the fingertip, `Proximal_Slim`, Link and Gimbal with the axles and pins, as in the original instructions.
+**4.** Assemble the fingertip, `Finger_Proximal_ball_x4`, Link and Gimbal with the axles and pins, as in the original instructions.
 
 </td>
 </tr>
@@ -246,7 +237,7 @@ For the palm parts, see [Electronics guide, section 6](../electronics/README.md#
 <td width="470" align="center"><img src="images/assembly/finger_5.png" alt="5" width="131"></td>
 <td valign="top">
 
-**5.** Pass the cable under the PIP shaft (①) into `Proximal_Slim` and press it into the slot in the cable-side wall (②).
+**5.** Pass the cable under the PIP shaft (①) into `Finger_Proximal_ball_x4` and press it into the slot in the cable-side wall (②).
 
 - **With the finger fully extended**, feed the cable so it is just taut on the fingertip side, then fix it. The slack when the finger bends then all goes into the fingertip's hollow.
 
@@ -256,7 +247,7 @@ For the palm parts, see [Electronics guide, section 6](../electronics/README.md#
 <td width="470" align="center"><img src="images/assembly/finger_6.png" alt="6" width="228"></td>
 <td valign="top">
 
-**6.** Fit the `Palm_Cover` and fasten it with one M2 × 6 (its tongue holds the cable in the slot).
+**6.** Fit `Finger_Palm_Cover_ball_x4` and fasten it with one M2 × 6 (its tongue holds the cable in the slot).
 
 </td>
 </tr>
@@ -274,10 +265,9 @@ For the palm parts, see [Electronics guide, section 6](../electronics/README.md#
 
 - Whether the cable and plug fit; whether the cable holds in the slot without slipping or damage; whether it flexes cleanly in the fingertip's hollow when the finger bends
 - Whether the screw lengths are right
-- Whether the joints (about 0.25 mm between the fingertip and `Proximal_Slim` at the closest point) move freely after printing
-- Whether the cover hooks survive printing and fit without play; whether a TPU `Palm_Cover` stays on
+- Whether the joints (about 0.25 mm between the fingertip and the base segment at the closest point) move freely after printing
+- Whether the cover hooks survive printing and fit without play
 - The size of the servo rod ball joints (assumed in the design)
-- On the original hand, whether the thumb base touches the palm parts (not checked)
 - Print orientation (not checked; print with supports)
 
 The sensor's 3D model (Paxini data) is not included. The fingertip STL has a mounting shape that matches the sensor.
@@ -285,7 +275,7 @@ The sensor's 3D model (Paxini data) is not included. The fingertip STL has a mou
 ## License
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Adapted from AmazingHand by Pollen Robotics (CC BY 4.0): the Enhanced palm parts from branch `Amazing-Hand-Enhanced`; the original palm parts, `Proximal`, and `Distal` from `cad/` on the main branch.
+Adapted from AmazingHand by Pollen Robotics (CC BY 4.0): the Enhanced palm parts from branch `Amazing-Hand-Enhanced`; the original palm parts, `Proximal`, and `Distal` from `cad/` on the main branch (the two covers for the original are adapted from the Enhanced ones).
 
 ---
 

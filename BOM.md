@@ -73,8 +73,8 @@ Each servo costs about $8 more, so **about $65 more** for 8.
 | USB-C PD charger or power bank (**9 V / 3 A output**, 30 W or more) | 1 | e.g. [Anker Nano 30 W](https://www.anker.com/collections/30w-usb-c-power-adapter) | ~$20 | ~$20 |
 | USB cable (micro-B, PC to Teensy) | 1 | your own | | |
 | Self-tapping screw 2.5 × 10 (board's top slot) | 1 | [Search Amazon](https://www.amazon.com/s?k=M2.5+x+10+self+tapping+screw) | | ~$10 (3 kinds) |
-| Pan-head self-tapping screw M1.4 × 3 (sensor and fingertip cover) | 10 | [Search Amazon](https://www.amazon.com/s?k=M1.4+x+3+self+tapping+screw) | | |
-| Pan-head self-tapping screw M2 × 6 (finger cover) | 2 | [Search Amazon](https://www.amazon.com/s?k=M2+x+6+pan+head+self+tapping+screw) | | |
+| Pan-head self-tapping screw M1.4 × 3 (sensor and fingertip cover) | 20 | [Search Amazon](https://www.amazon.com/s?k=M1.4+x+3+self+tapping+screw) | | |
+| Pan-head self-tapping screw M2 × 6 (finger cover) | 4 | [Search Amazon](https://www.amazon.com/s?k=M2+x+6+pan+head+self+tapping+screw) | | |
 | **Subtotal** | | | | **~$203** |
 
 \* **The board is ordered from JLCPCB with assembly, in a minimum of 5 boards.** About $38 per board, so the minimum order of 5 is **about $190** (plus shipping and duties).
@@ -85,7 +85,7 @@ Ready-made boards are also planned.
 - The Teensy sketch and the PC viewer support both. For a GEN3, set `SENSOR_GEN` of its connector to 3 (it can be mixed with GEN4) ([Software guide](software/README.md#example-1-tactile-sensors-as-text)). The GEN3 support follows the manual and has not been tested on a real sensor yet.
 - AliExpress prices change a lot (late November 2026: GEN4 ¥8,228 ≈ $55, GEN3 ¥8,735 ≈ $58 on the Japanese site; about a week earlier they were around ¥6,000–7,000).
 
-- The quantities are for two slim fingers with sensors. For four, you need 4 sensors and cables, 20 of the M1.4 × 3 screws, and 4 of the M2 × 6 screws. Enhanced has four slim fingers, so it needs the screws for four even with two sensors (fingers without a sensor get a [dummy pad](mechanical/FIXED_THUMB.md#what-you-need-per-finger)).
+- The quantities are for two sensors. For four, you need 4 sensors and cables. All four fingers are slim ones, so the screws are for four in either case (fingers without a sensor get a [dummy pad](mechanical/FIXED_THUMB.md#what-you-need-per-finger)).
 
 ### Optional
 

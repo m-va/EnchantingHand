@@ -53,7 +53,7 @@
 
 ほかに必要なもの：
 
-- AmazingHand 一式（公式の部品表と組立説明：[Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced)、[オリジナル](https://github.com/pollen-robotics/AmazingHand)）。ただし手のひらの部品（Enhanced は4つ、オリジナルは3つ）は [メカ](mechanical/FIXED_THUMB.ja.md) の STL（Enhanced 用またはオリジナル用）に置き換えます。Enhanced は4本とも指の根元側も替えます。サーボドライバ基板と外付けの電源はいりません
+- AmazingHand 一式（公式の部品表と組立説明：[Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced)、[オリジナル](https://github.com/pollen-robotics/AmazingHand)）。ただし手のひらの部品4つは [メカ](mechanical/FIXED_THUMB.ja.md) の STL（Enhanced 用またはオリジナル用）に置き換えます。4本とも指の根元側も替えます。サーボドライバ基板と外付けの電源はいりません
 - 手のひら基板（JLCPCB で部品実装まで注文できます）
 - Teensy 4.0、2.54 mm ピンヘッダ
 - Paxini PX6AX DP-S2015-Elite（GEN4、または GEN3）と DF53 ケーブル（使う数だけ。4個まで）
@@ -80,4 +80,4 @@
 ### 元にした作品
 
 - **AmazingHand / AmazingHand Enhanced** — Pollen Robotics, https://github.com/pollen-robotics/AmazingHand
-  機械設計は CC BY 4.0 です。`mechanical/` の STL は、その `R-Hand_Plate`、`R-Top_Shell`、`R-Wrist_Interface`（Enhanced 版とオリジナル版）、Enhanced の `R-Palm_Shell` と、指の部品 `Proximal`、`Distal` を改変したものです（変更内容は[親指固定版](mechanical/FIXED_THUMB.ja.md)と[親指回転版](mechanical/ROTATING_THUMB.ja.md)のページ）。
+  機械設計は CC BY 4.0 です。`mechanical/` の STL は、その `R-Hand_Plate`、`R-Top_Shell`、`R-Wrist_Interface`、`R-Palm_Shell`（Enhanced 版とオリジナル版）と、指の部品 `Proximal`、`Distal` を改変したものです（変更内容は[親指固定版](mechanical/FIXED_THUMB.ja.md)と[親指回転版](mechanical/ROTATING_THUMB.ja.md)のページ）。

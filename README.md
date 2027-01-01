@@ -53,7 +53,7 @@ You can choose from three hand and servo options. The palm board and the softwar
 
 Also needed:
 
-- A complete AmazingHand (official BOM and assembly guide: [Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced), [original](https://github.com/pollen-robotics/AmazingHand)), with the palm parts (four on Enhanced, three on the original) replaced by the STLs in [Mechanical](mechanical/FIXED_THUMB.md) (Enhanced or original set; on Enhanced, the bases of all four fingers are replaced too). The servo driver board and the external supply are not needed
+- A complete AmazingHand (official BOM and assembly guide: [Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced), [original](https://github.com/pollen-robotics/AmazingHand)), with the four palm parts replaced by the STLs in [Mechanical](mechanical/FIXED_THUMB.md) (Enhanced or original set; the bases of all four fingers are replaced too). The servo driver board and the external supply are not needed
 - The palm board (can be ordered fully assembled from JLCPCB)
 - Teensy 4.0, 2.54 mm pin headers
 - Paxini PX6AX DP-S2015-Elite sensors (GEN4, or GEN3) and DF53 cables, as many as you use (up to four)
@@ -80,4 +80,4 @@ See [LICENSES.md](LICENSES.md) for details.
 ### Based on
 
 - **AmazingHand / AmazingHand Enhanced** by Pollen Robotics, https://github.com/pollen-robotics/AmazingHand
-  The mechanical design is CC BY 4.0. The STLs in `mechanical/` are modified from its `R-Hand_Plate`, `R-Top_Shell`, `R-Wrist_Interface` (Enhanced and original versions), the Enhanced `R-Palm_Shell`, and the finger parts `Proximal` and `Distal` (changes are listed on the [fixed-thumb](mechanical/FIXED_THUMB.md) and [rotating-thumb](mechanical/ROTATING_THUMB.md) pages).
+  The mechanical design is CC BY 4.0. The STLs in `mechanical/` are modified from its `R-Hand_Plate`, `R-Top_Shell`, `R-Wrist_Interface`, `R-Palm_Shell` (Enhanced and original versions), and the finger parts `Proximal` and `Distal` (changes are listed on the [fixed-thumb](mechanical/FIXED_THUMB.md) and [rotating-thumb](mechanical/ROTATING_THUMB.md) pages).

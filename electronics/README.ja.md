@@ -118,7 +118,7 @@ Paxini に問い合わせたところ（2026年11月）、次の回答でした�
 
 #### 印刷部品
 
-基板を載せるために手のひらの部品を置き換えます（Enhanced は4つ、オリジナルは3つ。[Enhanced 用](../mechanical/palm/enhanced/)と[オリジナル用](../mechanical/palm/original/)があります）。指は、センサを付けられる細い指にします（Enhanced は4本とも、オリジナルは人差し指と親指）。[メカ](../mechanical/FIXED_THUMB.ja.md)を見てください。
+基板を載せるために手のひらの部品を置き換えます（4つ。[Enhanced 用](../mechanical/palm/enhanced/)と[オリジナル用](../mechanical/palm/original/)があります）。指は4本とも、センサを付けられる細い指にします。[メカ](../mechanical/FIXED_THUMB.ja.md)を見てください。
 
 ### 2. 基板の注文（JLCPCB）
 
@@ -220,7 +220,7 @@ Teensy とセンサ・サーボを付けない状態で、USB-C に PD 充電器
 
 #### 手全体の組み立て
 
-1. AmazingHand を公式の手順で組み立てます。ただし Hand_Plate、Top_Shell、Wrist_Interface は本リポジトリの STL（Enhanced 用またはオリジナル用）を使います。Enhanced では Palm_Shell と指の根元側も替え、組み立ての順も違うので、先に[メカの説明](../mechanical/FIXED_THUMB.ja.md#amazinghand-enhanced-用palmenhanced)を見てください。
+1. AmazingHand を公式の手順で組み立てます。ただし Hand_Plate、Top_Shell、Wrist_Interface、Palm_Shell と指の根元側は本リポジトリの STL（Enhanced 用またはオリジナル用）を使います。組み立ての順も違うので、先に[メカの説明](../mechanical/FIXED_THUMB.ja.md#amazinghand-enhanced-用palmenhanced)を見てください。
 2. **サーボケーブルを溝に入れます。** 各サーボの手首側の端から出たケーブルを、サーボの手首側のすき間から下ろし、Hand_Plate 上面の溝に入れます。基板の上の辺の下をくぐって、手のひら側の空間に出します。
    - コネクタを穴に通す必要はありません。基板を載せる前に、上から溝に入れるだけです。
    - 中指の左側サーボのケーブルは、サーボの手首側のすき間を横に通して、右側の溝にまとめます。

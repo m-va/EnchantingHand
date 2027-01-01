@@ -27,7 +27,7 @@ Attribution: "EnchantingHand (https://github.com/m-va/EnchantingHand)".
 The STL files in `mechanical/palm/` and `mechanical/finger/` are modified versions of parts of
 **AmazingHand** and **AmazingHand Enhanced** by **Pollen Robotics** (https://github.com/pollen-robotics/AmazingHand:
 `mechanical/palm/enhanced/` from branch `Amazing-Hand-Enhanced`; `mechanical/palm/original/` and the finger parts `Proximal` and `Distal`
-from `cad/` on the main branch), whose mechanical design is licensed under
+from `cad/` on the main branch; the palm and back covers in `mechanical/palm/original/` are adapted from the Enhanced ones), whose mechanical design is licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes are listed in
 [mechanical/FIXED_THUMB.md](mechanical/FIXED_THUMB.md).
 `mechanical/rotating_thumb/` is adapted from `Amazing-Hand-Enhanced`, from `cad/` on the main branch and from the parts above; its changes are listed in
