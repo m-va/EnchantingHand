@@ -8,7 +8,7 @@
 
 AmazingHand Enhanced（右手）用に、親指が付け根から大きく回るようにした設計です。サーボは8個のままです。
 
-> **形と動きは計算だけで確かめたもので、印刷も組み立てもしていません。** 部品の強さは、ベアリングを支える梁と `Hand_Plate` の脚だけを計算しました（脚は粗い見積もりです）。
+> **形と動きは計算だけで確かめたもので、印刷も組み立てもしていません。** 部品の強さは、ベアリングを支える梁、`Hand_Plate` の脚、手首の部品だけを計算しました（脚と手首の部品は粗い見積もりです）。
 
 ## 動き
 
@@ -50,7 +50,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 | [`R-Palm_Shell_thumb.stl`](rotating_thumb/R-Palm_Shell_thumb.stl) | 1 | <code>R-Palm_Shell</code> の代わり |
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | <code>R-Top_Shell</code> の代わり |
 
-- この一式は必ず組で使ってください。2026年12月に形を大きく変えたので、それより前にダウンロードした部品（`Thumb_Bearing_Bracket` や `Index_Proximal_ball` のある一式）とも混ぜられません。[親指固定版](FIXED_THUMB.ja.md)の手のひらの部品とは混ぜられません。
+- この一式は必ず組で使ってください。2026年12月に形を大きく変え、2027年1月1日にも `R-Palm_Shell_thumb`、`R-Top_Shell_pcbmount_thumb`、`R-Wrist_Interface_pcb_thumb` を変えたので、それより前にダウンロードした部品とも混ぜられません。[親指固定版](FIXED_THUMB.ja.md)の手のひらの部品とは混ぜられません。
 - 指先は4本とも、親指固定版と共通の [`Fingertip_S2015`](finger/Fingertip_S2015.stl)、[`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl) と、センサまたは[ダミーのパッド](finger/Dummy_S2015_TPU.stl)です（[指先の説明](FIXED_THUMB.ja.md#fingertip_s2015指先)）。
 - 3本の指の Link、4本の Gimbal、3本の指の Finger_Frame、軸、ロッドは元の AmazingHand Enhanced と同じです。
 

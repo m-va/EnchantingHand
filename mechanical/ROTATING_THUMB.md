@@ -8,7 +8,7 @@ English | [日本語](ROTATING_THUMB.ja.md) · [← Mechanical](README.md)
 
 A design for the AmazingHand Enhanced (right hand) whose thumb turns widely from its base. It still uses 8 servos.
 
-> **The shapes and the motion have only been checked by calculation. Nothing has been printed or assembled.** Strength has been calculated only for the bearing bar and the legs of `Hand_Plate` (a rough estimate for the legs).
+> **The shapes and the motion have only been checked by calculation. Nothing has been printed or assembled.** Strength has been calculated only for the bearing bar, the legs of `Hand_Plate` and the wrist part (rough estimates for the legs and the wrist part).
 
 ## Motion
 
@@ -50,7 +50,7 @@ Left: without the covers. Right: the back of the hand.
 | [`R-Palm_Shell_thumb.stl`](rotating_thumb/R-Palm_Shell_thumb.stl) | 1 | Replaces <code>R-Palm_Shell</code> |
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | Replaces <code>R-Top_Shell</code> |
 
-- Always use these parts as a set. The shapes changed a lot in December 2026, so do not mix them with parts downloaded before that (a set with `Thumb_Bearing_Bracket` or `Index_Proximal_ball`). They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
+- Always use these parts as a set. The shapes changed a lot in December 2026, and `R-Palm_Shell_thumb`, `R-Top_Shell_pcbmount_thumb` and `R-Wrist_Interface_pcb_thumb` changed again on January 1, 2027, so do not mix them with parts downloaded before that. They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
 - All four fingertips are the same as in the fixed-thumb version: [`Fingertip_S2015`](finger/Fingertip_S2015.stl), [`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl), and a sensor or the [dummy pad](finger/Dummy_S2015_TPU.stl) (see [Fingertip](FIXED_THUMB.md#fingertip_s2015)).
 - The Links of the three fingers, all four Gimbals, the Finger_Frames of the three fingers, the axles and the rods are the original AmazingHand Enhanced parts.
 
