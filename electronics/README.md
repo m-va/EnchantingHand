@@ -118,7 +118,7 @@ The board is fixed at the same three points in Enhanced and in the original hand
 
 #### Printed parts
 
-Three palm parts are replaced to hold the board (there is a set for [Enhanced](../mechanical/palm/enhanced/) and one for the [original](../mechanical/palm/original/)), and the index finger and thumb get the slim finger with the sensor fingertip. See [Mechanical](../mechanical/FIXED_THUMB.md).
+Palm parts are replaced to hold the board, four on Enhanced and three on the original (there is a set for [Enhanced](../mechanical/palm/enhanced/) and one for the [original](../mechanical/palm/original/)), and the fingers get slim ones that can hold the sensor (all four on Enhanced, the index finger and thumb on the original). See [Mechanical](../mechanical/FIXED_THUMB.md).
 
 ### 2. Ordering the board (JLCPCB)
 
@@ -220,7 +220,7 @@ With the sensor on the fingertip, the cable is not lengthened yet, so keep the b
 
 #### Assembling the whole hand
 
-1. Build AmazingHand following the official guide, but use the STLs from this repository (Enhanced or original set) for Hand_Plate, Top_Shell, and Wrist_Interface.
+1. Build AmazingHand following the official guide, but use the STLs from this repository (Enhanced or original set) for Hand_Plate, Top_Shell, and Wrist_Interface. On Enhanced, the Palm_Shell and the finger bases are replaced too and the order is different, so read the [mechanical page](../mechanical/FIXED_THUMB.md#for-amazinghand-enhanced-palmenhanced) first.
 2. **Lay the servo cables in the grooves.** Route each cable from the wrist end of its servo down through the gap at the wrist end of the servo into the groove on top of the Hand_Plate. It passes under the top edge of the board and comes out into the space on the palm side.
    - The connectors do not have to go through any hole. Just drop the cables into the grooves from above before fitting the board.
    - The cable of the middle finger's left servo goes sideways through the gap at the wrist end of the servos and joins the right-hand groove.

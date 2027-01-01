@@ -22,7 +22,7 @@ The project is developed in three parts: **electronics** (the palm board that dr
 <tr valign="top">
 <td>Palm board with a Teensy 4.0, connectors for 8 servos and up to 4 tactile sensors, and USB-C PD power. KiCad project, Gerbers and JLCPCB data, circuit and Teensy pins, ordering, soldering, installation (Hardware guide).</td>
 <td>Teensy sketch that reads the two tactile sensors, and a PC viewer for the taxel maps and forces. Running the AmazingHand servo examples from the PC or on the Teensy alone. Extra: finger linkage viewer (Software guide).</td>
-<td>Palm parts modified to hold the board (for Enhanced and for the original), and a slim finger whose tip holds the tactile sensor, for the index finger and thumb. A version with a thumb that rotates from its base is in design.</td>
+<td>Palm parts modified to hold the board (for Enhanced and for the original), and slim fingers whose tips can hold the tactile sensor. A version with a thumb that rotates from its base is in design.</td>
 </tr>
 </table>
 
@@ -53,7 +53,7 @@ You can choose from three hand and servo options. The palm board and the softwar
 
 Also needed:
 
-- A complete AmazingHand (official BOM and assembly guide: [Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced), [original](https://github.com/pollen-robotics/AmazingHand)), with three palm parts replaced by the STLs in [Mechanical](mechanical/FIXED_THUMB.md) (Enhanced or original set; replacing the Enhanced Palm_Shell is optional). The servo driver board and the external supply are not needed
+- A complete AmazingHand (official BOM and assembly guide: [Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced), [original](https://github.com/pollen-robotics/AmazingHand)), with the palm parts (four on Enhanced, three on the original) replaced by the STLs in [Mechanical](mechanical/FIXED_THUMB.md) (Enhanced or original set; on Enhanced, the bases of all four fingers are replaced too). The servo driver board and the external supply are not needed
 - The palm board (can be ordered fully assembled from JLCPCB)
 - Teensy 4.0, 2.54 mm pin headers
 - Paxini PX6AX DP-S2015-Elite sensors (GEN4, or GEN3) and DF53 cables, as many as you use (up to four)

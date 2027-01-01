@@ -10,16 +10,16 @@
 <th width="50%"><a href="ROTATING_THUMB.ja.md">親指回転版（設計中）</a></th>
 </tr>
 <tr>
-<td align="center"><a href="FIXED_THUMB.ja.md"><img src="images/hand_fixed_thumb.png" alt="親指固定版の完成イメージ" width="380"></a></td>
+<td align="center"><a href="FIXED_THUMB.ja.md"><img src="images/hand_fixed_thumb.png" alt="親指固定版の完成イメージ" width="273"></a></td>
 <td align="center"><a href="ROTATING_THUMB.ja.md"><img src="images/hand_rotating_thumb.png" alt="親指回転版の完成イメージ" width="380"></a></td>
 </tr>
 <tr valign="top">
-<td>親指の配置は AmazingHand と同じです。基板を載せる手のひらの部品と、触覚センサを付けられる細い指に替えられます。</td>
+<td>親指の配置は AmazingHand と同じです。基板を載せる手のひらの部品と、触覚センサを付けられる細い指に替えます。</td>
 <td>親指が付け根から大きく回り、中指と薬指にも届きます。手を開くと手のひらが平らになります。</td>
 </tr>
 </table>
 
-図は、親指固定版は2本、親指回転版は4本を細い指に替えた例です。何本替えるかは、どちらの版でも自由に選べます。
+図はどちらも AmazingHand Enhanced 用で、4本とも細い指です。オリジナルの AmazingHand では、何本替えるかを選べます。
 
 **[3D で動かす](https://m-va.github.io/EnchantingHand/?lang=ja)**：2つの版を切り替えて、指の動きをスライダで見られます。
 
@@ -27,14 +27,14 @@
 
 | | 親指固定版 | 親指回転版 |
 |---|---|---|
-| 状態 | 公開版 | 設計中。**印刷も組み立てもしていません** |
+| 状態 | オリジナル用は公開版。Enhanced 用は2027年1月1日に形を変え、**まだ印刷も組み立てもしていません** | 設計中。**印刷も組み立てもしていません** |
 | 使える手 | AmazingHand Enhanced、オリジナルの AmazingHand | AmazingHand Enhanced（右手） |
 | サーボの数 | 8 | 8 |
 | 親指の動き | 曲げ、横振り | 付け根の回転（0〜150°）、曲げ |
 | 親指を曲げる力 | サーボ2個分 | サーボ1個分。**親指固定版の約半分** |
 | 親指の長さ | AmazingHand と同じ | 20 mm 短い |
 | 親指が届く指 | 人差し指 | 人差し指、中指、薬指 |
-| 指の付け根 | カバーなし | 球状のカバー |
+| 指の付け根 | 球状のカバー（オリジナル用はカバーなし） | 球状のカバー |
 | 追加で要るもの | 細い指のネジ | 細い指のネジ、ベアリング1個、M4 皿ネジなど |
 
 ![親指を薬指へ近づけたところ。左が親指固定版、右が親指回転版](images/thumb_to_ring.png)

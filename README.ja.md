@@ -22,7 +22,7 @@
 <tr valign="top">
 <td>Teensy 4.0、サーボ8個と触覚センサ4個までのコネクタ、USB-C PD の電源をまとめた手のひら基板。KiCad プロジェクト、ガーバーと JLCPCB 用データ、回路と Teensy のピン、注文、はんだ付け、取り付け（ハードウェア編）。</td>
 <td>触覚センサ2個を読む Teensy のスケッチと、測定点マップや力を表示する PC ビューア。AmazingHand のサーボのサンプルを PC から、または Teensy 単独で動かす方法。おまけ：指のリンク機構ビューア（ソフトウェア編）。</td>
-<td>基板を載せるために改造した手のひらの部品（Enhanced 用とオリジナル用）と、人差し指・親指用の、指先に触覚センサを付けた細い指。親指が付け根から回る版も設計中。</td>
+<td>基板を載せるために改造した手のひらの部品（Enhanced 用とオリジナル用）と、指先に触覚センサを付けられる細い指。親指が付け根から回る版も設計中。</td>
 </tr>
 </table>
 
@@ -53,7 +53,7 @@
 
 ほかに必要なもの：
 
-- AmazingHand 一式（公式の部品表と組立説明：[Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced)、[オリジナル](https://github.com/pollen-robotics/AmazingHand)）。ただし手のひらの部品3つは [メカ](mechanical/FIXED_THUMB.ja.md) の STL（Enhanced 用またはオリジナル用）に置き換えます（Enhanced の Palm_Shell の交換は任意）。サーボドライバ基板と外付けの電源はいりません
+- AmazingHand 一式（公式の部品表と組立説明：[Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced)、[オリジナル](https://github.com/pollen-robotics/AmazingHand)）。ただし手のひらの部品（Enhanced は4つ、オリジナルは3つ）は [メカ](mechanical/FIXED_THUMB.ja.md) の STL（Enhanced 用またはオリジナル用）に置き換えます。Enhanced は4本とも指の根元側も替えます。サーボドライバ基板と外付けの電源はいりません
 - 手のひら基板（JLCPCB で部品実装まで注文できます）
 - Teensy 4.0、2.54 mm ピンヘッダ
 - Paxini PX6AX DP-S2015-Elite（GEN4、または GEN3）と DF53 ケーブル（使う数だけ。4個まで）
