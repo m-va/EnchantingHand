@@ -2,6 +2,8 @@
 // 8 servos (IDs 1-8: index 1-2, middle 3-4, ring 5-6, thumb 7-8), up to 4 Paxini PX6AX: A (J1) on the index
 // and B (J2) on the thumb, which the grip uses; C (J15) and D (J16) on the palm board v0.7 are only streamed.
 // GEN4 and GEN3 sensors may be mixed (SENSOR_GEN). STS3032 or HLS3606M servos.
+// With ROTATING_THUMB servo 7 bends the thumb and servo 8 turns it (RotatingThumb.h); commands outside the thumb's
+// range (rotation 0-150 deg, bend 0-50 deg) are limited.
 //
 // Every 12 ms it reads all servos and the sensors' resultant forces (the taxel arrays of 2 sensors per cycle,
 // in turn) and (after the PC sends 'B') streams:
@@ -25,12 +27,20 @@
 // ---- servo type: STS3032 (default), HLS3606M or SCS0009 (original AmazingHand) ----
 // #define SERVO_HLS3606M
 // #define SERVO_SCS0009
+// ---- thumb: fixed thumb (default) or rotating thumb (STS3032 or HLS3606M) ----
+// #define ROTATING_THUMB
 #include "Paxini.h"
 #include "BoardServo.h"
+#if defined(ROTATING_THUMB)
+#include "RotatingThumb.h"
+#endif
 #include "FingerKinematics.h"
 
 // ---------------------------------------------------------------- hand
 const int Side = 1;                // 1 = right hand, 2 = left hand (thumb pinch pose)
+#if defined(ROTATING_THUMB)
+static_assert(Side == 1, "the rotating thumb is a right-hand design");
+#endif
 const int N_SERVOS = 8;
 const int SERVO_ID[N_SERVOS] = {1, 2, 3, 4, 5, 6, 7, 8};
 // middle position offsets (degrees), as in ah_demo's MiddlePos
@@ -41,8 +51,14 @@ const int SENSOR_THUMB = 1;
 
 // poses: angles of the two servos (degrees from the middle position), as in ah_demo (OpenHand / Pinched)
 const float IDX_OPEN[2] = {-30, 30}, IDX_PINCH[2] = {80, -80};
+#if defined(ROTATING_THUMB)
+// rotating thumb: {bend servo, rotation servo}; open = 0 / 0, pinch = turned 62 deg towards the index and bent 38 deg
+const float THB_OPEN[2] = {0, 0};
+const float THB_PINCH_R[2] = {thumbBendServo(38), thumbRotationServo(62)}, THB_PINCH_L[2] = {0, 0};
+#else
 const float THB_OPEN[2] = {-30, 30};
 const float THB_PINCH_R[2] = {-10, -80}, THB_PINCH_L[2] = {80, 10};
+#endif
 
 // ---------------------------------------------------------------- grip control (tune these)
 float targetN = 1.0f;              // target grip force [N]
@@ -116,6 +132,9 @@ static void setTorque(int k, bool on) {
 static void moveServo(int k, float deg, float speedDps, u16 limit) {
   Servo &s = servos[k];
   if (!s.torque) setTorque(k, true);
+#if defined(ROTATING_THUMB)
+  if (k >= THB) deg = thumbLimit(k - THB, deg);
+#endif
   s.goal = servoPos(s.middle + deg);
   sc.MoveTo(s.id, s.goal, (u16)lroundf(speedDps * SERVO_STEPS_PER_DEG), 0, limit);
 }
@@ -132,7 +151,12 @@ static bool fkOk[2] = {false, false};
 
 static void updateKinematics() {
   fkOk[0] = servos[IDX].ok && servos[IDX + 1].ok && fkIndex.forward(relDeg(IDX), relDeg(IDX + 1), poseIndex);
+#if defined(ROTATING_THUMB)
+  fkOk[1] = servos[THB].ok && servos[THB + 1].ok;      // in the thumb's own frame, which turns with the thumb
+  if (fkOk[1]) thumbForward(relDeg(THB), poseThumb.tip, poseThumb.pipPt, poseThumb.pip);
+#else
   fkOk[1] = servos[THB].ok && servos[THB + 1].ok && fkThumb.forward(relDeg(THB), relDeg(THB + 1), poseThumb);
+#endif
 }
 
 [[maybe_unused]] static const float *thumbPinch() { return Side == 1 ? THB_PINCH_R : THB_PINCH_L; }
@@ -501,6 +525,9 @@ void setup() {
                 pxSensors[SENSOR_INDEX].name, pxSensors[SENSOR_THUMB].name);
   for (auto &s : pxSensors)
     if (s.gen) Serial.printf(" %s GEN%d", s.name, s.gen);
+#if defined(ROTATING_THUMB)
+  Serial.print(", rotating thumb");
+#endif
   Serial.println();
   Serial.println("# torque is off; commands: g = pinch, r = release, F<N>, P<val>, I<val>, c = recalibrate, s = status,"
                  " B = binary, T = text (PC programs: binary commands, see hand_protocol.py)");

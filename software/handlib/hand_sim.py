@@ -25,6 +25,7 @@ try:
     import finger_kinematics
 except ImportError:          # the fingertip positions are left out without it
     finger_kinematics = None
+from rotating_thumb import RotatingThumb
 
 class DemoSource(threading.Thread):
     """Fake firmware: a blob pressing on each sensor, encoded and parsed like the real stream."""
@@ -251,11 +252,23 @@ class PinchDemo(GripDemo):
     The object touches the index at theta = 45 deg and the thumb at phi = 0.7; whichever touches first
     pushes it towards the other. Compression c = (theta - 45) + (phi - 0.7) * 60 [index degrees]."""
 
-    def __init__(self, q, taxels, gens=None):
+    def __init__(self, q, taxels, gens=None, rotating_thumb=False):
         super().__init__(q, taxels, gens)
         self.phi, self.f_index, self.f_thumb = 0.0, 0.0, 0.0
+        self.thumb = RotatingThumb() if rotating_thumb else None
+        # thumb servo angles (IDs 7, 8) of the open and the pinch pose (right hand), as in the sketches
+        self.thumb_open = (0.0, 0.0) if rotating_thumb else (-30.0, 30.0)
+        self.thumb_pinch = self.thumb.servo_angles(62, 38) if rotating_thumb else (-10.0, -80.0)
         fk = finger_kinematics
-        self.fk = (fk.Finger(), fk.Finger()) if fk else None
+        self.fk = (fk.Finger(), self.thumb or fk.Finger()) if fk else None
+
+    def phi_from_angles(self):
+        a0, a1 = self.thumb_open[1], self.thumb_pinch[1]
+        return float(np.clip((self.ang[7] - a0) / (a1 - a0), 0, 1))
+
+    def thumb_angles(self):
+        """Servo angles at phi (0 open .. 1 pinch pose)."""
+        return [a0 + (a1 - a0) * self.phi for a0, a1 in zip(self.thumb_open, self.thumb_pinch)]
 
     def contact_forces(self):
         c = (self.theta - 45) + (self.phi - 0.7) * 60
@@ -313,7 +326,7 @@ class PinchDemo(GripDemo):
             cur = self.icmd[k] if hold else (80 * sign if self.state == 1 else 10 * sign)
             p += struct.pack("<BBhhhhhBB", k + 1, 1 | 2 | (4 if g is not None else 0), gr,
                              int(round(self.theta * sign / STEPS_DEG)) + 2048, 0, int(cur / 1.3), int(cur / 6.5), 60, 35)
-        for k, (a0, a1) in enumerate(((-30, -10), (30, -80))):   # thumb: open -> pinch pose (right hand)
+        for k, (a0, a1) in enumerate(zip(self.thumb_open, self.thumb_pinch)):   # thumb: open -> pinch pose
             a = a0 + (a1 - a0) * self.phi
             g = a if hold else (a1 if self.state == 1 else a0)
             cur = 150 * (1 if k == 0 else -1) * self.f_thumb if hold else 30
@@ -326,9 +339,8 @@ class PinchDemo(GripDemo):
              self.kp * 10, self.ki * 10, self.f_index * 100, self.f_thumb * 100]
         tips = [-32768] * 12
         if self.fk:
-            thumb = [a0 + (a1 - a0) * self.phi for a0, a1 in ((-30, -10), (30, -80))]
             ri = self.fk[0].forward(self.theta, -self.theta)
-            rt = self.fk[1].forward(*thumb)
+            rt = self.fk[1].forward(*self.thumb_angles())
             tips = [x * 10 for x in list(ri["tip"]) + list(rt["tip"]) + list(ri["pip_point"]) + list(rt["pip_point"])]
         v += tips
         return [(5, struct.pack("<IIB23h", seq, int(t * 1e6) & 0xFFFFFFFF, self.state,
@@ -339,11 +351,10 @@ class FakeHand(PinchDemo):
     """Simulated hand_firmware: 8 servos (IDs 1-8) follow the position commands while their torque is on;
     a grip (one finger: the index on a fixed object at 45 deg; pinch: index and thumb) runs like PinchDemo.
     Understands the binary commands of hand_protocol and the single letters (g = pinch, r, F/P/I, c)."""
-    OPEN = {0: -30, 1: 30, 6: -30, 7: 30}
-    THUMB_PINCH = (-10, -80)
 
-    def __init__(self, q, taxels=None, gens=(4, 4, 4, 4)):
-        super().__init__(q, taxels, gens)
+    def __init__(self, q, taxels=None, gens=(4, 4, 4, 4), rotating_thumb=False):
+        super().__init__(q, taxels, gens, rotating_thumb)
+        self.open = {0: -30, 1: 30, 6: self.thumb_open[0], 7: self.thumb_open[1]}
         self.ang = np.zeros(8)                   # servo angles from MiddlePos [deg]
         self.goal = np.full(8, np.nan)
         self.speed = np.full(8, 400.0)
@@ -373,6 +384,9 @@ class FakeHand(PinchDemo):
             owned = self.owned()
             for k, t in enumerate(c["targets"]):
                 if t is not None and k not in owned:
+                    if self.thumb and k >= 6:    # kept inside the thumb's range, as in the firmware
+                        rotation, bend = self.thumb.joint_angles(t if k == 6 else 0, t if k == 7 else 0)
+                        t = self.thumb.servo_angles(rotation, bend)[k - 6]
                     self.goal[k] = t
                     self.speed[k] = c["speeds"][k] or 400.0
         elif c["cmd"] == "torque":
@@ -401,7 +415,7 @@ class FakeHand(PinchDemo):
         self.ki = self.ki if ki is None else ki
         self.on[[0, 1, 6, 7]] = True
         self.theta = (self.ang[0] - self.ang[1]) / 2
-        self.phi = float(np.clip((30 - self.ang[7]) / 110, 0, 1))
+        self.phi = self.phi_from_angles()
         self.set_state(1, "pinch" if mode == GRIP_PINCH else "one finger")
 
     def owned(self):
@@ -424,7 +438,7 @@ class FakeHand(PinchDemo):
         was = self.state
         if self.state == 0:                      # follow the index / thumb angles for the contact model
             self.theta = (self.ang[0] - self.ang[1]) / 2
-            self.phi = float(np.clip((30 - self.ang[7]) / 110, 0, 1))
+            self.phi = self.phi_from_angles()
             fi, ft = self.contact_forces()
             self.f_index, self.f_thumb = fi, ft
             self.force = (fi + ft) / 2 if self.mode == GRIP_PINCH else fi
@@ -434,11 +448,10 @@ class FakeHand(PinchDemo):
                 self.force = self.f_index
             self.ang[0], self.ang[1] = self.theta, -self.theta
             if self.mode == GRIP_PINCH:
-                for j, k in enumerate((6, 7)):
-                    self.ang[k] = (-30, 30)[j] + (self.THUMB_PINCH[j] - (-30, 30)[j]) * self.phi
+                self.ang[6:8] = self.thumb_angles()
             if was != 0 and self.state == 0:     # release finished: hold the open pose
                 for k in self.owned_after_release():
-                    self.goal[k] = self.OPEN[k]
+                    self.goal[k] = self.open[k]
         for k in range(8):                       # position mode for the rest
             if self.on[k] and not np.isnan(self.goal[k]) and k not in self.owned():
                 step = self.speed[k] * dt

@@ -28,6 +28,7 @@ the fingertip positions and directions computed from the servo angles (IDs 1-2 i
 
     python hand_viewer.py                      # Teensy auto-detect
     python hand_viewer.py --port COM5
+    python hand_viewer.py --rotating-thumb     # the hand has the rotating thumb (3D hand)
     python hand_viewer.py --demo sensor        # no hardware: simulated paxini_test (sensors only)
     python hand_viewer.py --demo               # simulated finger_monitor, 4 GEN4 sensors
     python hand_viewer.py --demo --gen 4,4,3,0 # GEN4 on A and B, GEN3 on C, nothing on D
@@ -467,13 +468,14 @@ class Hand3DWindow(QtWidgets.QWidget):
     COLORS = {"index": (1.0, 0.55, 0.1, 1), "middle": (0.3, 0.8, 0.3, 1), "ring": (0.35, 0.6, 1.0, 1),
               "thumb": (0.9, 0.35, 0.9, 1)}
 
-    def __init__(self, original=False):
+    def __init__(self, original=False, rotating_thumb=False):
         super().__init__()
         import pyqtgraph.opengl as gl       # needs PyOpenGL; imported only when the window is opened
         from hand_model import HandModel, FINGERS
         self.gl, self.fingers = gl, FINGERS
-        self.model = HandModel(original=original)
-        self.setWindowTitle("Hand 3D (wrist frame, mm)" + ("  original AmazingHand" if original else ""))
+        self.model = HandModel(original=original, rotating_thumb=rotating_thumb)
+        self.setWindowTitle("Hand 3D (wrist frame, mm)" + ("  original AmazingHand" if original else "")
+                            + ("  rotating thumb" if rotating_thumb else ""))
         self.resize(1000, 700)
         h = QtWidgets.QHBoxLayout(self)
         self.view = gl.GLViewWidget()
@@ -497,7 +499,14 @@ class Hand3DWindow(QtWidgets.QWidget):
         self._triad(np.eye(3), np.zeros(3), 40, 3, "wrist")
         # palm outline through the MCPs (fixed)
         b = {f: self.model.bases[f][1] for f in FINGERS}
-        palm = np.array([[0, 0, 0], b["index"], b["middle"], b["ring"], [b["ring"][0], 0, 0], [0, 0, 0], b["thumb"],
+        thumb = b["thumb"]
+        if rotating_thumb:                        # the thumb's base moves: draw its rotation axis instead
+            from rotating_thumb import AXIS, AXIS_POINT
+            thumb = AXIS_POINT - self.model.wrist
+            ends = np.array([thumb - 35 * AXIS, thumb + 15 * AXIS])
+            self.view.addItem(gl.GLLinePlotItem(pos=ends, color=self.COLORS["thumb"][:3] + (0.5,), width=2,
+                                                antialias=True))
+        palm = np.array([[0, 0, 0], b["index"], b["middle"], b["ring"], [b["ring"][0], 0, 0], [0, 0, 0], thumb,
                          b["index"]])
         self.view.addItem(gl.GLLinePlotItem(pos=palm, color=(0.7, 0.7, 0.7, 0.6), width=1.5, antialias=True))
         self.items = {}
@@ -536,6 +545,7 @@ class Hand3DWindow(QtWidgets.QWidget):
                 lines += [f"{f}: no servo data", ""]
                 continue
             pts = np.array([r["mcp_point"], r["pip_point"], r["tip"]])
+            third = f"rot {r['rotation']:5.1f}" if "rotation" in r else f"abd {r['abd']:+5.1f}"
             line.setData(pos=pts)
             joints.setData(pos=pts)
             for k in range(3):
@@ -546,7 +556,7 @@ class Hand3DWindow(QtWidgets.QWidget):
                       f"  tip       {t[0]:+7.1f} {t[1]:+7.1f} {t[2]:+7.1f}",
                       f"  direction {d[0]:+7.3f} {d[1]:+7.3f} {d[2]:+7.3f}",
                       f"  pad normal{n[0]:+7.3f} {n[1]:+7.3f} {n[2]:+7.3f}",
-                      f"  MCP {r['mcp']:5.1f}  PIP {r['pip']:5.1f}  abd {r['abd']:+5.1f} deg", ""]
+                      f"  MCP {r['mcp']:5.1f}  PIP {r['pip']:5.1f}  {third} deg", ""]
         self.table.setText("\n".join(lines))
 
 
@@ -572,6 +582,7 @@ class Main(QtWidgets.QMainWindow):
         self.demo_kind = args.demo or "finger"
         self.middle_pos = args.middle_pos   # MiddlePos of servos 1-8 (the sketch's values) for the 3D view
         self.original = args.original
+        self.rotating_thumb = args.rotating_thumb
         self.hand3d = None
 
         w = QtWidgets.QWidget()
@@ -700,17 +711,20 @@ class Main(QtWidgets.QMainWindow):
         try:
             if port == "ros":
                 from ros_source import RosSource
-                self.src = RosSource(self.q)
+                self.src = RosSource(self.q, self.rotating_thumb)
             elif port == "demo":
                 gens = (self.demo_gens * 4)[:4] if len(self.demo_gens) == 1 else self.demo_gens
                 layouts = {g: self.layout(g) for g in set(gens) if g}
                 if self.demo_kind in ("grip", "pinch"):        # these sketches send sensors A and B (type 1)
                     g = next((g for g in gens if g), 4)
-                    self.src = {"grip": GripDemo, "pinch": PinchDemo}[self.demo_kind](self.q, {g: self.layout(g)})
+                    taxels = {g: self.layout(g)}
+                    self.src = (GripDemo(self.q, taxels) if self.demo_kind == "grip" else
+                                PinchDemo(self.q, taxels, rotating_thumb=self.rotating_thumb))
                 elif self.demo_kind == "sensor":              # paxini_test: sensors only, no servo frames
                     self.src = DemoSource(NoServo(self.q), layouts, gens)
                 else:                                         # finger_monitor / hand_firmware: up to 4, mixed
-                    self.src = (FakeHand if self.demo_kind == "hand" else DemoSource)(self.q, layouts, gens)
+                    self.src = (FakeHand(self.q, layouts, gens, self.rotating_thumb) if self.demo_kind == "hand" else
+                                DemoSource(self.q, layouts, gens))
             else:
                 self.src = SerialSource(port, self.q)   # reconnects by itself after an upload / unplug
         except (serial.SerialException, ImportError) as e:
@@ -897,7 +911,7 @@ class Main(QtWidgets.QMainWindow):
     def show_hand3d(self):
         if self.hand3d is None:
             try:
-                self.hand3d = Hand3DWindow(self.original)
+                self.hand3d = Hand3DWindow(self.original, self.rotating_thumb)
             except ImportError as e:
                 self.msg(f"3D view needs PyOpenGL (pip install PyOpenGL): {e}")
                 return
@@ -977,9 +991,12 @@ def main():
                     help="3D hand: MiddlePos of servos 1-8 in degrees, as in the sketch (e.g. 0,0,3,-2,0,0,0,0); "
                          "not needed with --ros (the bridge's middle_pos applies)")
     ap.add_argument("--original", action="store_true", help="3D hand: original AmazingHand (default: Enhanced)")
+    ap.add_argument("--rotating-thumb", action="store_true", help="3D hand and simulated data: the rotating thumb")
     ap.add_argument("--hand3d", action="store_true", help="open the 3D hand window at start")
     ap.add_argument("--screenshot", help=argparse.SUPPRESS)  # for testing: save a PNG after 3 s and quit
     args = ap.parse_args()
+    if args.original and args.rotating_thumb:
+        ap.error("--rotating-thumb is for the AmazingHand Enhanced, not for --original")
     pg.setConfigOptions(antialias=True)
     app = QtWidgets.QApplication(sys.argv)
     win = Main(args)

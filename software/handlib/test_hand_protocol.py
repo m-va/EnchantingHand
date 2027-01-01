@@ -84,6 +84,48 @@ def test_fake_hand_client():
         hand.close()
 
 
+def test_rotating_thumb():
+    from hand_model import HandModel
+    from rotating_thumb import RotatingThumb
+    t = RotatingThumb()
+    for rot, bend in ((0, 0), (62, 38), (110, 25), (143, 7), (150, 50)):
+        assert np.allclose(t.joint_angles(*t.servo_angles(rot, bend)), (rot, bend), atol=1e-6)
+    assert np.allclose(t.servo_angles(200, 90), t.servo_angles(150, 50))          # limited to the range
+    # the thumb meets the fingertips: index, middle, ring (pad centres within 15 mm)
+    hand = HandModel(rotating_thumb=True)
+    for finger, k, a, rot, bend in (("index", 0, 73, 62, 36), ("middle", 2, 59, 110, 25), ("ring", 4, 54, 143, 7)):
+        ang = [0.0] * 6 + list(t.servo_angles(rot, bend))
+        ang[k], ang[k + 1] = a, -a
+        p = hand.forward(ang)
+        d = np.linalg.norm(p["thumb"]["tip"] - p[finger]["tip"])
+        assert d < 15, (finger, d)
+        v = p[finger]["tip"] - p["thumb"]["tip"]
+        assert -p["thumb"]["R"][:, 2] @ v > 0 and p[finger]["R"][:, 2] @ v > 0      # each pad is on the other's side
+
+
+def test_fake_hand_rotating_thumb():
+    hand = hp.HandClient("fake", rotating_thumb=True).start()
+    try:
+        time.sleep(0.2)
+        hand.torque([True] * 8)
+        hand.move([None] * 6 + [30, 30], 400)             # the wrong way: stays at 0
+        time.sleep(0.3)
+        assert all(abs(s["pos"]) < 1 for s in hand.servos[3][6:])
+        hand.move_thumb(90, 30, 400)
+        time.sleep(0.6)
+        assert abs(hand.servos[3][6]["pos"] + 31.4) < 1 and abs(hand.servos[3][7]["pos"] + 90) < 1
+        hand.move_thumb(0, 0, 400)
+        time.sleep(0.5)
+        hand.start_grip(hp.GRIP_PINCH, 1.0)
+        time.sleep(3.0)
+        assert hand.grip["state"] == 2 and abs(hand.grip["force"] - 1.0) < 0.15
+        hand.release()
+        time.sleep(1.3)
+        assert hand.grip["state"] == 0
+    finally:
+        hand.close()
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

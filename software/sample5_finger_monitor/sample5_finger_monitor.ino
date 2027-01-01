@@ -10,6 +10,8 @@
 // Changes from the Python example: C++/FTServo instead of Python/rustypot, palm-board bus handling and
 // STS3032 / HLS3606M / SCS0009 selection (BoardServo.h), torque switched on at the start of every cycle, non-blocking timing, data streaming.
 //
+// With ROTATING_THUMB it moves the rotating thumb instead (turn to 60 deg and bend 30 deg -> open -> torque off).
+//
 // Serial commands:
 //   m      : start / stop the finger motion (starts stopped; stopping switches the torque off)
 //   c      : re-calibrate (zero) both sensors -- nothing may touch them
@@ -22,11 +24,22 @@
 // ---- servo type: STS3032 (default), HLS3606M or SCS0009 (original AmazingHand) ----
 // #define SERVO_HLS3606M
 // #define SERVO_SCS0009
+// ---- thumb: fixed thumb (default) or rotating thumb (STS3032 or HLS3606M) ----
+// #define ROTATING_THUMB
 #include "BoardServo.h"
+#if defined(ROTATING_THUMB)
+#include "RotatingThumb.h"
+#endif
 
 // ---------------------------------------------------------------- finger parameters (as in the Python example)
+#if defined(ROTATING_THUMB)
+const int ID_1 = 7;            // bend servo of the thumb (the one with the rod)
+const int ID_2 = 8;            // rotation servo of the thumb
+const float TestRotation = 60, TestBend = 30;   // degrees
+#else
 const int ID_1 = 1;            // servo IDs of the finger under test
 const int ID_2 = 2;
+#endif
 const float MiddlePos_1 = 0;   // middle position offset for ID_1 (degrees)
 const float MiddlePos_2 = 0;   // middle position offset for ID_2 (degrees)
 #if defined(SERVO_SCS0009)
@@ -34,7 +47,11 @@ const float CloseAngle = 90;   // original AmazingHand (AmazingHand_FingerTest.p
 #else
 const float CloseAngle = 80;   // AmazingHand Enhanced
 #endif
+#if defined(ROTATING_THUMB)
+const int Speed = servoSpeed(1.5);   // 1.5 rad/s
+#else
 const int Speed = 0;           // 0 = servo's maximum speed
+#endif
 const uint32_t T_CLOSE = 3000, T_OPEN = 1000, T_OFF = 3000;   // ms per phase
 
 // ---------------------------------------------------------------- Paxini sensor generation
@@ -206,8 +223,13 @@ static void enterPhase(int newPhase) {   // int, not Phase: the Arduino prototyp
   phase = p;
   tPhase = 0;
   switch (p) {
+#if defined(ROTATING_THUMB)
+    case PH_CLOSE: setTorque(true); moveTo(thumbBendServo(TestBend), thumbRotationServo(TestRotation)); break;
+    case PH_OPEN:  moveTo(0, 0); break;
+#else
     case PH_CLOSE: setTorque(true); moveTo(+CloseAngle, -CloseAngle); break;   // CloseFinger()
     case PH_OPEN:  moveTo(-30, +30); break;                    // OpenFinger()
+#endif
     case PH_OFF:
     case PH_STOP:  setTorque(false); break;
   }

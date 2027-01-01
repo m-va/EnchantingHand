@@ -9,6 +9,10 @@
 // the PC viewer (software/hand_viewer, graphs and 3D hand) while the demo runs. Poses, timings and speeds are the
 // same as in the Python examples.
 //
+// With ROTATING_THUMB the thumb poses are our own: servo 7 bends the thumb, servo 8 turns it (RotatingThumb.h). The thumb
+// closes after the fingers and opens before them, and a pose that touches the three fingertips in turn is added.
+// The timing was checked by calculation only, not on a real hand.
+//
 // The demo starts by itself about 1 s after power-on. Serial commands:
 //   m      : stop (torque off) / go on
 //   B / T  : binary stream for the viewer / back to text
@@ -20,10 +24,18 @@
 // ---- servo type: STS3032 (default), HLS3606M or SCS0009 (original AmazingHand) ----
 // #define SERVO_HLS3606M
 // #define SERVO_SCS0009
+// ---- thumb: fixed thumb (default) or rotating thumb (STS3032 or HLS3606M) ----
+// #define ROTATING_THUMB
 #include "BoardServo.h"
+#if defined(ROTATING_THUMB)
+#include "RotatingThumb.h"
+#endif
 
 // Side
 const int Side = 1;  // 1 = right hand, 2 = left hand
+#if defined(ROTATING_THUMB)
+static_assert(Side == 1, "the rotating thumb is a right-hand design");
+#endif
 
 // Speed (rad/s, as in the Python example)
 #if defined(SERVO_SCS0009)
@@ -32,6 +44,13 @@ const float MaxSpeed = 7;
 const float MaxSpeed = 10;
 #endif
 const float CloseSpeed = 3;
+
+// index angle of the pinch (Enhanced): the rotating thumb meets the index at 73 deg
+#if defined(ROTATING_THUMB)
+const float PinchIndex = 73;
+#else
+const float PinchIndex = 80;
+#endif
 
 // Pose angles of one finger: Enhanced (STS3032, HLS3606M) e1, e2 / original AmazingHand (SCS0009) o1, o2
 #if defined(SERVO_SCS0009)
@@ -79,7 +98,13 @@ void MoveFinger(int k, float Angle_1, float Angle_2, float Speed) {
 void Move_Index(float a1, float a2, float s) { MoveFinger(0, a1, a2, s); }
 void Move_Middle(float a1, float a2, float s) { MoveFinger(1, a1, a2, s); }
 void Move_Ring(float a1, float a2, float s) { MoveFinger(2, a1, a2, s); }
+#if defined(ROTATING_THUMB)
+void Move_Thumb(float, float, float) {}            // the poses of the fixed thumb are not used
+void Turn_Thumb(float rotation, float bend, float s) { MoveFinger(3, thumbBendServo(bend), thumbRotationServo(rotation), s); }
+#else
 void Move_Thumb(float a1, float a2, float s) { MoveFinger(3, a1, a2, s); }
+void Turn_Thumb(float, float, float) {}            // rotating thumb only
+#endif
 
 // ---------------------------------------------------------------- stream for the PC viewer
 // frame: 0xA5 0x5A | type u8 | len u16 LE | payload | CRC8 (same table as the Paxini sensors) over type..payload
@@ -193,14 +218,35 @@ static void wait(uint32_t ms) {
 }
 
 // ---------------------------------------------------------------- poses
+// Each pose has a Move_Thumb() for the fixed thumb and a Turn_Thumb(rotation, bend) for the rotating thumb; the one that
+// does not apply does nothing. The rotating thumb crosses in front of the fingers, so it must move in the right order:
+// Thumb_Away() before the fingers open, Thumb_Over() after they have closed. Both do nothing on the fixed thumb.
+void Thumb_Away() {
+#if defined(ROTATING_THUMB)
+  Turn_Thumb(0, 0, MaxSpeed);
+  wait(400);
+#endif
+}
+
+void Thumb_Over(float rotation, float bend, uint32_t ms) {
+#if defined(ROTATING_THUMB)
+  wait(ms);
+  Turn_Thumb(rotation, bend, MaxSpeed);
+#else
+  (void)rotation; (void)bend; (void)ms;
+#endif
+}
+
 void Middle() {
   Move_Index(0, 0, MaxSpeed);
   Move_Middle(0, 0, MaxSpeed);
   Move_Ring(0, 0, MaxSpeed);
   Move_Thumb(0, 0, MaxSpeed);
+  Turn_Thumb(0, 0, MaxSpeed);
 }
 
 void OpenHand() {
+  Thumb_Away();
   Move_Index(POSE(-30, 30, -35, 35), MaxSpeed);
   Move_Middle(POSE(-30, 30, -35, 35), MaxSpeed);
   Move_Ring(POSE(-30, 30, -35, 35), MaxSpeed);
@@ -212,9 +258,11 @@ void CloseHand() {
   Move_Middle(POSE(80, -80, 90, -90), CloseSpeed);
   Move_Ring(POSE(80, -80, 90, -90), CloseSpeed);
   Move_Thumb(POSE(70, -70, 90, -90), CloseSpeed + 1);
+  Thumb_Over(85, 24, 800);
 }
 
 void OpenHand_Progressive() {
+  Thumb_Away();
   Move_Index(POSE(-30, 30, -35, 35), MaxSpeed - 2);
   wait(200);
   Move_Middle(POSE(-30, 30, -35, 35), MaxSpeed - 2);
@@ -244,6 +292,7 @@ void ClenchHand() {
     Move_Middle(POSE(-30, 30, -35, 35), MaxSpeed);
     Move_Ring(POSE(0, 55, 0, 70), MaxSpeed);
     Move_Thumb(POSE(0, 65, -4, 90), MaxSpeed);
+    Turn_Thumb(30, 0, MaxSpeed);
   } else {
     Move_Index(POSE(-5, 50, 0, 60), MaxSpeed);
     Move_Middle(POSE(-30, 30, -35, 35), MaxSpeed);
@@ -257,6 +306,7 @@ void Index_Pointing() {
   Move_Middle(POSE(80, -80, 90, -90), MaxSpeed);
   Move_Ring(POSE(80, -80, 90, -90), MaxSpeed);
   Move_Thumb(POSE(80, -80, 90, -90), MaxSpeed);
+  Thumb_Over(100, 22, 500);
 }
 
 void Nonono() {
@@ -272,6 +322,13 @@ void Nonono() {
 }
 
 void Perfect() {
+#if defined(ROTATING_THUMB)
+  Turn_Thumb(62, 36, MaxSpeed);   // the tips of the thumb and the index almost touch
+  Move_Index(73, -73, MaxSpeed - 3);
+  Move_Middle(0, 0, MaxSpeed);
+  Move_Ring(-20, 20, MaxSpeed);
+  return;
+#endif
   if (Side == 1) {
     Move_Index(POSE(45, -45, 50, -50), ENH_OR_ORIG(MaxSpeed - 3, MaxSpeed));
     Move_Middle(0, 0, MaxSpeed);
@@ -295,6 +352,7 @@ void Victory() {
   }
   Move_Ring(POSE(80, -80, 90, -90), MaxSpeed);
   Move_Thumb(POSE(80, -80, 90, -90), MaxSpeed);
+  Thumb_Over(120, 14, 500);
 }
 
 void Scissors() {
@@ -320,19 +378,40 @@ void Scissors() {
 }
 
 void Pinched() {
-  Move_Index(POSE(80, -80, 90, -90), MaxSpeed);
+  Move_Index(ENH_OR_ORIG(PinchIndex, 90), ENH_OR_ORIG(-PinchIndex, -90), MaxSpeed);
   if (Side == 1) Move_Thumb(POSE(-10, -80, 0, -75), MaxSpeed);
   else Move_Thumb(POSE(80, 10, 75, 5), MaxSpeed);
+  Turn_Thumb(62, 36, MaxSpeed);
   Move_Middle(POSE(80, -80, 90, -90), MaxSpeed);
   Move_Ring(POSE(80, -80, 90, -90), MaxSpeed);
 }
 
+// Rotating thumb only: the thumb goes to the index, the middle and the ring fingertip in turn (the tips almost touch).
+void Touch_Fingers() {
+#if defined(ROTATING_THUMB)
+  struct { float rotation, bend, finger; } p[3] = {{62, 36, 73}, {110, 25, 59}, {143, 7, 54}};
+  const float speed = 3;
+  for (int k = 0; k < 3; k++) {
+    Turn_Thumb(p[k].rotation, 0, speed);           // turn with the thumb straight, then close both
+    wait(700);
+    MoveFinger(k, p[k].finger, -p[k].finger, speed);
+    Turn_Thumb(p[k].rotation, p[k].bend, speed);
+    wait(1000);
+    MoveFinger(k, -30, 30, speed);
+    Turn_Thumb(p[k].rotation, 0, speed);
+    wait(500);
+  }
+#endif
+}
+
 void Fuck() {
+  Thumb_Away();
   Move_Index(POSE(80, -80, 90, -90), MaxSpeed);
   Move_Middle(POSE(-30, 30, -35, 35), MaxSpeed);
   Move_Ring(POSE(80, -80, 90, -90), MaxSpeed);
   if (Side == 1) Move_Thumb(POSE(-10, -80, 0, -75), MaxSpeed);
   else Move_Thumb(POSE(80, 10, 75, 0), MaxSpeed);
+  Thumb_Over(85, 24, 500);
 }
 
 void setup() {
@@ -344,6 +423,9 @@ void setup() {
   for (auto &s : servos) s.goal = -1;
   delay(1000);
   setTorque(true);
+#if defined(ROTATING_THUMB)
+  Serial.println("# rotating thumb: servo 7 = bend, servo 8 = rotation");
+#endif
   Serial.println("# ah_demo: " SERVO_NAME " servos 1-8; commands: m = stop (torque off) / go on, B = binary, T = text");
   Middle();
   wait(3000);
@@ -366,4 +448,8 @@ void loop() {
   OpenHand();             wait(400);
   Pinched();              wait(ENH_OR_ORIG(1400, 1000));
   Fuck();                 wait(800);
+#if defined(ROTATING_THUMB)
+  OpenHand();             wait(400);
+  Touch_Fingers();        wait(300);
+#endif
 }

@@ -3,6 +3,7 @@ fingers sit in it, and the pose (position and direction) of each fingertip from 
 
     from hand_model import HandModel
     hand = HandModel()                       # AmazingHand Enhanced; HandModel(original=True) for the original hand
+                                             # HandModel(rotating_thumb=True): Enhanced with the rotating thumb
     poses = hand.forward([30, -30, 0, 0, 0, 0, 10, -40])   # servo angles 1-8 in degrees from MiddlePos
     poses["index"]["tip"], poses["index"]["R"]              # fingertip position [mm] and orientation (3 x 3)
 
@@ -25,6 +26,8 @@ Finger bases (the finger frame of finger_kinematics, origin = MCP / gimbal centr
   index, middle, ring  Finger_Frame screwed under Hand_Plate (holes F1, F2, F3)
   thumb                Finger_Frame screwed to the palm side of the Wrist_Interface front wall (3 holes in the
                        wall at y = -85 mm in CAD); it points to the palm side and slightly away from the hand.
+  rotating thumb       turns about its own axis (rotating_thumb.py): servo 7 bends it, servo 8 turns it, and its base
+                       moves with the rotation. "bases" holds the base at rotation 0 (open).
 Checked: the placed frames do not intersect Hand_Plate / Wrist_Interface. Not checked on a real hand: which servo
 of each finger is the "first" one (assumed: IDs 1, 3, 5, 7 on +x of the finger frame, as for the index).
 
@@ -36,6 +39,7 @@ import sys
 import numpy as np
 
 from finger_kinematics import Finger
+from rotating_thumb import RotatingThumb
 
 FINGERS = ("index", "middle", "ring", "thumb")
 SERVOS = {"index": (0, 1), "middle": (2, 3), "ring": (4, 5), "thumb": (6, 7)}   # servo indices (IDs 1-8)
@@ -91,18 +95,30 @@ def _thumb_base():
 
 
 class HandModel:
-    def __init__(self, original=False):
+    def __init__(self, original=False, rotating_thumb=False):
+        if original and rotating_thumb:
+            raise ValueError("the rotating thumb is for the AmazingHand Enhanced, not for the original hand")
         self.original = original
-        wrist = np.array(WRIST_CAD[original])
+        self.wrist = np.array(WRIST_CAD[original])
+        self.rotating_thumb = RotatingThumb() if rotating_thumb else None
         self.bases = {}                          # finger -> (R, p): finger frame in the wrist frame
         for f in FINGERS:
             R, p = _thumb_base() if f == "thumb" else _plate_base(PLATE_HOLES[original][f])
-            self.bases[f] = (R, p - wrist)
+            self.bases[f] = (R, p - self.wrist)
         self.fingers = {f: (Finger.original() if original else Finger()) for f in FINGERS}
+        if rotating_thumb:
+            self.fingers["thumb"] = self.rotating_thumb
+            self.bases["thumb"] = self.thumb_base(0.0)
+
+    def thumb_base(self, rotation):
+        """(R, p) of the rotating thumb's finger frame in the wrist frame at this rotation [deg]."""
+        R, p = self.rotating_thumb.base(rotation)
+        return R, p - self.wrist
 
     def forward(self, angles, fingers=FINGERS):
         """angles: 8 servo angles in degrees from MiddlePos (None / nan for a servo without data).
-        Returns {finger: dict(tip, R, mcp_point, pip_point (wrist frame, mm), mcp, pip, abd (deg), at_stop)}
+        Returns {finger: dict(tip, R, mcp_point, pip_point (wrist frame, mm), base_R, mcp, pip, abd (deg), at_stop)};
+        the rotating thumb also has "rotation" (deg).
         for the fingers whose two servos have angles."""
         out = {}
         for f in fingers:
@@ -113,16 +129,20 @@ class HandModel:
             r = self.fingers[f].forward(a1, a2)
             if not r.get("ok"):
                 continue
-            Rb, pb = self.bases[f]
+            Rb, pb = self.thumb_base(r["rotation"]) if "rotation" in r else self.bases[f]
             Rd = rot_z(math.radians(r["abd"])) @ rot_x(-math.radians(r["mcp"] + r["pip"]))   # distal segment
             out[f] = dict(tip=Rb @ r["tip"] + pb, R=Rb @ Rd, mcp_point=pb.copy(), pip_point=Rb @ r["pip_point"] + pb,
-                          mcp=r["mcp"], pip=r["pip"], abd=r["abd"], at_stop=r["at_stop"])
+                          base_R=Rb, mcp=r["mcp"], pip=r["pip"], abd=r["abd"], at_stop=r["at_stop"])
+            if "rotation" in r:
+                out[f]["rotation"] = r["rotation"]
         return out
 
 
 if __name__ == "__main__":
-    a = [float(x) for x in sys.argv[1:9]] if len(sys.argv) >= 9 else [0.0] * 8
-    hand = HandModel()
+    rotating = "--rotating-thumb" in sys.argv
+    argv = [x for x in sys.argv[1:] if x != "--rotating-thumb"]
+    a = [float(x) for x in argv[:8]] if len(argv) >= 8 else [0.0] * 8
+    hand = HandModel(rotating_thumb=rotating)
     print("wrist frame [mm]: x across the palm (index -> ring), y towards the fingertips, z back of the hand")
     for f, (R, p) in hand.bases.items():
         print(f"{f:6s} MCP at {p.round(1)}  finger points along {R[:, 1].round(3)}")

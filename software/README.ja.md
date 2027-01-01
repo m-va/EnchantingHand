@@ -18,10 +18,12 @@
 | [サンプル9](#サンプル9人差し指と親指でつまむhls3606m) | [`sample9_pinch_control/`](sample9_pinch_control/) | 2本の指でつまみ、力を一定に保つ | HLS3606M のみ | ○ |
 | [サンプル10](#サンプル10ros-2-から手を動かす) | [`sample10_ros2/`](sample10_ros2/) | ROS 2 から手を動かす | 全種類（把持は HLS3606M） | ○ |
 
+親指が付け根から回る[親指回転版](../mechanical/ROTATING_THUMB.ja.md)の手では、先に[親指回転版で使う](#親指回転版で使う)を読んでください。
+
 「全種類」は SCS0009、STS3032、HLS3606M です。[ビューア](#ビューアの詳細)（`hand_viewer/`）は、全部のサンプルで共通に使います。
 
 **実機で確認したもの：** サンプル1・2（基板 v0.7、GEN4 のセンサ1個）と、サンプル3・4（基板 v0.5、サーボは SCS0009。サンプル4 は `ah_demo` とビューアの 3D 表示）です。
-ほかのサンプルと、STS3032・HLS3606M は、コンパイルや模擬データでの確認までです。
+ほかのサンプルと、STS3032・HLS3606M、親指回転版は、コンパイルや計算、模擬データでの確認までです。
 
 ## 開発環境の準備
 
@@ -63,6 +65,38 @@
 | SCS0009（オリジナルの AmazingHand） | `// #define SERVO_SCS0009` の先頭の `//` を消す |
 | STS3032（AmazingHand Enhanced） | そのまま |
 | HLS3606M | `// #define SERVO_HLS3606M` の先頭の `//` を消す |
+
+### 親指回転版で使う
+
+サンプルは、そのままでは親指固定版の動きをします。[親指回転版](../mechanical/ROTATING_THUMB.ja.md)（STS3032 か HLS3606M の右手）では、サンプル3〜7・9 のスケッチの先頭で、次の行の `//` を消してから書き込みます。サーボの種類も、いつも通りに選びます。
+
+```cpp
+// #define ROTATING_THUMB
+```
+
+| サーボ | 役割 | 範囲 |
+|---|---|---|
+| ID 7（ロッドのある側） | 親指を曲げる | 0〜50° |
+| ID 8（軸が手首の部品に固定された側） | 親指を付け根から回す | 0°（開く）〜150° |
+
+最初に動かすとき：
+
+1. 親指のサーボの ID を、上の表に合わせます。
+2. サンプル3 に `#define ROTATING_THUMB` を設定して書き込みます。親指だけが、ゆっくり 60° 回って 30° 曲がり、元に戻ります。手のひらの側に回り、内側に曲がれば正しい向きです。
+3. 逆に動くときは、すぐに USB-C を抜きます。`RotatingThumb.h` の `THUMB_ROTATION_SIGN`（回転）か `THUMB_BEND_SIGN`（曲げ）を `+1` にします。このファイルは各サンプルのフォルダにあるので、使うサンプルの全部で変えます。PC のプログラムも使うときは、`handlib/rotating_thumb.py` の `ROTATION_SIGN`、`BEND_SIGN` も同じ値にします。
+4. 親指を開いてまっすぐにした姿勢（回転 0°、曲げ 0°）がずれていれば、`MiddlePos`（サンプル3 では `MiddlePos_1` が ID 7、`MiddlePos_2` が ID 8）で合わせます。
+
+PC のプログラムでは、次のように指定します。
+
+| プログラム | 指定 |
+|---|---|
+| ビューア（3D の手、模擬データ） | `--rotating-thumb` |
+| サンプル7 の `hand_simple.py` | `--rotating-thumb` |
+| サンプル10 の `hand.yaml` | `rotating_thumb: true` |
+
+サンプル4 の B（AmazingHand の Python サンプル）は親指固定版の動きなので、親指回転版では使わないでください。サンプル8 は、親指以外の指で使います。
+
+> 向き、範囲、ほかの指に当たらないことは、CAD からの計算で決めました。実物ではまだ確認していません。
 
 ## サンプル1：触覚センサを読む（文字）
 
@@ -196,7 +230,7 @@ Paxini の製品付属データの「Coordinates of Taxels」フォルダにあ�
 1. 2個のサーボを、J3〜J10 のどれかに挿します（どれに挿しても同じです）。
 2. [`sample3_ah_finger_test/sample3_ah_finger_test.ino`](sample3_ah_finger_test/sample3_ah_finger_test.ino) を開き、先頭を設定します。
    - [サーボの種類](#サーボの種類の選び方)
-   - `ID_1`、`ID_2`：動かす指の ID（人差し指なら 1 と 2）
+   - `ID_1`、`ID_2`：動かす指の ID（人差し指なら 1 と 2）。[親指回転版](#親指回転版で使う)の設定にすると、親指（7 と 8）になります
    - `MiddlePos_1`、`MiddlePos_2`：中央からのずれ [度]。最初は 0
 3. 指の周りに物がないことを確かめて、書き込みます。**約1秒後に動き始めます。** 次からは、電源を入れるだけで動きます。
 4. シリアルモニタに、2個のサーボの角度が出ます。`no reply` と出るときは、ID と挿し込みを確かめてください。
@@ -225,6 +259,7 @@ Paxini の製品付属データの「Coordinates of Taxels」フォルダにあ�
    - [サーボの種類](#サーボの種類の選び方)。SCS0009 を選ぶと、ポーズと速度もオリジナルの AmazingHand のものに変わります
    - `Side`：1 = 右手、2 = 左手
    - `MiddlePos[8]`：サーボ 1〜8 の中央からのずれ [度]
+   - [親指回転版](#親指回転版で使う)では `#define ROTATING_THUMB`。最後に、親指の先を人差し指、中指、薬指に順に合わせる動きが加わります
 2. 手の周りに物がないことを確かめて、書き込みます。**約1秒後に動き始めます。** 次からは、電源を入れるだけで動きます。
 
 **止め方：** ビューアの **Finger start/stop** を押すか、シリアルモニタで `m` を送ると、脱力して止まります。もう一度で続きから動きます。
@@ -338,6 +373,7 @@ Teensy から届いたデータの種類を見て、必要な欄とボタンだ�
 | `--taxels "ファイル"` | 測定点の位置の表を指定する。GEN4 と GEN3 を混ぜるときは2回書く |
 | `--hand3d` | 3D の手のウィンドウを最初から開く |
 | `--original` | 3D の手を、オリジナルの AmazingHand（SCS0009）の寸法で計算する |
+| `--rotating-thumb` | 3D の手と模擬データを[親指回転版](#親指回転版で使う)にする |
 | `--middle-pos 0,0,3,-2,0,0,0,0` | 3D の手に使う、サーボ 1〜8 の `MiddlePos`。スケッチと同じ値にする |
 | `--ros` | ROS 2 から受け取る（[サンプル10](#サンプル10ros-2-から手を動かす)） |
 
@@ -391,7 +427,9 @@ GEN3 の表は `PX6AX-GEN3-DP-S2015-Elite.xlsx` という名前を探します�
 > SCS0009 の手で表示を確認しましたが、指先の位置の正確さは測っていません。親指は、2個のサーボの並びを人差し指と同じと仮定しています。
 > 違っていると、図の親指の左右の向きが逆になります。
 
-自分のプログラムでも、`handlib/hand_model.py` の `HandModel().forward(サーボ8個の角度)` で同じ計算ができます。
+親指回転版（`--rotating-thumb`）では、親指の付け根が回転と一緒に動きます。薄い線が回転の軸で、数値の `rot` が回転の角度です。
+
+自分のプログラムでも、`handlib/hand_model.py` の `HandModel().forward(サーボ8個の角度)` で同じ計算ができます（親指回転版は `HandModel(rotating_thumb=True)`）。
 
 ### CSV の中身
 
@@ -429,6 +467,7 @@ GEN3 の表は `PX6AX-GEN3-DP-S2015-Elite.xlsx` という名前を探します�
 4. `t` を送ると、その姿勢で固定します。もう一度で脱力します。
 
 位置は指の付け根（MCP）が原点で、y がまっすぐな指の向き、z が手の甲の側、x が1個目のサーボの側です。
+[親指回転版](#親指回転版で使う)の設定では、回転、曲げ、PIP の角度と、親指と一緒に回る座標系での指先の位置が出ます。手首から見た位置は、PC の `HandModel(rotating_thumb=True)` で計算できます。
 
 自分のプログラムでも同じ計算ができます。
 
@@ -478,6 +517,7 @@ PC の Python プログラムから手全体を動かし、センサとサーボ
    ```powershell
    python hand_simple.py
    ```
+   [親指回転版](#親指回転版で使う)では、手順 3 と 4 のどちらにも `--rotating-thumb` を付けます。
 
 手を開く → 人差し指と中指を 30° 曲げる → 開く → 人差し指と親指で 1 N、2 N でつまむ → 放す → 脱力、の順に動き、サーボの角度と指先の力を表示します。
 SCS0009 と STS3032 では、つまむ動作だけ断られ、ほかは動きます。**止め方：** Ctrl+C を押すと、脱力して終わります。
@@ -494,6 +534,12 @@ hand.move([30, -30, None, None, None, None, None, None], speed_dps=200)   # サ�
 hand.servos, hand.sensors, hand.grip        # 最新の値
 hand.start_grip(GRIP_PINCH, 1.0)            # 1 N でつまむ（HLS3606M のみ）
 hand.release(); hand.close()
+```
+
+[親指回転版](#親指回転版で使う)では、親指を回転と曲げの角度で動かせます。
+
+```python
+hand.move_thumb(rotation=62, bend=30, speed_dps=120)        # 回転 0〜150°、曲げ 0〜50°
 ```
 
 `HandClient` とビューアは、同じポートを同時には使えません。書き込んだ `hand_firmware` は、ビューアだけをつないで値を見たり、**Grip** を押したりすることもできます。
@@ -550,6 +596,7 @@ hand.release(); hand.close()
 
 2本の指が同時に閉じ、どちらかが物に触れると、親指はその位置で止まり、人差し指が力を調節します。把持力は、2つのセンサの力の平均です。
 2本の指先がうまく向かい合わないときは、`IDX_PINCH` と `THB_PINCH_R`（左手は `THB_PINCH_L`）の角度を調整します。
+[親指回転版](#親指回転版で使う)では、`THB_PINCH_R` の `thumbBendServo(38)` が曲げ、`thumbRotationServo(62)` が回転の角度です。
 
 手がなくても、`--demo pinch` で画面を試せます。
 
@@ -592,7 +639,7 @@ Teensy（サンプル7 の hand_firmware）-- USB --> hand_bridge ノード -- �
    source install/setup.bash
    ```
 5. `MiddlePos` を変えたときは、[`sample10_ros2/enchanting_hand/config/hand.yaml`](sample10_ros2/enchanting_hand/config/hand.yaml) の `middle_pos` を同じ値にします。
-   オリジナルの AmazingHand（SCS0009）では `original_hand: true` にします。
+   オリジナルの AmazingHand（SCS0009）では `original_hand: true`、[親指回転版](#親指回転版で使う)では `rotating_thumb: true` にします。
 
 ### 起動
 
@@ -640,8 +687,8 @@ cd ~/eh_ws/src/EnchantingHand
 | `/hand/<sensor>/taxels` | `enchanting_hand_msgs/Taxels` | 各測定点の生の値 |
 | `/hand/grip_state` | `enchanting_hand_msgs/GripState` | 把持の状態、目標、把持力、電流、ゲイン |
 | `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | 入力電圧、PD、センサの通信エラーの数 |
-| `/tf`、`/tf_static` | | 手首 `hand_wrist` から見た `<指>_tip`（指先）、`<指>_pip`、`<指>_base`（付け根）。座標系は [3D の手](#3d-の手) と同じ |
-| `/hand/joint_commands`（受け取る） | `trajectory_msgs/JointTrajectory` | 目標の角度 [rad] と速度 [rad/s]。最後の点だけを使う |
+| `/tf`、`/tf_static` | | 手首 `hand_wrist` から見た `<指>_tip`（指先）、`<指>_pip`、`<指>_base`（付け根）。座標系は [3D の手](#3d-の手) と同じ。親指回転版の `thumb_base` は親指と一緒に動く |
+| `/hand/joint_commands`（受け取る） | `trajectory_msgs/JointTrajectory` | 目標の角度 [rad] と速度 [rad/s]。最後の点だけを使う。親指回転版では `thumb_1` が曲げ、`thumb_2` が回転のサーボ |
 | `/hand/torque`（サービス） | `std_srvs/SetBool` | サーボ8個のトルクのオン・オフ |
 | `/hand/grip`（サービス） | `enchanting_hand_msgs/Grip` | 把持の開始。モード（0 指1本、1 つまむ）、目標 [N]、Kp、Ki（0 = 変えない）。把持中は目標とゲインの変更 |
 | `/hand/release`、`/hand/recalibrate`（サービス） | `std_srvs/Trigger` | 解放、センサのゼロ点合わせ（把持していないときだけ） |

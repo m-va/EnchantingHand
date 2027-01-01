@@ -14,9 +14,11 @@ Publishes
   /tf                         <finger>_tip (position and orientation) and <finger>_pip of index, middle, ring, thumb
                               in the wrist frame (wrist_frame), from the servo angles (handlib/hand_model.py)
   /tf_static                  <finger>_base (MCP, finger frame of finger_kinematics) in the wrist frame
+                              (the rotating thumb's base moves with the thumb: thumb_base is in /tf then)
 Subscribes
   /hand/joint_commands        trajectory_msgs/JointTrajectory  last point: positions [rad from MiddlePos],
-                              velocities [rad/s] (optional; default_speed otherwise)
+                              velocities [rad/s] (optional; default_speed otherwise). Servo angles; rotating
+                              thumb: thumb_1 = bend servo, thumb_2 = rotation servo (handlib/rotating_thumb.py)
 Services
   /hand/grip                  enchanting_hand_msgs/Grip   start a grip / change target and gains (HLS3606M)
   /hand/release               std_srvs/Trigger
@@ -26,7 +28,8 @@ Parameters
   port ("" = find the Teensy, "fake" = simulated hand), middle_pos (8 x deg, the same as the sketch's
   MiddlePos), joint_names, sensor_names (4 names for sensors A-D: topic and frame names),
   default_speed [rad/s], publish_taxels, wrist_frame (name of the wrist frame, default hand_wrist),
-  original_hand (false = AmazingHand Enhanced, true = original AmazingHand: finger placement)
+  original_hand (false = AmazingHand Enhanced, true = original AmazingHand: finger placement),
+  rotating_thumb (true = ROTATING_THUMB in hand_firmware: thumb position in /tf, and the simulated hand)
 
 SPDX-License-Identifier: MIT
 """
@@ -86,8 +89,10 @@ class HandBridge(Node):
         self.declare_parameter("publish_taxels", True)
         self.declare_parameter("wrist_frame", "hand_wrist")
         self.declare_parameter("original_hand", False)
+        self.declare_parameter("rotating_thumb", False)
         self.wrist_frame = self.get_parameter("wrist_frame").value
-        self.model = HandModel(original=bool(self.get_parameter("original_hand").value))
+        rotating = bool(self.get_parameter("rotating_thumb").value)
+        self.model = HandModel(original=bool(self.get_parameter("original_hand").value), rotating_thumb=rotating)
         self.middle = list(self.get_parameter("middle_pos").value)
         self.names = list(self.get_parameter("joint_names").value)
         self.default_speed = float(self.get_parameter("default_speed").value)
@@ -107,7 +112,8 @@ class HandBridge(Node):
         self.tf = TransformBroadcaster(self)
         self.tf_static = StaticTransformBroadcaster(self)
         now = self.stamp()
-        self.tf_static.sendTransform([self.transform(now, f"{f}_base", p, R) for f, (R, p) in self.model.bases.items()])
+        self.tf_static.sendTransform([self.transform(now, f"{f}_base", p, R) for f, (R, p) in self.model.bases.items()
+                                      if not (rotating and f == "thumb")])
 
         self.create_subscription(JointTrajectory, "/hand/joint_commands", self.on_joint_commands, 10)
         self.create_service(Grip, "/hand/grip", self.on_grip)
@@ -116,7 +122,7 @@ class HandBridge(Node):
         self.create_service(SetBool, "/hand/torque", self.on_torque)
 
         port = self.get_parameter("port").value or None
-        self.hand = HandClient(port, on_update=self.on_update).start()
+        self.hand = HandClient(port, on_update=self.on_update, rotating_thumb=rotating).start()
         self.get_logger().info(f"hand_bridge: {'simulated hand' if port == 'fake' else port or 'auto-detect Teensy'}")
 
     # ---------------------------------------------------------------- Teensy -> ROS
@@ -158,6 +164,8 @@ class HandBridge(Node):
         for f, r in self.model.forward(ang).items():
             tfs.append(self.transform(m.header.stamp, f"{f}_tip", r["tip"], r["R"]))
             tfs.append(self.transform(m.header.stamp, f"{f}_pip", r["pip_point"], None))
+            if "rotation" in r:                   # rotating thumb: its base moves
+                tfs.append(self.transform(m.header.stamp, f"{f}_base", r["mcp_point"], r["base_R"]))
         if tfs:
             self.tf.sendTransform(tfs)
 

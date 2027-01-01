@@ -9,3 +9,4 @@ hand_bridge:
     publish_taxels: true
     wrist_frame: hand_wrist  # TF: <finger>_base, _pip, _tip of index, middle, ring, thumb in this frame
     original_hand: false     # finger placement: false = AmazingHand Enhanced, true = original AmazingHand
+    rotating_thumb: false    # true = rotating thumb (ROTATING_THUMB in hand_firmware)

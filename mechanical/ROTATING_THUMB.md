@@ -177,7 +177,7 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 - Routing of the servo and sensor cables
 - Clearance between `Top_Shell` and the servos
 
-In the [software](../software/README.md), the hand model and the thumb motion of the examples are for the fixed thumb. They do not support the rotating thumb yet.
+The [software](../software/README.md) examples work with the rotating thumb after changing one setting ([how to](../software/README.md#using-the-rotating-thumb)).
 
 ## License
 

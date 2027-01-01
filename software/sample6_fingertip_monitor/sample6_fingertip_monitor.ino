@@ -6,6 +6,8 @@
 //   a1 a2 (servo angles from MiddlePos, deg) | MCP PIP abd (deg) | tip x y z (mm, finger frame) | time of one solve
 // Finger frame: origin = gimbal centre, y along the straight finger, z towards the back of the hand,
 // x towards the first servo. "stop" = the finger is on its hyperextension stop.
+// With ROTATING_THUMB (servos 7 and 8) the line is: a1 a2 | rotation bend PIP (deg) | tip x y z (mm, in the thumb's own
+// frame, which turns with the thumb).
 // Commands: t = torque on / off (on holds the current position).
 //
 // SPDX-License-Identifier: MIT
@@ -13,11 +15,21 @@
 // ---- servo type: STS3032 (default), HLS3606M or SCS0009 (original AmazingHand) ----
 // #define SERVO_HLS3606M
 // #define SERVO_SCS0009
+// ---- thumb: fixed thumb (default) or rotating thumb (STS3032 or HLS3606M) ----
+// #define ROTATING_THUMB
 #include "BoardServo.h"
+#if defined(ROTATING_THUMB)
+#include "RotatingThumb.h"
+#endif
 #include "FingerKinematics.h"
 
+#if defined(ROTATING_THUMB)
+const int ID_1 = 7;            // bend servo of the thumb (the one with the rod)
+const int ID_2 = 8;            // rotation servo of the thumb
+#else
 const int ID_1 = 1;            // servo IDs of the finger (ID_1 turns up when closing)
 const int ID_2 = 2;
+#endif
 const float MiddlePos_1 = 0;   // middle position offsets (degrees), as in ah_finger_test
 const float MiddlePos_2 = 0;
 
@@ -72,6 +84,14 @@ void loop() {
     Serial.println("servo: no reply");
     return;
   }
+#if defined(ROTATING_THUMB)
+  float tip[3], pipPt[3], pip;
+  uint32_t t0 = micros();
+  thumbForward(a1, tip, pipPt, pip);
+  uint32_t dt = micros() - t0;
+  Serial.printf("%6.1f %6.1f | rotation %6.1f bend %6.1f PIP %6.1f | tip %6.1f %6.1f %6.1f mm | %lu us\n",
+                a1, a2, thumbRotation(a2), thumbBend(a1), pip, tip[0], tip[1], tip[2], dt);
+#else
   FingerPose p;
   uint32_t t0 = micros();
   bool ok = fk.forward(a1, a2, p);
@@ -82,4 +102,5 @@ void loop() {
   }
   Serial.printf("%6.1f %6.1f | MCP %6.1f PIP %6.1f abd %6.1f | tip %6.1f %6.1f %6.1f mm | %lu us%s\n",
                 a1, a2, p.mcp, p.pip, p.abd, p.tip[0], p.tip[1], p.tip[2], dt, p.atStop ? "  stop" : "");
+#endif
 }

@@ -12,6 +12,9 @@
 // Safety stops: sensor or servo data lost, grip force > F_ABORT_N, index closed past FLEX_LIMIT_DEG,
 // GRIP_TIMEOUT_MS. Without contact, the approach ends at the pinch pose and the fingers open again.
 //
+// With ROTATING_THUMB the thumb turns to 62 deg and bends towards the index (servo 7 = bend, servo 8 = rotation).
+// Only one servo bends it, so it holds with about half the force of the fixed thumb.
+//
 // Works with software/hand_viewer (Grip / Release, target and gains, graphs, fingertip positions, CSV) or the
 // Serial Monitor. Fingertip positions: FingerKinematics.h, each in its own finger frame (see that file).
 // Needs the FTServo library and BoardServo.h. Compiled only; not tested on hardware.
@@ -20,14 +23,22 @@
 // SPDX-License-Identifier: MIT
 
 #define SERVO_HLS3606M            // current mode exists on the HLS3606M only
+// ---- thumb: fixed thumb (default) or rotating thumb (STS3032 or HLS3606M) ----
+// #define ROTATING_THUMB
 #include <SPI.h>
 #include "BoardServo.h"
+#if defined(ROTATING_THUMB)
+#include "RotatingThumb.h"
+#endif
 #include "FingerKinematics.h"   // fingertip positions for the viewer (finger frame of each finger)
 
 // ---------------------------------------------------------------- hand
 const int Side = 1;                // 1 = right hand, 2 = left hand (thumb pinch pose)
+#if defined(ROTATING_THUMB)
+static_assert(Side == 1, "the rotating thumb is a right-hand design");
+#endif
 const int IDX_1 = 1, IDX_2 = 2;    // index servos (IDX_1 turns up when closing, IDX_2 down)
-const int THB_1 = 7, THB_2 = 8;    // thumb servos
+const int THB_1 = 7, THB_2 = 8;    // thumb servos (rotating thumb: THB_1 bend, THB_2 rotation)
 // middle position offsets (degrees), as in ah_demo's MiddlePos
 const float IDX_MID_1 = 0, IDX_MID_2 = 0, THB_MID_1 = 0, THB_MID_2 = 0;
 const int SENSOR_INDEX = 0;        // fingertip sensors: 0 = A (J1), 1 = B (J2)
@@ -35,8 +46,14 @@ const int SENSOR_THUMB = 1;
 
 // poses: angles of the two servos (degrees from the middle position), as in ah_demo (OpenHand / Pinched)
 const float IDX_OPEN[2] = {-30, 30}, IDX_PINCH[2] = {80, -80};
+#if defined(ROTATING_THUMB)
+// rotating thumb: {bend servo, rotation servo}; open = 0 / 0, pinch = turned 62 deg towards the index and bent 38 deg
+const float THB_OPEN[2] = {0, 0};
+const float THB_PINCH_R[2] = {thumbBendServo(38), thumbRotationServo(62)}, THB_PINCH_L[2] = {0, 0};
+#else
 const float THB_OPEN[2] = {-30, 30};
 const float THB_PINCH_R[2] = {-10, -80}, THB_PINCH_L[2] = {80, 10};
+#endif
 
 // ---------------------------------------------------------------- grip control (tune these)
 float targetN = 1.0f;              // target grip force [N] (viewer / "F<N>")
@@ -245,7 +262,12 @@ static bool fkOk[2] = {false, false};
 
 static void updateKinematics() {
   fkOk[0] = servos[0].ok && servos[1].ok && fkIndex.forward(relDeg(0), relDeg(1), poseIndex);
+#if defined(ROTATING_THUMB)
+  fkOk[1] = servos[2].ok && servos[3].ok;      // in the thumb's own frame, which turns with the thumb
+  if (fkOk[1]) thumbForward(relDeg(2), poseThumb.tip, poseThumb.pipPt, poseThumb.pip);
+#else
   fkOk[1] = servos[2].ok && servos[3].ok && fkThumb.forward(relDeg(2), relDeg(3), poseThumb);
+#endif
 }
 
 static const float *thumbPinch() { return Side == 1 ? THB_PINCH_R : THB_PINCH_L; }

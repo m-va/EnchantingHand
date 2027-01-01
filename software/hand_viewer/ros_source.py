@@ -25,6 +25,7 @@ from enchanting_hand_msgs.srv import Grip
 
 from hand_protocol import STEPS_DEG, CURRENT_MA, GRIP_PINCH, NAMES, GEN_TAXELS, encode_data
 from finger_kinematics import Finger
+from rotating_thumb import RotatingThumb
 
 FINGERS = ("index", "thumb")                        # fingertip / PIP positions for the side view
 SENSORS = ("index", "thumb", "middle", "ring")      # sensors A-D, the bridge's default sensor_names
@@ -33,7 +34,7 @@ SENSORS = ("index", "thumb", "middle", "ring")      # sensors A-D, the bridge's 
 class RosSource(threading.Thread):
     """Same interface as the viewer's other sources: start(), send(bytes), close(), .port, .parser.bad."""
 
-    def __init__(self, q):
+    def __init__(self, q, rotating_thumb=False):
         super().__init__(daemon=True)
         self.q = q
         self.port = "ROS 2"
@@ -42,6 +43,8 @@ class RosSource(threading.Thread):
         self.wrench = [None] * len(SENSORS)          # latest (Fx, Fy, Fz) per sensor
         self.taxels = [None] * len(SENSORS)
         self.kin = {f: Finger() for f in FINGERS}   # each in its own finger frame, as the firmware sends them
+        if rotating_thumb:
+            self.kin["thumb"] = RotatingThumb()
         self.joints = {}                            # joint name -> angle [deg from MiddlePos]
         self.target, self.kp, self.ki, self.state, self.mode = 1.0, 0.0, 0.0, 0, GRIP_PINCH
         if not rclpy.ok():

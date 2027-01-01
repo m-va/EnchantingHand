@@ -18,10 +18,12 @@ Examples for the Teensy 4.0 on the palm board and for the PC. Try them from the 
 | [Example 9](#example-9-pinch-with-the-index-finger-and-thumb-hls3606m) | [`sample9_pinch_control/`](sample9_pinch_control/) | Pinch with two fingers at a constant force | HLS3606M only | yes |
 | [Example 10](#example-10-move-the-hand-from-ros-2) | [`sample10_ros2/`](sample10_ros2/) | Move the hand from ROS 2 | all types (gripping: HLS3606M) | yes |
 
+For a hand with the [rotating thumb](../mechanical/ROTATING_THUMB.md), read [Using the rotating thumb](#using-the-rotating-thumb) first.
+
 "All types" means SCS0009, STS3032 and HLS3606M. The [viewer](#viewer-in-detail) (`hand_viewer/`) is shared by all examples.
 
 **Tested on real hardware:** examples 1 and 2 on board v0.7 with one GEN4 sensor, and examples 3 and 4 on board v0.5 with SCS0009 servos (example 4: `ah_demo` and the 3D view in the viewer).
-The other examples, and the STS3032 and HLS3606M, have only been checked by compiling or with simulated data.
+The other examples, the STS3032 and HLS3606M, and the rotating thumb have only been checked by compiling, by calculation or with simulated data.
 
 ## Setting up
 
@@ -63,6 +65,38 @@ Examples with servos choose the servo at the top of the sketch (examples 8 and 9
 | SCS0009 (original AmazingHand) | Remove the `//` in front of `// #define SERVO_SCS0009` |
 | STS3032 (AmazingHand Enhanced) | Leave it as it is |
 | HLS3606M | Remove the `//` in front of `// #define SERVO_HLS3606M` |
+
+### Using the rotating thumb
+
+As they are, the examples move the fixed thumb. For the [rotating thumb](../mechanical/ROTATING_THUMB.md) (right hand with STS3032 or HLS3606M), remove the `//` in front of this line at the top of the sketch of examples 3–7 and 9 before uploading. Choose the servo type as usual.
+
+```cpp
+// #define ROTATING_THUMB
+```
+
+| Servo | What it does | Range |
+|---|---|---|
+| ID 7 (the side with the rod) | Bends the thumb | 0–50° |
+| ID 8 (the side whose shaft is fixed to the wrist part) | Turns the thumb at its base | 0° (open) to 150° |
+
+The first time:
+
+1. Set the IDs of the thumb servos as in the table.
+2. Set `#define ROTATING_THUMB` in example 3 and upload it. Only the thumb moves: it slowly turns 60°, bends 30° and goes back. It should turn towards the palm and bend inwards.
+3. If it moves the other way, unplug USB-C at once. Set `THUMB_ROTATION_SIGN` (rotation) or `THUMB_BEND_SIGN` (bend) in `RotatingThumb.h` to `+1`. Each example folder has its own copy of this file, so change it in every example you use. If you also use the PC programs, set `ROTATION_SIGN` and `BEND_SIGN` in `handlib/rotating_thumb.py` to the same values.
+4. If the thumb is not fully open and straight at rotation 0°, bend 0°, correct it with `MiddlePos` (in example 3, `MiddlePos_1` is ID 7 and `MiddlePos_2` is ID 8).
+
+The PC programs need this setting:
+
+| Program | Setting |
+|---|---|
+| Viewer (3D hand, simulated data) | `--rotating-thumb` |
+| `hand_simple.py` of example 7 | `--rotating-thumb` |
+| `hand.yaml` of example 10 | `rotating_thumb: true` |
+
+Do not use part B of example 4 (the AmazingHand Python examples) with the rotating thumb: their motions are for the fixed thumb. Use example 8 with a finger other than the thumb.
+
+> The directions, the ranges and the clearance to the other fingers come from calculations with the CAD. They have not been checked on a real hand yet.
 
 ## Example 1: tactile sensors as text
 
@@ -196,7 +230,7 @@ If no servo is found, see the check of the power and the servo bus and the hints
 1. Plug the two servos into any of J3–J10 (they are all the same).
 2. Open [`sample3_ah_finger_test/sample3_ah_finger_test.ino`](sample3_ah_finger_test/sample3_ah_finger_test.ino) and set at the top:
    - the [servo type](#choosing-the-servo-type)
-   - `ID_1`, `ID_2`: the IDs of the finger (1 and 2 for the index)
+   - `ID_1`, `ID_2`: the IDs of the finger (1 and 2 for the index). With the [rotating thumb](#using-the-rotating-thumb) setting it is the thumb (7 and 8)
    - `MiddlePos_1`, `MiddlePos_2`: offsets from the centre [degrees]. Start with 0
 3. Check that nothing is near the finger, then upload. **It starts moving after about 1 second**, and from then on at every power-on.
 4. The Serial Monitor shows the angles of the two servos. If it says `no reply`, check the IDs and the plugs.
@@ -225,6 +259,7 @@ It cycles through open, close, spread, pointing, victory, scissors, pinch and mo
    - the [servo type](#choosing-the-servo-type). With SCS0009, the poses and speeds are also those of the original AmazingHand
    - `Side`: 1 = right hand, 2 = left hand
    - `MiddlePos[8]`: offsets of servos 1–8 from the centre [degrees]
+   - `#define ROTATING_THUMB` for the [rotating thumb](#using-the-rotating-thumb). At the end, the thumb then also touches the index, middle and ring fingertips in turn
 2. Check that nothing is near the hand, then upload. **It starts moving after about 1 second**, and from then on at every power-on.
 
 **To stop:** press **Finger start/stop** in the viewer or send `m` in the Serial Monitor: the hand goes limp and stops. Do it again to go on.
@@ -338,6 +373,7 @@ It looks at the data the Teensy sends and shows only the panels and buttons that
 | `--taxels "file"` | Taxel coordinate table. Give it twice when mixing GEN4 and GEN3 |
 | `--hand3d` | Open the 3D hand window at the start |
 | `--original` | Compute the 3D hand with the dimensions of the original AmazingHand (SCS0009) |
+| `--rotating-thumb` | 3D hand and simulated data with the [rotating thumb](#using-the-rotating-thumb) |
 | `--middle-pos 0,0,3,-2,0,0,0,0` | `MiddlePos` of servos 1–8 for the 3D hand; same values as in the sketch |
 | `--ros` | Receive from ROS 2 ([example 10](#example-10-move-the-hand-from-ros-2)) |
 
@@ -391,7 +427,9 @@ The finger bases come from the screw holes in the hand's CAD (Enhanced):
 > The view has been tried on a real hand with SCS0009 servos, but the accuracy of the fingertip positions has not been measured. The two thumb servos are assumed to be arranged as in the index finger.
 > If they are not, the thumb's sideways direction is mirrored in the view.
 
-`HandModel().forward(8 servo angles)` in `handlib/hand_model.py` does the same computation for your own program.
+With the rotating thumb (`--rotating-thumb`), the base of the thumb moves with the rotation. The faint line is the rotation axis, and `rot` in the numbers is the rotation angle.
+
+`HandModel().forward(8 servo angles)` in `handlib/hand_model.py` does the same computation for your own program (`HandModel(rotating_thumb=True)` for the rotating thumb).
 
 ### CSV contents
 
@@ -429,6 +467,7 @@ The finger bases come from the screw holes in the hand's CAD (Enhanced):
 4. Send `t` to hold the present pose, and again to let go.
 
 The origin is the base of the finger (MCP); y points along the straight finger, z towards the back of the hand, and x towards the first servo.
+With the [rotating thumb](#using-the-rotating-thumb) setting it prints the rotation, bend and PIP angles, and the fingertip position in a frame that turns with the thumb. `HandModel(rotating_thumb=True)` on the PC gives the position seen from the wrist.
 
 You can use the same computation in your own programs:
 
@@ -478,6 +517,7 @@ The difference from examples 4 and 5 is **where the program that decides the mot
    ```powershell
    python hand_simple.py
    ```
+   With the [rotating thumb](#using-the-rotating-thumb), add `--rotating-thumb` in both steps 3 and 4.
 
 It opens the hand → bends the index and middle fingers by 30° → opens → pinches with the index and the thumb at 1 N, then 2 N → releases → torque off, and prints the servo angles and fingertip forces.
 With SCS0009 and STS3032 only the pinch is refused; the rest works. **To stop:** press Ctrl+C; the torque goes off and it quits.
@@ -494,6 +534,12 @@ hand.move([30, -30, None, None, None, None, None, None], speed_dps=200)   # angl
 hand.servos, hand.sensors, hand.grip        # latest values
 hand.start_grip(GRIP_PINCH, 1.0)            # pinch at 1 N (HLS3606M only)
 hand.release(); hand.close()
+```
+
+The [rotating thumb](#using-the-rotating-thumb) can be moved by its rotation and bend angles:
+
+```python
+hand.move_thumb(rotation=62, bend=30, speed_dps=120)        # rotation 0-150 deg, bend 0-50 deg
 ```
 
 `HandClient` and the viewer cannot use the port at the same time. With `hand_firmware` on the Teensy, you can also connect only the viewer to watch the values or press **Grip**.
@@ -550,6 +596,7 @@ Without a finger, try the screen with `--demo grip`. The Serial Monitor alone al
 
 Both fingers close together. When either touches the object, the thumb stops and holds its position, and the index finger adjusts the force. The grip force is the mean of the two sensors.
 If the two fingertips do not meet well, adjust the angles in `IDX_PINCH` and `THB_PINCH_R` (`THB_PINCH_L` for the left hand).
+With the [rotating thumb](#using-the-rotating-thumb), `thumbBendServo(38)` in `THB_PINCH_R` is the bend angle and `thumbRotationServo(62)` the rotation angle.
 
 Without a hand, try the screen with `--demo pinch`.
 
@@ -592,7 +639,7 @@ Teensy (hand_firmware of example 7) -- USB --> hand_bridge node -- topics, servi
    source install/setup.bash
    ```
 5. If you changed `MiddlePos`, set `middle_pos` in [`sample10_ros2/enchanting_hand/config/hand.yaml`](sample10_ros2/enchanting_hand/config/hand.yaml) to the same values.
-   For the original AmazingHand (SCS0009), set `original_hand: true`.
+   For the original AmazingHand (SCS0009), set `original_hand: true`; for the [rotating thumb](#using-the-rotating-thumb), `rotating_thumb: true`.
 
 ### Running
 
@@ -640,8 +687,8 @@ The servo goal, load, voltage and temperature are not in the topics and stay emp
 | `/hand/<sensor>/taxels` | `enchanting_hand_msgs/Taxels` | Raw value of each taxel |
 | `/hand/grip_state` | `enchanting_hand_msgs/GripState` | Grip state, target, grip force, current, gains |
 | `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | Input voltage, PD, sensor communication errors |
-| `/tf`, `/tf_static` | | `<finger>_tip`, `<finger>_pip` and `<finger>_base` seen from the wrist `hand_wrist`; same frames as the [3D hand](#3d-hand) |
-| `/hand/joint_commands` (input) | `trajectory_msgs/JointTrajectory` | Goal angles [rad] and speeds [rad/s]; only the last point is used |
+| `/tf`, `/tf_static` | | `<finger>_tip`, `<finger>_pip` and `<finger>_base` seen from the wrist `hand_wrist`; same frames as the [3D hand](#3d-hand). `thumb_base` of the rotating thumb moves with the thumb |
+| `/hand/joint_commands` (input) | `trajectory_msgs/JointTrajectory` | Goal angles [rad] and speeds [rad/s]; only the last point is used. Rotating thumb: `thumb_1` is the bend servo, `thumb_2` the rotation servo |
 | `/hand/torque` (service) | `std_srvs/SetBool` | Torque of all 8 servos on / off |
 | `/hand/grip` (service) | `enchanting_hand_msgs/Grip` | Start a grip: mode (0 one finger, 1 pinch), target [N], Kp, Ki (0 = unchanged). While gripping it changes the target and gains |
 | `/hand/release`, `/hand/recalibrate` (services) | `std_srvs/Trigger` | Release; zero the sensors (only while not gripping) |

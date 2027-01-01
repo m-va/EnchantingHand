@@ -251,6 +251,7 @@ def find_teensy():
 CMD_SERVO, CMD_TORQUE, CMD_GRIP, CMD_RELEASE, CMD_RECALIBRATE = 0x10, 0x11, 0x12, 0x13, 0x14
 COMMAND_TYPES = (CMD_SERVO, CMD_TORQUE, CMD_GRIP, CMD_RELEASE, CMD_RECALIBRATE)
 N_SERVOS = 8                     # IDs 1-8: index 1-2, middle 3-4, ring 5-6, thumb 7-8
+                                 # (rotating thumb: 7 = bend, 8 = rotation, see rotating_thumb.py)
 GRIP_ONE_FINGER, GRIP_PINCH = 0, 1
 KEEP = 0xFFFF                    # "leave unchanged" for the grip gains
 
@@ -389,18 +390,20 @@ class HandClient:
         hand.start()
         hand.move([30, -30] + [None] * 6, speed_dps=200)
         hand.servos, hand.sensors, hand.grip, hand.status   # latest decoded frames (None until received)
+        hand.move_thumb(rotation=62, bend=30)               # rotating thumb only
 
     on_update(kind, value) is called from the reading thread for every decoded frame:
     kind = "data" (seq, t_us, sensors: one dict per sensor A, B, (C, D), see decode_data), "servo" (seq, t_us, phase, servos), "grip" (dict), "status", "text".
     """
 
-    def __init__(self, port=None, on_update=None):
+    def __init__(self, port=None, on_update=None, rotating_thumb=False):
+        """rotating_thumb: only for port="fake" (on the real hand the firmware's ROTATING_THUMB decides)."""
         self.on_update = on_update or (lambda kind, value: None)
         self.servos = self.sensors = self.grip = self.status = None
         if port == "fake":
             import types
             from hand_sim import FakeHand
-            self.link = FakeHand(types.SimpleNamespace(put=self._frame))
+            self.link = FakeHand(types.SimpleNamespace(put=self._frame), rotating_thumb=rotating_thumb)
         else:
             self.link = SerialLink(port, on_frame=self._frame)
 
@@ -440,6 +443,11 @@ class HandClient:
 
     def move(self, targets, speed_dps=0):
         return self.send(cmd_servo_targets(targets, speed_dps))
+
+    def move_thumb(self, rotation, bend, speed_dps=0):
+        """Rotating thumb: rotation 0 (open) - 150 deg, bend 0 - 50 deg. Needs ROTATING_THUMB in hand_firmware."""
+        from rotating_thumb import RotatingThumb
+        return self.move([None] * 6 + list(RotatingThumb().servo_angles(rotation, bend)), speed_dps)
 
     def torque(self, on):
         return self.send(cmd_torque(on))
