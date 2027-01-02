@@ -117,7 +117,7 @@ Parts that turn an AmazingHand finger into a slim, round finger (16.2 × 18.3 mm
 **Paxini PX6AX GEN4 DP-S2015-Elite** (or a **PX6AX-GEN3 15 mm fingertip sensor**) on the fingertip.
 `Link`, `Gimbal`, axles and pins are unchanged.
 
-For the base segment, use `Finger_Proximal_ball_x4` and `Finger_Palm_Cover_ball_x4` (with a ball-shaped root). The pictures below show the previous base segment (`Proximal_Slim` and `Palm_Cover`), but the cable path inside the finger and the screws are the same for the ball-shaped parts.
+For the base segment, use `Finger_Proximal_ball_x4` and `Finger_Palm_Cover_ball_x4` (with a ball-shaped root). In the pictures, the sensor is drawn in the shape of the dummy pad.
 
 ![Assembled finger](images/finger_assembled.png)
 
@@ -125,7 +125,7 @@ Below, looking at the finger from its base, the side the sensor cable runs on is
 
 ### Finger_Proximal_ball_x4 (base segment)
 
-![Base segment (the picture shows the previous Proximal_Slim)](images/finger_Proximal_Slim.png)
+![Base segment](images/finger_Proximal_ball.png)
 
 - The original `Proximal`, reshaped to a section with rounded corners. The axle holes are where they were.
 - The palm side is closed by `Finger_Palm_Cover_ball_x4`.
@@ -138,12 +138,12 @@ Below, looking at the finger from its base, the side the sensor cable runs on is
 
 ### Finger_Palm_Cover_ball_x4 (palm-side cover)
 
-![Palm-side cover (the picture shows the previous Palm_Cover)](images/finger_Palm_Cover.png)
+![Palm-side cover](images/finger_Palm_Cover_ball.png)
 
 - Replaces the `Proximal_Shell`, covering only the palm side.
 - Meant for PLA or PETG.
 - The opposite side hooks into a groove in the wall; the cable side is held by **one M2 × 6 pan-head self-tapping screw**.
-- An arm reaches out to the cable side at the base end and closes the underside of the base cover.
+- The base end widens into a ball shape and covers the palm side of the finger root.
 - To fit it: tilt it slightly with the cable side down, put the hook on the opposite side into the groove, swing the cable side up and fasten the screw.
 
 ### Fingertip_S2015
@@ -226,7 +226,7 @@ For the palm parts, see [Electronics guide, section 6](../electronics/README.md#
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/finger_4.png" alt="4" width="265"></td>
+<td width="470" align="center"><img src="images/assembly/finger_4.png" alt="4" width="329"></td>
 <td valign="top">
 
 **4.** Assemble the fingertip, `Finger_Proximal_ball_x4`, Link and Gimbal with the axles and pins, as in the original instructions.
@@ -234,7 +234,7 @@ For the palm parts, see [Electronics guide, section 6](../electronics/README.md#
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/finger_5.png" alt="5" width="131"></td>
+<td width="470" align="center"><img src="images/assembly/finger_5.png" alt="5" width="161"></td>
 <td valign="top">
 
 **5.** Pass the cable under the PIP shaft (①) into `Finger_Proximal_ball_x4` and press it into the slot in the cable-side wall (②).
@@ -244,7 +244,7 @@ For the palm parts, see [Electronics guide, section 6](../electronics/README.md#
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/finger_6.png" alt="6" width="228"></td>
+<td width="470" align="center"><img src="images/assembly/finger_6.png" alt="6" width="341"></td>
 <td valign="top">
 
 **6.** Fit `Finger_Palm_Cover_ball_x4` and fasten it with one M2 × 6 (its tongue holds the cable in the slot).

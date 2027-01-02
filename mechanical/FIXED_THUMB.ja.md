@@ -115,7 +115,7 @@ AmazingHand の指を細い丸い指（幅 16.2 × 高さ 18.3 mm。元は 23.8 
 **Paxini PX6AX GEN4 DP-S2015-Elite**（または **PX6AX-GEN3 の 15 mm 指先センサ**）を付けるための部品です。
 `Link`、`Gimbal`、軸やピンなど、ほかの部品は元のままです。
 
-根元側には `Finger_Proximal_ball_x4` と `Finger_Palm_Cover_ball_x4`（付け根が球状）を使います。以下の図の根元側は、前の形の `Proximal_Slim` と `Palm_Cover` のものですが、指の中のケーブルの通し方とネジは、球状のものも同じです。
+根元側には `Finger_Proximal_ball_x4` と `Finger_Palm_Cover_ball_x4`（付け根が球状）を使います。図のセンサは、ダミーのパッドの形で描いています。
 
 ![組み立てた指](images/finger_assembled.png)
 
@@ -123,7 +123,7 @@ AmazingHand の指を細い丸い指（幅 16.2 × 高さ 18.3 mm。元は 23.8 
 
 ### Finger_Proximal_ball_x4（指の根元側）
 
-![指の根元側（図は前の形の Proximal_Slim）](images/finger_Proximal_Slim.png)
+![指の根元側](images/finger_Proximal_ball.png)
 
 - 元の `Proximal` を、断面が角の丸い形になるように整えたものです。軸穴の位置は元のままです。
 - 腹側は `Finger_Palm_Cover_ball_x4` でふさぎます。
@@ -136,12 +136,12 @@ AmazingHand の指を細い丸い指（幅 16.2 × 高さ 18.3 mm。元は 23.8 
 
 ### Finger_Palm_Cover_ball_x4（腹側のカバー）
 
-![腹側のカバー（図は前の形の Palm_Cover）](images/finger_Palm_Cover.png)
+![腹側のカバー](images/finger_Palm_Cover_ball.png)
 
 - `Proximal_Shell` の代わりに、腹側だけを覆うカバーです。
 - PLA または PETG を想定しています。
 - 反対側は爪を壁の溝に引っ掛け、ケーブル側は **M2 × 6 なべタッピングネジ 1 本**で留めます。
-- 根元側の端から、ケーブル側へ腕が張り出していて、付け根のカバーの下をふさぎます。
+- 根元側は球状に広がっていて、付け根の腹側を覆います。
 - 付け方：ケーブル側を下げて少し傾け、反対側の爪を壁の溝に差し込み、ケーブル側を持ち上げて閉じて、ネジで留めます。
 
 ### Fingertip_S2015（指先）
@@ -224,7 +224,7 @@ PIP 関節の可動範囲は、少し反った位置（−6.5°）から 74° �
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/finger_4.png" alt="4" width="265"></td>
+<td width="470" align="center"><img src="images/assembly/finger_4.png" alt="4" width="329"></td>
 <td valign="top">
 
 **4.** 元の手順どおり、指先と `Finger_Proximal_ball_x4`、Link、Gimbal を軸とピンで組みます。
@@ -232,7 +232,7 @@ PIP 関節の可動範囲は、少し反った位置（−6.5°）から 74° �
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/finger_5.png" alt="5" width="131"></td>
+<td width="470" align="center"><img src="images/assembly/finger_5.png" alt="5" width="161"></td>
 <td valign="top">
 
 **5.** ケーブルを PIP のシャフトの下（①）から `Finger_Proximal_ball_x4` の中に入れ、ケーブル側の壁の溝（②）に押し込みます。
@@ -242,7 +242,7 @@ PIP 関節の可動範囲は、少し反った位置（−6.5°）から 74° �
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/finger_6.png" alt="6" width="228"></td>
+<td width="470" align="center"><img src="images/assembly/finger_6.png" alt="6" width="341"></td>
 <td valign="top">
 
 **6.** `Finger_Palm_Cover_ball_x4` を付けて、M2 × 6 で1か所を留めます（カバーの突起がケーブルを溝へ押さえます）。
