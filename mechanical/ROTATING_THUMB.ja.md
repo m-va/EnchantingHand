@@ -46,11 +46,11 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 | [`Thumb_Base_Cover_Palm.stl`](rotating_thumb/Thumb_Base_Cover_Palm.stl) | 1 | 親指の付け根カバー（手のひら側） |
 | [`Thumb_Base_Cover_Back.stl`](rotating_thumb/Thumb_Base_Cover_Back.stl) | 1 | 親指の付け根カバー（手の甲側） |
 | [`R-Hand_Plate_pcb_thumb.stl`](rotating_thumb/R-Hand_Plate_pcb_thumb.stl) | 1 | <code>R-Hand_Plate</code> の代わり。梁を載せる脚2本と一体 |
-| [`R-Wrist_Interface_pcb_thumb.stl`](rotating_thumb/R-Wrist_Interface_pcb_thumb.stl) | 1 | <code>R-Wrist_Interface</code> の代わり。親指の軸の固定部と一体 |
+| [`R-Wrist_Interface_pcb_thumb.stl`](rotating_thumb/R-Wrist_Interface_pcb_thumb.stl) | 1 | <code>R-Wrist_Interface</code> の代わり。親指の軸の固定部と一体。回転用サーボは付属のホーンで留める |
 | [`R-Palm_Shell_thumb.stl`](rotating_thumb/R-Palm_Shell_thumb.stl) | 1 | <code>R-Palm_Shell</code> の代わり |
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | <code>R-Top_Shell</code> の代わり |
 
-- この一式は必ず組で使ってください。2026年12月に形を大きく変え、2027年1月1日にも `R-Palm_Shell_thumb`、`R-Top_Shell_pcbmount_thumb`、`R-Wrist_Interface_pcb_thumb` を変えたので、それより前にダウンロードした部品とも混ぜられません。[親指固定版](FIXED_THUMB.ja.md)の手のひらの部品とは混ぜられません。
+- この一式は必ず組で使ってください。2026年12月に形を大きく変え、2027年1月1日にも `R-Palm_Shell_thumb`、`R-Top_Shell_pcbmount_thumb`、`R-Wrist_Interface_pcb_thumb` を変えたので、それより前にダウンロードした部品とも混ぜられません。2027年1月2日に `R-Wrist_Interface_pcb_thumb` を、溝（セレーション）の印刷をやめてサーボ付属のホーンで留める形に変えました。ほかの部品は変わりません。[親指固定版](FIXED_THUMB.ja.md)の手のひらの部品とは混ぜられません。
 - 指先は4本とも、親指固定版と共通の [`Fingertip_S2015`](finger/Fingertip_S2015.stl)、[`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl) と、センサまたは[ダミーのパッド](finger/Dummy_S2015_TPU.stl)です（[指先の説明](FIXED_THUMB.ja.md#fingertip_s2015指先)）。
 - 3本の指の Link、4本の Gimbal、3本の指の Finger_Frame、軸、ロッドは元の AmazingHand Enhanced と同じです。
 
@@ -69,6 +69,8 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 | 2.5 × 10 タッピングネジ | 1 | ベアリングの梁（反対側） |
 | 2 × 8 タッピングネジ | 4 | 付け根カバー（3）、`Palm_Shell`（1） |
 | 2 × 16 タッピングネジ | 1 | 付け根カバーどうし |
+| M2 × 5 小ネジ（頭の直径 4 mm 以下） | 4 | 回転用サーボのホーン |
+| サーボ付属の丸い金属ホーン | 1 | 回転用サーボ。円板の直径 18 mm、厚さ 2 mm、全体の高さ 4.5 mm、M2 のネジ穴 8 つ（直径 12 mm の円の上）。印刷の前に、手元のホーンの寸法を確かめてください |
 | 細い指のネジ | 4本分 | [親指固定版の「必要なもの」](FIXED_THUMB.ja.md#必要なもの指1本あたり)と同じ |
 
 型式、購入先、価格は[部品表](../BOM.ja.md#3-親指回転版で追加する部品)にあります。
@@ -99,10 +101,12 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_3.png" alt="3" width="330"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_3a.png" alt="3a" width="400"><br><img src="images/assembly/rotating_3.png" alt="3" width="330"></td>
 <td valign="top">
 
-**3.** 親指を開いた位置で、手首の部品の溝付きの穴に回転用サーボの軸を差し、手首側の穴からネジで留めます。
+**3.** サーボ付属の丸いホーンを、中央の出っ張りを上にして手首の部品のくぼみに入れます。手首側の筒の中から、M2 × 5 のネジ4本をホーンのネジ穴に締めます（ホーンの残りの4つの穴は使いません）。
+
+次に、親指を開いた位置で回転用サーボの軸をホーンに差し、手首側の中央の穴からサーボのネジで留めます。軸の歯は 14.4° おきなので、細かい角度はソフトで合わせます。
 
 </td>
 </tr>
@@ -172,6 +176,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 
 - 印刷の太りや支えの跡で、こすれないか。特に、曲げた指と `Palm_Shell` の指側の縁（すき間は狭い所で約 0.6 mm）、指の付け根の球とまわりの縁、球と `Hand_Plate`、親指の付け根カバーとまわりの部品。削るときは球ではなく、まわりの部品の側を軽く削ってください
 - `Hand_Plate` の脚、`Hand_Plate` と手首の部品を留めるネジ3本、指の部品、カバーの強さ
+- 回転用サーボのホーンを留める M2 ネジ4本（片側に寄っている）で足りるか、ゆるまないか
 - 指の付け根のネジの先が、何かに当たらないか（座面が元より 1.45 mm 深い）
 - 親指の付け根カバーの平らな面で物を挟めるか、力が足りるか
 - サーボとセンサのケーブルの通し方

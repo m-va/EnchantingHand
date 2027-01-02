@@ -108,6 +108,8 @@ It has not been printed or assembled yet, so details such as screw lengths may c
 | Pan-head self-tapping screw 2 × 16 (joins the two base covers) | 1 | same as above | | |
 | Pan-head self-tapping screw 2.5 × 12 (bearing bar, next to the ring; check that the head is under 5 mm) | 1 | [Harfington](https://www.harfington.com/products/p-1068958) (100-pack) | $8.86 / pack | $8.86 |
 | Self-tapping screw 2.5 × 10 (bearing bar, other end) | 1 | same as the 2.5 × 10 in section 2 | | |
+| Pan-head machine screw M2 × 5 (horn of the turning servo; head 4 mm or less in diameter) | 4 | [Search Amazon](https://www.amazon.com/s?k=M2+x+5mm+pan+head+machine+screw) | | not in the subtotal |
+| Round metal horn (turning servo) | 1 | supplied with the servo | | |
 | **Subtotal** | | | | **~$35** |
 
 - The numbers of servos (8), bushings and dowel pins are the same as for the fixed thumb. The thumb has a single rod, so you need 14 ball joints, two fewer.

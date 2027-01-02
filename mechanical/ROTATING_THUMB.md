@@ -46,11 +46,11 @@ Left: without the covers. Right: the back of the hand.
 | [`Thumb_Base_Cover_Palm.stl`](rotating_thumb/Thumb_Base_Cover_Palm.stl) | 1 | Thumb base cover, palm side |
 | [`Thumb_Base_Cover_Back.stl`](rotating_thumb/Thumb_Base_Cover_Back.stl) | 1 | Thumb base cover, back side |
 | [`R-Hand_Plate_pcb_thumb.stl`](rotating_thumb/R-Hand_Plate_pcb_thumb.stl) | 1 | Replaces <code>R-Hand_Plate</code>; includes the two legs for the bar |
-| [`R-Wrist_Interface_pcb_thumb.stl`](rotating_thumb/R-Wrist_Interface_pcb_thumb.stl) | 1 | Replaces <code>R-Wrist_Interface</code>; includes the fixed end of the thumb axis |
+| [`R-Wrist_Interface_pcb_thumb.stl`](rotating_thumb/R-Wrist_Interface_pcb_thumb.stl) | 1 | Replaces <code>R-Wrist_Interface</code>; includes the fixed end of the thumb axis. The turning servo is held by its supplied horn |
 | [`R-Palm_Shell_thumb.stl`](rotating_thumb/R-Palm_Shell_thumb.stl) | 1 | Replaces <code>R-Palm_Shell</code> |
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | Replaces <code>R-Top_Shell</code> |
 
-- Always use these parts as a set. The shapes changed a lot in December 2026, and `R-Palm_Shell_thumb`, `R-Top_Shell_pcbmount_thumb` and `R-Wrist_Interface_pcb_thumb` changed again on January 1, 2027, so do not mix them with parts downloaded before that. They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
+- Always use these parts as a set. The shapes changed a lot in December 2026, and `R-Palm_Shell_thumb`, `R-Top_Shell_pcbmount_thumb` and `R-Wrist_Interface_pcb_thumb` changed again on January 1, 2027, so do not mix them with parts downloaded before that. On January 2, 2027 `R-Wrist_Interface_pcb_thumb` changed again to take the supplied servo horn instead of printed splines; the other parts did not change. They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
 - All four fingertips are the same as in the fixed-thumb version: [`Fingertip_S2015`](finger/Fingertip_S2015.stl), [`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl), and a sensor or the [dummy pad](finger/Dummy_S2015_TPU.stl) (see [Fingertip](FIXED_THUMB.md#fingertip_s2015)).
 - The Links of the three fingers, all four Gimbals, the Finger_Frames of the three fingers, the axles and the rods are the original AmazingHand Enhanced parts.
 
@@ -69,6 +69,8 @@ Left: without the covers. Right: the back of the hand.
 | 2.5 × 10 self-tapping screw | 1 | Bearing bar (other end) |
 | 2 × 8 self-tapping screw | 4 | Base covers (3), `Palm_Shell` (1) |
 | 2 × 16 self-tapping screw | 1 | Joins the two base covers |
+| M2 × 5 machine screw (head 4 mm or less in diameter) | 4 | Horn of the turning servo |
+| Round metal horn supplied with the servo | 1 | Turning servo. Disc 18 mm in diameter and 2 mm thick, 4.5 mm high in all, eight M2 threads on a 12 mm circle. Check the size of your horn before printing |
 | Screws for the slim fingers | for 4 fingers | Same as [in the fixed-thumb version](FIXED_THUMB.md#what-you-need-per-finger) |
 
 See the [BOM](../BOM.md#3-parts-added-by-the-rotating-thumb) for where to buy them and prices.
@@ -99,10 +101,12 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 </td>
 </tr>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_3.png" alt="3" width="330"></td>
+<td width="470" align="center"><img src="images/assembly/rotating_3a.png" alt="3a" width="400"><br><img src="images/assembly/rotating_3.png" alt="3" width="330"></td>
 <td valign="top">
 
-**3.** With the thumb in the open position, put the shaft of the turning servo into the splined hole of the wrist part and fasten it with its screw through the hole on the wrist side.
+**3.** Put the round horn supplied with the servo into the pocket of the wrist part, with its raised centre facing up. From inside the tube on the wrist side, drive four M2 × 5 screws into the threads of the horn (the other four threads stay empty).
+
+Then, with the thumb in the open position, put the shaft of the turning servo into the horn and fasten it with the servo screw through the centre hole on the wrist side. The shaft teeth are 14.4° apart, so set the exact angle in software.
 
 </td>
 </tr>
@@ -172,6 +176,7 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 
 - Rubbing caused by oversize prints or support marks, especially between the bent fingers and the finger-side edge of `Palm_Shell` (the gap is about 0.6 mm at its narrowest), the balls at the finger bases and the edges around them, the balls and `Hand_Plate`, and the thumb base covers and the parts around them. If you need to file, file the surrounding part, not the ball
 - Strength of the legs of `Hand_Plate`, of the three screws between `Hand_Plate` and the wrist part, of the finger parts and of the covers
+- Whether the four M2 screws that hold the horn of the turning servo (all on one side) are enough and stay tight
 - Whether the ends of the finger base screws touch anything (their seats are 1.45 mm deeper than the original)
 - Whether the flat front of the thumb base cover can hold objects, and with enough force
 - Routing of the servo and sensor cables
