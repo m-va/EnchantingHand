@@ -6,7 +6,7 @@ Everything needed for one EnchantingHand (right hand), with stores that are easy
 It covers both the **original AmazingHand** and **AmazingHand Enhanced**. Only section 1 (the hand itself) and one screw in section 2 differ.
 For the [rotating-thumb version](mechanical/ROTATING_THUMB.md) (in design, for Enhanced), add the parts in section 3.
 
-- Prices are **rough estimates as of November 2026 (section 3: December 2026)**, before tax and shipping. Check the store for current prices and stock.
+- Prices are **rough estimates as of November 2026 (section 3 and the extension wire and tubing in section 2: December 2026)**, before tax and shipping. Check the store for current prices and stock.
 - Many links are search pages. Any part with the same specification is fine.
 
 ## 1. AmazingHand parts
@@ -69,13 +69,14 @@ Each servo costs about $8 more, so **about $65 more** for 8.
 | Pin header 2.54 mm, 1 row (2 × 14 pins) | 1 | [Adafruit](https://www.adafruit.com/product/392) | ~$1 | ~$1 |
 | Paxini PX6AX DP-S2015-Elite (tactile sensor, **GEN4 or GEN3**) | 2 | AliExpress: [GEN4](https://www.aliexpress.us/item/1005013487562241.html), [GEN3](https://www.aliexpress.us/item/1005010388292686.html) | ~$45–60 | ~$110 ** |
 | DF53 cable (8 pin) | 2 | included with the sensor (about 130 mm; too short to reach the board, so it is lengthened) | | |
-| Wire for the extension (about AWG30, stranded) and heat-shrink tubing (Ø1.5 / Ø5 mm) | as needed | what you have on hand ([how to splice](electronics/README.md#extending-the-sensor-cables-splicing)) | | |
+| Wire for the extension (AWG30, stranded, 2 m; [how to splice](electronics/README.md#extending-the-sensor-cables-splicing)) | 2 | [Adafruit](https://www.adafruit.com/product/2051) (two colors) | $0.75 | $1.50 |
+| Heat-shrink tubing Ø1.5 mm (joints) and Ø6.5 mm (over the whole splice) | 1 | [SparkFun heat shrink kit](https://www.sparkfun.com/heat-shrink-kit.html) | $10.95 | $10.95 |
 | USB-C PD charger or power bank (**9 V / 3 A output**, 30 W or more) | 1 | e.g. [Anker Nano 30 W](https://www.anker.com/collections/30w-usb-c-power-adapter) | ~$20 | ~$20 |
 | USB cable (micro-B, PC to Teensy) | 1 | your own | | |
 | Self-tapping screw 2.5 × 10 (board's top slot) | 1 | [Search Amazon](https://www.amazon.com/s?k=M2.5+x+10+self+tapping+screw) | | ~$10 (3 kinds) |
 | Pan-head self-tapping screw M1.4 × 3 (sensor and fingertip cover) | 20 | [Search Amazon](https://www.amazon.com/s?k=M1.4+x+3+self+tapping+screw) | | |
 | Pan-head self-tapping screw M2 × 6 (finger cover) | 4 | [Search Amazon](https://www.amazon.com/s?k=M2+x+6+pan+head+self+tapping+screw) | | |
-| **Subtotal** | | | | **~$203** |
+| **Subtotal** | | | | **~$215** |
 
 \* **The board is ordered from JLCPCB with assembly, in a minimum of 5 boards.** About $38 per board, so the minimum order of 5 is **about $190** (plus shipping and duties).
 Ready-made boards are also planned.
@@ -117,11 +118,11 @@ It has not been printed or assembled yet, so details such as screw lengths may c
 | | Original (SCS0009) | Enhanced (STS3032) | Enhanced (HLS3606M) |
 |---|---|---|---|
 | 1. AmazingHand parts | ~$135 | ~$305 | ~$370 |
-| 2. Parts added by EnchantingHand (one board, without sensors) | ~$93 | ~$93 | ~$93 |
+| 2. Parts added by EnchantingHand (one board, without sensors) | ~$105 | ~$105 | ~$105 |
 | 3. Parts added by the rotating thumb | (not supported) | ~$35 | ~$35 |
-| **Total, no sensors** | **~$230** | **~$430** | **~$495** |
-| **Total, 2 sensors** | **~$340** | **~$540** | **~$605** |
-| **Total, 4 sensors** | **~$450** | **~$650** | **~$715** |
+| **Total, no sensors** | **~$240** | **~$445** | **~$505** |
+| **Total, 2 sensors** | **~$350** | **~$555** | **~$615** |
+| **Total, 4 sensors** | **~$460** | **~$665** | **~$725** |
 
 The Enhanced totals are for the rotating thumb. The fixed thumb costs about $35 less. The original AmazingHand totals are for the fixed thumb.
 Each tactile sensor is counted as about $55; the board takes up to four.

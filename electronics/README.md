@@ -103,7 +103,7 @@ Stores and prices are in the [bill of materials (BOM)](../BOM.md).
 | 2.54 mm pin header (1 × 14) | 2 | |
 | Paxini PX6AX DP-S2015-Elite (GEN4 or GEN3) | 2 | Fingertip tactile sensors (the board takes up to 4) |
 | DF53 cable (8 pin, supplied) | 2 | Supplied with the sensor (about 130 mm). Too short to reach the board, so it is lengthened ([6.](#extending-the-sensor-cables-splicing)) |
-| Wire for the extension, about AWG30 stranded; heat-shrink tubing Ø1.5 / Ø5 mm | as needed | Splicing the sensor cables (8 wires × about 10 cm × 2) |
+| Wire for the extension, about AWG30 stranded; heat-shrink tubing Ø1.5 / Ø6.5 mm | as needed | Splicing the sensor cables (8 wires × about 10 cm × 2) |
 | Servos: Feetech STS3032 (Enhanced) or SCS0009 (original) | 8 | AmazingHand servos with 3-pin cables (Molex 5264 on the STS3032; the SCS0009 plugs straight in too) |
 | Power | 1 | USB-C PD charger or power bank (with **9 V output**) |
 | 1.27 mm pin header | optional | J13 (UART4), J14 (PROG button) |
@@ -235,7 +235,7 @@ With the sensor on the fingertip, the cable is not lengthened yet, so keep the b
 The DF53 cable supplied with the sensor is **about 130 mm**, which does not reach from the fingertip to the palm board.
 So the cable is cut and lengthened with thin wire.
 
-You need: 8 pieces of thin stranded wire, about AWG30, 10 cm each (different colors help), heat-shrink tubing Ø1.5 mm (for 16 joints) and Ø5 mm (about 4 cm, over the whole splice).
+You need: 8 pieces of thin stranded wire, about AWG30, 10 cm each (different colors help), heat-shrink tubing Ø1.5 mm (for 16 joints) and Ø6.5 mm (about 4 cm, over the whole splice).
 
 1. Build the finger first, lay the cable in the finger's grooves, fit the covers, and bring it out to the palm side past the outer end of the MCP axle (see [Mechanical](../mechanical/FIXED_THUMB.md)).
 2. Cut the cable leaving about 30 mm on the board-side plug. About 100 mm stays on the sensor side, so the splice sits around the base of the finger (on the palm side of the MCP joint). Never put the splice inside a finger joint.
@@ -243,7 +243,7 @@ You need: 8 pieces of thin stranded wire, about AWG30, 10 cm each (different col
 4. Splice each wire to the same wire of the other piece (do not swap any). The cable connects pin 1 at one end to pin 8 at the other; J1/J2/J15/J16 are made for that.
    - Strip about 3 mm, tin both ends, and solder them overlapped.
    - Put a Ø1.5 mm heat-shrink tube over each joint.
-5. Put the Ø5 mm heat-shrink tube over the whole splice.
+5. Put the Ø6.5 mm heat-shrink tube over the whole splice.
 6. Tape the splice lightly in a place on the palm side that does not move with the finger.
 
 SPI runs at 1 MHz, so 20–25 cm in total should be fine. Lightly twisting the SCLK wire with a GND wire adds margin.

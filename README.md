@@ -42,9 +42,9 @@ You can choose from three hand and servo options. The palm board and the softwar
 |---|---|---|---|
 | Servo | SCS0009 | STS3032 | HLS3606M |
 | One servo | ~$9 | ~$30 | ~$38 |
-| Total (no sensors) | ~$230 | ~$430 | ~$495 |
-| Total (2 sensors) | ~$340 | ~$540 | ~$605 |
-| Total (4 sensors) | ~$450 | ~$650 | ~$715 |
+| Total (no sensors) | ~$240 | ~$445 | ~$505 |
+| Total (2 sensors) | ~$350 | ~$555 | ~$615 |
+| Total (4 sensors) | ~$460 | ~$665 | ~$725 |
 
 - Totals are rough prices for one right hand, before shipping. The Enhanced-based totals are for the [rotating thumb](mechanical/ROTATING_THUMB.md) (in design), and the original-based ones for the [fixed thumb](mechanical/FIXED_THUMB.md), because the rotating thumb is for Enhanced only. See the **[bill of materials (BOM)](BOM.md)** for every part, US stores, and prices.
 - The **HLS3606M** has the same dimensions as the STS3032, so it replaces it with the Enhanced parts unchanged. It has more torque and also takes a motor current (= torque) command.
