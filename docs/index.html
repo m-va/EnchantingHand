@@ -14,36 +14,39 @@ a{color:inherit}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 16px}
 h1{font-size:18px;margin:0}
 header nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;height:calc(100vh - 60px);min-height:560px}
-#v{position:relative;min-width:0;touch-action:none;cursor:grab}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 60px);min-height:560px}
+#v{grid-column:1;grid-row:1/3;position:relative;min-width:0;touch-action:none;cursor:grab}
 #v canvas{display:block}
 #v:active{cursor:grabbing}
 #views{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-wrap:wrap;gap:6px}
 #err{position:absolute;inset:40% 16px auto;text-align:center}
-aside{padding:4px 20px 20px;overflow-y:auto}
+aside{grid-column:2;padding:0 20px 20px;overflow-y:auto}#top{padding:4px 20px 0;overflow:visible}
 h2{font-size:14px;margin:20px 0 6px}
 button{font:inherit;font-size:14px;min-height:38px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--p);color:inherit;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
 .seg{display:flex}.seg button{flex:1;border-radius:0;min-height:44px}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
 .row{display:flex;flex-wrap:wrap;gap:6px}
-label.s{display:grid;grid-template-columns:1fr auto;margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label.s{min-width:0;display:grid;grid-template-columns:1fr auto;margin:6px 0}
 label.s output{font-variant-numeric:tabular-nums;color:var(--sub)}
 label.s input{grid-column:1/3;width:100%;height:26px;margin:0;accent-color:var(--hot)}
 #desc{margin:10px 0 0;font-size:14px;color:var(--sub)}
 small{display:block;margin-top:20px;font-size:12.5px;line-height:1.6;color:var(--sub)}
-@media(max-width:800px){main{display:block;height:auto}#v{height:56vh;min-height:320px}aside{padding:4px 16px 24px}header nav{margin-left:0}}
+@media(max-width:800px){main{display:block;height:auto}#v{height:56vh;min-height:320px}aside{padding:0 16px 24px}#top{padding:4px 16px 14px}header nav{margin-left:0}}
 .clean header,.clean aside,.clean #views{display:none}.clean main{display:block;height:100vh;min-height:0}.clean #v{height:100vh}.clean,.clean body{background:#fff}
 </style>
 </head>
 <body>
 <header><h1>EnchantingHand 3D</h1><nav><a id="more" href="#"></a><a id="lang" href="#"></a></nav></header>
 <main>
-<div id="v"><div id="err"></div><div id="views"></div></div>
-<aside>
+<aside id="top">
 <div class="seg" id="ver"></div>
 <p id="desc"></p>
 <h2 id="hp"></h2><div class="row" id="poses"></div>
+</aside>
+<div id="v"><div id="err"></div><div id="views"></div></div>
+<aside>
 <h2 id="ht"></h2><div id="st"></div>
 <h2 id="hf"></h2><div id="sf"></div>
 <div class="row" style="margin-top:12px"><button id="cov"></button></div>
@@ -57,19 +60,19 @@ const D={"m":{"f_plate":{"o":[-15.0,-85.0,-12.5],"k":0.0014316304175488288,"v":"
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 let lang=q.get('lang')||((navigator.language||'').startsWith('ja')?'ja':'en');if(lang!=='ja')lang='en';
 const TX={ja:{fixed:'親指固定',turn:'親指回転',dfixed:'AmazingHand Enhanced と同じ親指の配置。親指は曲げと横振りで動き、人差し指に届きます。この形は、まだ印刷していません。',dturn:'親指が付け根から大きく回り、3本の指に届きます。設計の途中で、まだ印刷していません。',
-poses:'姿勢',thumb:'親指',fingers:'指の曲げ',index:'人差し指',middle:'中指',ring:'薬指',bend:'曲げ',swing:'横振り',rot:'付け根の回転',
+poses:'姿勢',thumb:'親指',fingers:'指',index:'人差し指',middle:'中指',ring:'薬指',bend:'曲げ',swing:'横振り',rot:'付け根の回転',
 open:'開く',pi:'親指を人差し指へ',pm:'親指を中指へ',pr:'親指を薬指へ',grip:'握る',palm:'手のひら側',obl:'斜め',back:'手の甲側',side:'親指側',covOn:'カバーを外す',covOff:'カバーを付ける',
 more:'説明ページ',lang:'English',err:'3D を表示できません。WebGL を使えるブラウザで開いてください。',
 note:'ドラッグで回転、ホイールかピンチで拡大します。動きは寸法からの計算で、部品どうしの当たりは止めません。サーボ、ロッド、ホーンは簡略表示です。形は、Pollen Robotics の AmazingHand（CC BY 4.0）を改変した部品を、表示用に軽くしたものです。'},
 en:{fixed:'Fixed thumb',turn:'Rotating thumb',dfixed:'Thumb placed as on the AmazingHand Enhanced. It bends and swings sideways, and reaches the index finger. This shape has not been printed yet.',dturn:'The thumb turns widely from its base and reaches all three fingers. Work in progress, not printed yet.',
-poses:'Poses',thumb:'Thumb',fingers:'Finger bend',index:'Index',middle:'Middle',ring:'Ring',bend:'Bend',swing:'Side swing',rot:'Base rotation',
+poses:'Poses',thumb:'Thumb',fingers:'Fingers',index:'Index',middle:'Middle',ring:'Ring',bend:'Bend',swing:'Side swing',rot:'Base rotation',
 open:'Open',pi:'Thumb to index',pm:'Thumb to middle',pr:'Thumb to ring',grip:'Grip',palm:'Palm',obl:'Oblique',back:'Back',side:'Thumb side',covOn:'Remove covers',covOff:'Fit covers',
 more:'Read more',lang:'日本語',err:'This browser cannot show 3D. Please open the page in a browser with WebGL.',
 note:'Drag to turn, scroll or pinch to zoom. The motion is calculated from the dimensions; parts are not stopped when they touch. Servos, rods and horns are simplified. The shapes are light versions of parts adapted from the AmazingHand by Pollen Robotics (CC BY 4.0).'}};
-const POSE={fixed:{open:[0,0,0,0,0],pi:[0,42,66,0,0],pm:[30,40.3,0,60.7,0],pr:[30,35.4,0,0,59.2],grip:[0,35,60,60,60]},
+const POSE={fixed:{open:[0,0,0,0,0],pi:[18,42,59,0,0],pm:[30,40.3,0,60.7,0],pr:[30,35.4,0,0,59.2],grip:[0,35,60,60,60]},
 turn:{open:[0,0,0,0,0],pi:[62,38,64,0,0],pm:[110,26,0,55,0],pr:[143,7,0,0,51],grip:[100,35,60,60,60]}};
-const K=['a','b','index','middle','ring'],LIM={fixed:{a:[-30,30],b:[-4,75]},turn:{a:[0,150],b:[0,60]}};
-let ver=q.get('v')==='turn'?'turn':'fixed',cur='open',cov=q.get('cover')!=='0',S={a:0,b:0,index:0,middle:0,ring:0};
+const K=['a','b','index','middle','ring','index_s','middle_s','ring_s'],LIM={fixed:{a:[-30,30],b:[-4,75]},turn:{a:[0,150],b:[0,60]}};
+let ver=q.get('v')==='turn'?'turn':'fixed',cur='open',cov=q.get('cover')!=='0',S=Object.fromEntries(K.map(k=>[k,0]));
 if(q.has('clean'))document.documentElement.classList.add('clean');
 let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:q.has('clean')})}catch(e){}
 if(!R){$('err').textContent=TX[lang].err}
@@ -114,17 +117,17 @@ const VW={palm:[180,4],obl:[222,12],back:[0,8],side:[270,8]};let az=222,el=12,di
 if(q.has('az'))az=+q.get('az');if(q.has('el'))el=+q.get('el');if(q.has('d'))di=+q.get('d');if(q.has('tg'))tg.set(...q.get('tg').split(',').map(Number));if(VW[q.get('view')])[az,el]=VW[q.get('view')];
 function draw(){if(!R)return;const w=$('v').clientWidth,h=$('v').clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h);cam.aspect=w/h;const d=di*Math.max(1,1/(w/h));cam.updateProjectionMatrix();
 const a=az*rad,e=el*rad;cam.position.set(tg.x+d*Math.cos(e)*Math.sin(a),tg.y+d*Math.sin(e),tg.z+d*Math.cos(e)*Math.cos(a));cam.lookAt(tg);
-for(const k in H)H[k].visible=k===ver;const g=H[ver];g.cov.forEach(m=>m.visible=cov);for(const f of['index','middle','ring'])g.f[f].set(S[f],0);g.set();R.render(sc,cam)}
-const lim=k=>LIM[ver][k]||[-4,83];
+for(const k in H)H[k].visible=k===ver;const g=H[ver];g.cov.forEach(m=>m.visible=cov);for(const f of['index','middle','ring'])g.f[f].set(S[f],S[f+'_s']);g.set();R.render(sc,cam)}
+const lim=k=>LIM[ver][k]||(k.endsWith('_s')?[-30,30]:[-4,83]);
 function clamp(){for(const k of K){const[l,h]=lim(k);S[k]=Math.max(l,Math.min(h,S[k]))}if(ver==='turn'&&S.a>120)S.b=Math.min(S.b,50)}
 function ui(){for(const k of K){const i=$('i_'+k);[i.min,i.max]=lim(k);i.value=S[k];$('o_'+k).textContent=Math.round(S[k])+'°'}document.querySelectorAll('#poses button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur))}
 let an=0;function go(k){cancelAnimationFrame(an);cur=k;const a={...S},t=POSE[ver][k],t0=performance.now(),du=q.has('clean')||matchMedia('(prefers-reduced-motion:reduce)').matches?0:900;
-(function f(){const u=du?Math.min((performance.now()-t0)/du,1):1,e=u*u*(3-2*u);K.forEach((n,i)=>S[n]=a[n]+(t[i]-a[n])*e);ui();draw();if(u<1)an=requestAnimationFrame(f)})()}
+(function f(){const u=du?Math.min((performance.now()-t0)/du,1):1,e=u*u*(3-2*u);K.forEach((n,i)=>S[n]=a[n]+((t[i]||0)-a[n])*e);ui();draw();if(u<1)an=requestAnimationFrame(f)})()}
 function text(){const t=TX[lang];document.documentElement.lang=lang;$('ver').innerHTML=['fixed','turn'].map(k=>`<button data-k="${k}" aria-pressed="${k===ver}">${t[k]}</button>`).join('');$('desc').textContent=t['d'+ver];
 $('hp').textContent=t.poses;$('ht').textContent=t.thumb;$('hf').textContent=t.fingers;$('note').textContent=t.note;$('more').textContent=t.more;$('lang').textContent=t.lang;$('cov').textContent=cov?t.covOn:t.covOff;
 $('more').href='https://github.com/m-va/EnchantingHand/blob/main/mechanical/'+(ver==='turn'?'ROTATING_THUMB':'FIXED_THUMB')+(lang==='ja'?'.ja':'')+'.md';
 $('poses').innerHTML=['open','pi','pm','pr','grip'].map(k=>`<button data-k="${k}">${t[k]}</button>`).join('');$('views').innerHTML=Object.keys(VW).map(k=>`<button data-k="${k}">${t[k]}</button>`).join('');
-const s=(k,n)=>`<label class="s"><span>${n}</span><output id="o_${k}"></output><input id="i_${k}" type="range" step="1"></label>`;$('st').innerHTML=s('a',ver==='turn'?t.rot:t.swing)+s('b',t.bend);$('sf').innerHTML=['index','middle','ring'].map(k=>s(k,t[k])).join('');
+const s=(k,n)=>`<label class="s"><span>${n}</span><output id="o_${k}"></output><input id="i_${k}" type="range" step="1"></label>`;$('st').innerHTML=s('a',ver==='turn'?t.rot:t.swing)+s('b',t.bend);$('sf').innerHTML=['index','middle','ring'].map(k=>`<div class="two">${s(k,t[k]+' '+(lang==='ja'?t.bend:t.bend.toLowerCase()))}${s(k+'_s',t.swing)}</div>`).join('');
 for(const k of K)$('i_'+k).oninput=e=>{cancelAnimationFrame(an);cur='';S[k]=+e.target.value;clamp();ui();draw()};ui()}
 const on=(i,f)=>$(i).onclick=e=>{const b=e.target.closest('button');if(b)f(b.dataset.k)};
 on('ver',k=>{if(k===ver)return;ver=k;S.a=k==='turn'?Math.max(0,S.a):0;clamp();text();go(cur||'open')});on('poses',go);on('views',k=>{[az,el]=VW[k];draw()});
@@ -133,7 +136,7 @@ const pt=new Map();let pd=0;const v=$('v'),drop=e=>{pt.delete(e.pointerId);pd=0}
 v.onpointerdown=e=>{if(e.target.closest('button'))return;pt.set(e.pointerId,[e.clientX,e.clientY]);v.setPointerCapture(e.pointerId);pd=0};v.onpointerup=v.onpointercancel=drop;
 v.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;if(pt.size===1){az-=(e.clientX-p[0])*.45;el=Math.max(-85,Math.min(85,el+(e.clientY-p[1])*.45))}pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===2){const[a,b]=[...pt.values()],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)di=Math.max(200,Math.min(1200,di*pd/l));pd=l}draw()};
 v.addEventListener('wheel',e=>{e.preventDefault();di=Math.max(200,Math.min(1200,di*Math.exp(e.deltaY*.001)));draw()},{passive:false});
-if(R)v.prepend(R.domElement);text();const p0=q.get('pose');cur=POSE[ver][p0]?p0:'open';K.forEach((n,i)=>S[n]=POSE[ver][cur][i]);if(q.has('s')){q.get('s').split(',').forEach((x,i)=>S[K[i]]=+x);cur='';clamp()}ui();new ResizeObserver(draw).observe(v);draw();
+if(R)v.prepend(R.domElement);text();const p0=q.get('pose');cur=POSE[ver][p0]?p0:'open';K.forEach((n,i)=>S[n]=POSE[ver][cur][i]||0);if(q.has('s')){q.get('s').split(',').forEach((x,i)=>S[K[i]]=+x);cur='';clamp()}ui();new ResizeObserver(draw).observe(v);draw();
 })();
 </script>
 </body>
