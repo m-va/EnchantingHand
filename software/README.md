@@ -1,6 +1,6 @@
 English | [日本語](README.ja.md) · [← Top page](../README.md)
 
-# Software (Software guide)
+# Software
 
 Examples for the Teensy 4.0 on the palm board and for the PC. Try them from the top.
 
@@ -22,7 +22,7 @@ For a hand with the [rotating thumb](../mechanical/ROTATING_THUMB.md), read [Usi
 
 "All types" means SCS0009, STS3032 and HLS3606M. The [viewer](#viewer-in-detail) (`hand_viewer/`) is shared by all examples.
 
-**Tested on real hardware:** examples 1 and 2 on board v0.7 with one GEN4 sensor, and examples 3 and 4 on board v0.5 with SCS0009 servos (example 4: `ah_demo` and the 3D view in the viewer).
+**Tested on real hardware:** examples 1 and 2 on board v0.7 with one GEN4 sensor, and examples 3 and 4 on the servo-only board v0.5 with SCS0009 servos (example 4: `ah_demo` and the 3D view in the viewer).
 The other examples, the STS3032 and HLS3606M, and the rotating thumb have only been checked by compiling, by calculation or with simulated data.
 
 ## Setting up
@@ -43,7 +43,7 @@ The other examples, the STS3032 and HLS3606M, and the rotating thumb have only b
 This is the same for every example.
 
 1. **Keep USB-C (PD 9 V) connected** and connect the Teensy's micro-USB to the PC.
-   VIN–VUSB is cut, so the board does not run from the micro-USB alone ([Hardware guide](../electronics/README.md#4-soldering)).
+   VIN–VUSB is cut, so the board does not run from the micro-USB alone ([Electronics page](../electronics/README.md#4-soldering)).
 2. Open the `.ino` in the example's folder with the Arduino IDE and adjust the settings at the top.
 3. Choose Tools → Board → **Teensy 4.0**, Tools → USB Type → **Serial**, and the Teensy under Tools → Port.
 4. Press Upload. The first time, the Teensy Loader opens; press the PROG button on the Teensy if needed.
@@ -114,7 +114,6 @@ Do not use part B of example 4 (the AmazingHand Python examples) with the rotati
    //                                 A (J1)  B (J2)  C (J15)  D (J16)
    const uint8_t SENSOR_GEN[PX_MAX] = {4,      4,      4,       4};
    ```
-   C (J15) and D (J16) exist from board v0.7.
 3. Upload it ([how to](#uploading-a-sketch)) and open the Serial Monitor at 115200 baud.
 4. The resultant forces (N) scroll by. Pressing a sensor makes its Fz go negative.
    ```

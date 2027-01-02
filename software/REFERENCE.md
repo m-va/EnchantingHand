@@ -2,7 +2,7 @@ English | [日本語](REFERENCE.ja.md) · [← Software](README.md)
 
 # Software reference
 
-Background for writing your own sketches and PC programs. How to use the examples is in the [Software guide](README.md).
+Background for writing your own sketches and PC programs. How to use the examples is on the [Software page](README.md).
 
 - [Stream format](#stream-format)
 - [Sensor communication](#sensor-communication)
@@ -66,8 +66,8 @@ SCK, MOSI and MISO, and its own three CS lines; only the selected sensor drives 
 |---|---|---|
 | A | J1 | 3, 4, 5 |
 | B | J2 | 6, 7, 8 |
-| C | J15 (board v0.7) | 9, 10, 20 |
-| D | J16 (board v0.7) | 21, 22, 23 |
+| C | J15 | 9, 10, 20 |
+| D | J16 | 21, 22, 23 |
 
 - Reading the 85 taxels of a GEN4 takes about 2.2 ms at 1 MHz (GEN3 about 1.4 ms), the resultant about 0.2 ms.
   `paxini_test` reads everything of all 4 sensors every 12 ms (about 9 ms with 4 GEN4). `hand_firmware` also reads

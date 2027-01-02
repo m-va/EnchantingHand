@@ -31,7 +31,7 @@ From the [official BOM of the original AmazingHand](https://docs.google.com/spre
 | **Subtotal** | | | | **~$135** |
 
 - An M2 tap is also handy for assembling AmazingHand (see the notes in the official BOM).
-- The official build plugs the SCS0009 straight into the same WaveShare board as the STS3032, and it also plugs straight into the palm board's servo connectors (3-pin, Molex 5264 type). Checked on the old board v0.5.
+- The official build plugs the SCS0009 straight into the same WaveShare board as the STS3032, and it also plugs straight into the palm board's servo connectors (3-pin, Molex 5264 type).
 - The servos run from the board's 6 V (SCS0009 rating 4.8–6 V). The official BOM's 5 V supply is not needed.
 
 ### 1B. AmazingHand Enhanced
@@ -83,7 +83,7 @@ Ready-made boards are also planned.
 
 \*\* **Either the GEN4 or the GEN3 Paxini sensor can be used.**
 - Both fit the fingertip part (`Fingertip_S2015`) with the same four M1.4 × 3 screws. According to the manuals, the connector (DF53) and the pinout are also the same.
-- The Teensy sketch and the PC viewer support both. For a GEN3, set `SENSOR_GEN` of its connector to 3 (it can be mixed with GEN4) ([Software guide](software/README.md#example-1-tactile-sensors-as-text)). The GEN3 support follows the manual and has not been tested on a real sensor yet.
+- The Teensy sketch and the PC viewer support both. For a GEN3, set `SENSOR_GEN` of its connector to 3 (it can be mixed with GEN4) ([Software page](software/README.md#example-1-tactile-sensors-as-text)). The GEN3 support follows the manual and has not been tested on a real sensor yet.
 - AliExpress prices change a lot (late November 2026: GEN4 ¥8,228 ≈ $55, GEN3 ¥8,735 ≈ $58 on the Japanese site; about a week earlier they were around ¥6,000–7,000).
 
 - The quantities are for two sensors. For four, you need 4 sensors and cables. All four fingers are slim ones, so the screws are for four in either case (fingers without a sensor get a [dummy pad](mechanical/FINGER.md#what-you-need-per-finger)).

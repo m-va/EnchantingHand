@@ -85,7 +85,7 @@ AmazingHand の指を細い丸い指（幅 16.2 × 高さ 18.3 mm。元は 23.8 
 <td width="470" align="center"><img src="images/assembly/finger_4.png" alt="4" width="329"></td>
 <td valign="top">
 
-**4.** 元の手順どおり、指先と `Finger_Proximal_ball_x4`、Link、Gimbal を軸とピンで組みます。
+**4.** AmazingHand の公式の手順（[Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced)、[オリジナル](https://github.com/pollen-robotics/AmazingHand)）どおり、指先と `Finger_Proximal_ball_x4`、Link、Gimbal を軸とピンで組みます。
 
 </td>
 </tr>
@@ -113,7 +113,7 @@ AmazingHand の指を細い丸い指（幅 16.2 × 高さ 18.3 mm。元は 23.8 
 <td width="470" align="center"><img src="images/assembly/finger_done.png" alt="7" width="130"></td>
 <td valign="top">
 
-**7.** AmazingHand の公式の手順どおり、`Finger_Frame` にサーボ2個と指を付け、ロッドでつなぎます。
+**7.** 公式の手順どおり、`Finger_Frame` にサーボ2個と指を付け、ロッドでつなぎます。
 
 - 親指回転版の親指では、ここは飛ばします。サーボは専用の枠に付けます（[親指回転版の組み立て](ROTATING_THUMB.ja.md#組み立て)）。
 
@@ -123,7 +123,7 @@ AmazingHand の指を細い丸い指（幅 16.2 × 高さ 18.3 mm。元は 23.8 
 <td width="470" align="center"><img src="images/assembly/finger_7.png" alt="8" width="99"></td>
 <td valign="top">
 
-**8.** 根元側に出たケーブルを付け根のカバーの中に通し、手のひらへ通します。付属のケーブルは基板まで届かないので、継ぎ足します（[ハードウェア編](../electronics/README.ja.md#センサケーブルの延長継ぎ足し)）。
+**8.** 根元側に出たケーブルを付け根のカバーの中に通し、手のひらへ通します。付属のケーブルは基板まで届かないので、継ぎ足します（[電気のページ](../electronics/README.ja.md#センサケーブルの延長継ぎ足し)）。
 
 </td>
 </tr>
@@ -174,7 +174,6 @@ AmazingHand の指を細い丸い指（幅 16.2 × 高さ 18.3 mm。元は 23.8 
 
 - 指先の腹側を覆い、プラグとケーブルの部屋をふさぐカバーです。
 - 付け方は根元側の腹側のカバーと同じで、ケーブル側を **M1.4 × 3 なべタッピングネジ 1 本**（センサと同じネジ）で留めます。
-- `Fingertip_S2015` と `Fingertip_Cover_S2015` は、同じ版どうしで使ってください。2026-12-24 に形とネジの位置を変えたので、それより前に印刷したものとは組み合わせられません。
 - PLA または PETG。平らな面をベッドに置いて印刷します。サポートは要りません。
 
 ### Dummy_S2015_TPU（センサのない指用のパッド）

@@ -85,7 +85,7 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 <td width="470" align="center"><img src="images/assembly/finger_4.png" alt="4" width="329"></td>
 <td valign="top">
 
-**4.** Assemble the fingertip, `Finger_Proximal_ball_x4`, Link and Gimbal with the axles and pins, as in the original instructions.
+**4.** Assemble the fingertip, `Finger_Proximal_ball_x4`, Link and Gimbal with the axles and pins, following the official AmazingHand guide ([Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced), [original](https://github.com/pollen-robotics/AmazingHand)).
 
 </td>
 </tr>
@@ -113,7 +113,7 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 <td width="470" align="center"><img src="images/assembly/finger_done.png" alt="7" width="130"></td>
 <td valign="top">
 
-**7.** Following the official AmazingHand guide, fit the two servos and the finger to the `Finger_Frame` and connect the rods.
+**7.** Following the official guide, fit the two servos and the finger to the `Finger_Frame` and connect the rods.
 
 - Skip this step for the thumb of the rotating-thumb version, whose servos go into their own frame ([rotating-thumb assembly](ROTATING_THUMB.md#assembly)).
 
@@ -123,7 +123,7 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 <td width="470" align="center"><img src="images/assembly/finger_7.png" alt="8" width="99"></td>
 <td valign="top">
 
-**8.** Run the cable coming out at the base through the base cover and on to the palm. The supplied cable does not reach the board, so lengthen it ([Electronics guide](../electronics/README.md#extending-the-sensor-cables-splicing)).
+**8.** Run the cable coming out at the base through the base cover and on to the palm. The supplied cable does not reach the board, so lengthen it ([Electronics page](../electronics/README.md#extending-the-sensor-cables-splicing)).
 
 </td>
 </tr>
@@ -174,7 +174,6 @@ Below, looking at the finger from its base, the side the sensor cable runs on is
 
 - Covers the pad side of the fingertip and closes the pocket for the plug and cable.
 - Fitted like the palm-side cover of the base segment; the cable side is held by **one M1.4 × 3 pan-head self-tapping screw** (the same screw as for the sensor).
-- Use `Fingertip_S2015` with `Fingertip_Cover_S2015` from the same version. Their shape and screw positions changed on 2026-12-24, so they do not fit parts printed from earlier files.
 - PLA or PETG. Print it with its flat face on the bed; no supports needed.
 
 ### Dummy_S2015_TPU (pad for fingers without a sensor)

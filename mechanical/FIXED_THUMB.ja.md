@@ -6,9 +6,9 @@
 
 [3D で動かす](https://m-va.github.io/EnchantingHand/?v=fixed&lang=ja)
 
-**AmazingHand Enhanced** と **オリジナルの AmazingHand** 用の印刷部品です。2027年1月1日に、両方とも形を大きく変えました。4本とも同じ指で、付け根に球状のカバーが付きます。指の部品は両方共通で、手のひらの部品4つだけが違います。指の部品と組み立ては[指のページ](FINGER.ja.md)にまとめています。
+**AmazingHand Enhanced** と **オリジナルの AmazingHand** 用の印刷部品です。4本とも同じ指で、付け根に球状のカバーが付きます。指の部品は両方共通で、手のひらの部品4つだけが違います。指の部品と組み立ては[指のページ](FINGER.ja.md)にまとめています。
 
-**これらの部品は計算で確かめただけで、まだ印刷も組み立てもしていません。** 前の形の部品は、変更前のページにあります（[Enhanced 用](https://github.com/m-va/EnchantingHand/blob/e132902/mechanical/FIXED_THUMB.ja.md)、[オリジナル用](https://github.com/m-va/EnchantingHand/blob/f4dbb15/mechanical/FIXED_THUMB.ja.md)）。
+**これらの部品は計算で確かめただけで、まだ印刷も組み立てもしていません。**
 
 どれも Pollen Robotics の **AmazingHand**（https://github.com/pollen-robotics/AmazingHand 、CC BY 4.0）の部品を改変したもので、
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) で公開します。
@@ -32,7 +32,7 @@
 <tr><td width="170" align="center"><img src="images/ball_Finger_Palm_Cover.png" width="130" alt="Finger_Palm_Cover_ball_x4"></td><td><a href="finger/Finger_Palm_Cover_ball_x4.stl"><code>finger/Finger_Palm_Cover_ball_x4.stl</code></a></td><td><code>Proximal_Shell</code></td><td>4</td><td>腹側のカバー。4本とも同じ</td></tr>
 </table>
 
-- **同じフォルダの手のひら4つと、指の根元側2種は、必ず組で使ってください。** Enhanced 用とオリジナル用の手のひらの部品、2027年1月1日より前の部品（`Proximal_Slim` と `Palm_Cover` を含む）、[親指回転版](ROTATING_THUMB.ja.md)の手のひらの部品とは混ぜられません。指の根元側2種と Enhanced 用の Top_Shell は、親指回転版のもの（`Finger_*_ball_x3`、`R-Top_Shell_pcbmount_thumb`）と同じ形です。
+- **同じフォルダの手のひら4つと、指の根元側2種は、必ず組で使ってください。** Enhanced 用とオリジナル用の手のひらの部品、[親指回転版](ROTATING_THUMB.ja.md)の手のひらの部品とは混ぜられません。指の根元側2種と Enhanced 用の Top_Shell は、親指回転版のもの（`Finger_*_ball_x3`、`R-Top_Shell_pcbmount_thumb`）と同じ形です。
 - 指先の部品と、指の部品の詳しい説明、必要なネジは[指のページ](FINGER.ja.md)にあります。指は4本分要ります。
 - 座標は元の STL と同じです。
 
@@ -74,7 +74,7 @@ Enhanced 用もオリジナル用も同じ順です。図は Enhanced 用で、�
 </tr>
 <tr><td colspan="2">
 
-**5.** 手のひら基板を載せ（[ハードウェア編 6.](../electronics/README.ja.md#手全体の組み立て)）、`Top_Shell` を手の甲側からまっすぐかぶせて、元のネジで留めます。
+**5.** 手のひら基板を載せ（[基板の取り付けと配線](../electronics/README.ja.md#基板の取り付けと配線)）、`Top_Shell` を手の甲側からまっすぐかぶせて、元のネジで基板の左右の耳をはさんで留めます。
 
 </td></tr>
 <tr><td colspan="2">
@@ -93,17 +93,16 @@ Enhanced 用もオリジナル用も同じ順です。図は Enhanced 用で、�
 | AmazingHand Enhanced（STS3032） | [`palm/enhanced/`](palm/enhanced/) | ブランチ `Amazing-Hand-Enhanced` | 3か所（手首側の左右と、手先側の長穴） |
 | オリジナルの AmazingHand（SCS0009） | [`palm/original/`](palm/original/) | main ブランチの `cad/` | 3か所（手首側の左右と、手先側の長穴） |
 
-基板の載せ方とサーボケーブルの通し方は [ハードウェア編 6.](../electronics/README.ja.md#6-組み立て) にあります。
+基板の載せ方とサーボケーブルの通し方は、電気のページの[基板の取り付けと配線](../electronics/README.ja.md#基板の取り付けと配線)にあります。
 
 ### AmazingHand Enhanced 用（`palm/enhanced/`）
 
 - 指の付け根を、関節を中心にした球状のカバーで覆い、手のひらと手の甲のカバーをその近くまで伸ばしました。
 - 手のひらのカバーは、曲げた指の近くまで届きます。手の甲のカバーとの合わせ目には段がありません。
-- 基板の載せ方、サーボケーブルの溝、ピンや USB のための形は、前の形と同じです。
 
 **動かせる範囲**（計算）
 
-- **親指の曲げは 75° までにしてください。** 約 76° で指先が手のひらのカバーに当たります。前の形では約 78° でした。サンプルのプログラムはこの範囲を制限しないので、角度を大きくするときは気をつけてください。
+- **親指の曲げは 75° までにしてください。** 約 76° で指先が手のひらのカバーに当たります。サンプルのプログラムはこの範囲を制限しないので、角度を大きくするときは気をつけてください。
 - 片方だけを深く曲げた隣どうしの指を横に寄せると、早く当たります（例：中指を 80° 曲げ、薬指を 15° 曲げたとき、薬指を中指側へ振れるのは約 32° まで）。
 - 親指の指先は人差し指の指先に触れられます。中指と薬指には届きません。
 
@@ -121,7 +120,7 @@ Enhanced 用もオリジナル用も同じ順です。図は Enhanced 用で、�
 形の考え方と[組み立ての順](#組み立て)は、Enhanced 用と同じです。違うのは次の点です。
 
 - **指の開き**：オリジナルは Enhanced より指が開いています（中指 6°、薬指 13.5°）。手のひらと手の甲のカバーを、その開きに合わせた形にし、手首側を 5 mm 短くしました。
-- **動かせる範囲**（計算）：人差し指、中指、薬指は、元の範囲で手のひらの部品に当たらないはずです。**親指の曲げは 75° までにしてください。** 約 76° で指先が手のひらのカバーに当たります。前の形では約 78° でした。隣どうしの指を両方とも横に寄せると当たります（伸ばしたままなら、両方を約 8〜10° ずつ寄せた所まで）。
+- **動かせる範囲**（計算）：人差し指、中指、薬指は、元の範囲で手のひらの部品に当たらないはずです。**親指の曲げは 75° までにしてください。** 約 76° で指先が手のひらのカバーに当たります。隣どうしの指を両方とも横に寄せると当たります（伸ばしたままなら、両方を約 8〜10° ずつ寄せた所まで）。
 - **狭い所**（計算）：親指の付け根は `Wrist_Interface` と手のひらのカバーに約 0.3 mm、指の球は `Hand_Plate` に約 0.4〜0.5 mm、曲げた指は手のひらと手の甲のカバーに約 0.5〜0.7 mm まで近づきます。
 - **まだ確かめていないこと**：部品の強さ、配線、`Hand_Plate` への指の入れ方。
 

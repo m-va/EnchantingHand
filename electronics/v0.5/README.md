@@ -1,8 +1,8 @@
 English | [日本語](README.ja.md)　[← Electronics](../README.md)
 
-# Old board v0.5
+# Servo-only board v0.5
 
-An older version of the board, for servo control only. To make a new board, use the [current version](../README.md).
+A board for driving 8 servos. To use tactile sensors as well, use the [palm board v0.7](../README.md).
 
 > **Do not plug anything into J1/J2.** They are wired wrongly and can damage a tactile sensor.
 
@@ -20,7 +20,7 @@ If your board still has its manufacturing frame, break the frame off first. The 
 
 | File | Contents |
 |---|---|
-| [`manual_v05.pdf`](manual_v05.pdf) | Manual, in Japanese (removing the frame, power check, soldering, servo connection, assembly, differences from the current version) |
+| [`manual_v05.pdf`](manual_v05.pdf) | Manual, in Japanese (removing the frame, power check, soldering, servo connection, assembly) |
 | [`schematic_v05.pdf`](schematic_v05.pdf) | Schematic |
 | [`R-Hand_Plate_pcb_v05board.stl`](R-Hand_Plate_pcb_v05board.stl) | Hand_Plate for fitting v0.5 to the original AmazingHand (right hand). Modified from Pollen Robotics' AmazingHand (CC BY 4.0) |
 

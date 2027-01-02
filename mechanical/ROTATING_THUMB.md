@@ -50,7 +50,7 @@ Left: without the covers. Right: the back of the hand.
 | [`R-Palm_Shell_thumb.stl`](rotating_thumb/R-Palm_Shell_thumb.stl) | 1 | Replaces <code>R-Palm_Shell</code> |
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | Replaces <code>R-Top_Shell</code> |
 
-- Always use these parts as a set. The shapes changed a lot in December 2026, and `R-Palm_Shell_thumb`, `R-Top_Shell_pcbmount_thumb` and `R-Wrist_Interface_pcb_thumb` changed again on January 1, 2027, so do not mix them with parts downloaded before that. On January 2, 2027 `R-Wrist_Interface_pcb_thumb` changed again to take the supplied servo horn instead of printed splines; the other parts did not change. They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
+- Always use these parts as a set. They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
 - All four fingertips are the same as in the fixed-thumb version: [`Fingertip_S2015`](finger/Fingertip_S2015.stl), [`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl), and a sensor or the [dummy pad](finger/Dummy_S2015_TPU.stl) (see the [finger page](FINGER.md)).
 - The Links of the three fingers, all four Gimbals, the Finger_Frames of the three fingers, the axles and the rods are the original AmazingHand Enhanced parts.
 
@@ -161,7 +161,7 @@ Then, with the thumb in the open position, put the shaft of the turning servo in
 <td width="470" align="center"><img src="images/assembly/rotating_10.png" alt="10" width="361"></td>
 <td valign="top">
 
-**10.** Mount the palm board ([Electronics guide, section 6](../electronics/README.md#6-assembly)), then put on `Top_Shell` from the back of the hand and fasten it with the original screws.
+**10.** Mount the palm board ([Mounting and wiring the board](../electronics/README.md#mounting-and-wiring-the-board)), then put on `Top_Shell` from the back of the hand and fasten it with the original screws, clamping the board's two ears.
 
 </td>
 </tr>

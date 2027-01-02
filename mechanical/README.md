@@ -21,15 +21,13 @@ There are two versions, with different thumbs. Click a picture or a name for its
 
 Both pictures show the version for AmazingHand Enhanced, with four slim fingers. The fixed thumb for the original AmazingHand uses the same fingers, only spread a little wider.
 
-**[Finger parts and assembly](FINGER.md)**: the fingers shared by both versions.
-
 **[Move it in 3D](https://m-va.github.io/EnchantingHand/?lang=en)**: switch between the two versions and move the fingers with sliders.
 
 ## Comparison
 
 | | Fixed thumb | Rotating thumb |
 |---|---|---|
-| Status | Released. The parts changed shape on January 1, 2027, and are **not printed or assembled yet** | In design. **Not printed or assembled yet** |
+| Status | Released. **Not printed or assembled yet** | In design. **Not printed or assembled yet** |
 | Hands | AmazingHand Enhanced, original AmazingHand | AmazingHand Enhanced (right hand) |
 | Servos | 8 | 8 |
 | Thumb motion | Bend, side swing | Rotation at the base (0–150°), bend |

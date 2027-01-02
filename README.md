@@ -20,8 +20,8 @@ The project is developed in three parts: **electronics** (the palm board that dr
 <td align="center"><a href="mechanical/README.md"><img src="mechanical/images/hand_rotating_thumb.png" alt="The hand with the rotating thumb" height="180"></a></td>
 </tr>
 <tr valign="top">
-<td>Palm board with a Teensy 4.0, connectors for 8 servos and up to 4 tactile sensors, and USB-C PD power. KiCad project, Gerbers and JLCPCB data, circuit and Teensy pins, ordering, soldering, installation (Hardware guide).</td>
-<td>Teensy sketch that reads the two tactile sensors, and a PC viewer for the taxel maps and forces. Running the AmazingHand servo examples from the PC or on the Teensy alone. Extra: finger linkage viewer (Software guide).</td>
+<td>Palm board with a Teensy 4.0, connectors for 8 servos and up to 4 tactile sensors, and USB-C PD power. KiCad project, Gerbers and JLCPCB data, circuit and Teensy pins, ordering, soldering, installation.</td>
+<td>Teensy sketch that reads the two tactile sensors, and a PC viewer for the taxel maps and forces. Running the AmazingHand servo examples from the PC or on the Teensy alone. Extra: finger linkage viewer.</td>
 <td>Palm parts modified to hold the board (for Enhanced and for the original), and slim fingers whose tips can hold the tactile sensor. A version with a thumb that rotates from its base is in design.</td>
 </tr>
 </table>
@@ -31,7 +31,7 @@ To build: make the board (1), check the sensors (2), and print the parts (3) for
 > **Status (2026-12)**
 > - Works with both **AmazingHand Enhanced (STS3032 servos)** and the **original AmazingHand (SCS0009 servos)**. The board is the same; the printed palm parts differ.
 >   On both hands the board is held at three points (the two bottom corners in the board pictures and the slot at the top) ([Mechanical](mechanical/FIXED_THUMB.md#for-the-original-amazinghand-palmoriginal)).
-> - The board (v0.7) has been tested on real hardware with one tactile sensor connected. **Two sensors at the same time do not read correctly yet; this is being investigated.** Servos have been tested only on the old board v0.5.
+> - The board (v0.7) has been tested on real hardware with one tactile sensor connected. **Two sensors at the same time do not read correctly yet; this is being investigated.** Servos have been tested only on the [servo-only board v0.5](electronics/v0.5/README.md).
 > - Of the examples with servos ([Software](software/README.md), examples 3–10), example 3 (one finger) and example 4 (the whole hand with `ah_demo`, and the 3D view in the viewer) have been tested on real hardware with SCS0009 servos. The others have only been checked by compiling or with simulated data.
 
 ## What you need (overview)
@@ -63,7 +63,7 @@ Also needed:
 
 The sensor communication follows Paxini's user manual (supplied with the product).
 **Paxini's files (manual, example code, 3D models, taxel coordinate tables, etc.) are not included in this repository.**
-To show the taxels at their real positions, the viewer uses `PX6AX-GEN4-DP-S2015-Elite.xlsx` from the product bundle ([Software guide](software/README.md#2-add-the-taxel-coordinate-table)).
+To show the taxels at their real positions, the viewer uses `PX6AX-GEN4-DP-S2015-Elite.xlsx` from the product bundle ([Software page](software/README.md#2-add-the-taxel-coordinate-table)).
 
 This is a personal project and is not affiliated with Pollen Robotics, Paxini, or PJRC.
 

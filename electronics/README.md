@@ -1,6 +1,6 @@
 English | [日本語](README.ja.md) · [← Top page](../README.md)
 
-# Electronics: palm board (Hardware guide)
+# Electronics: palm board
 
 We developed a palm board that connects **8 servos and up to 4 Paxini tactile sensors to a Teensy 4.0** and fits inside the palm of both AmazingHand Enhanced and the original AmazingHand.
 The hand needs no external controller: just a USB-C charger for power and a USB cable to the PC.
@@ -17,9 +17,9 @@ The design is open (KiCad project, Gerbers, JLCPCB data), so you can order the b
 This page has two parts:
 
 - **[About the board](#about-the-board)**: board images, circuit, Teensy pin usage
-- **[Build steps](#build-steps)**: what you need → ordering → power check → soldering → assembly
+- **[Build steps](#build-steps)**: what you need → ordering → power check → soldering → installation
 
-For building AmazingHand itself, follow the official guide ([Enhanced](https://github.com/pollen-robotics/AmazingHand/tree/Amazing-Hand-Enhanced), [original](https://github.com/pollen-robotics/AmazingHand)).
+The printed parts and the assembly of the hand are on the [Mechanical page](../mechanical/README.md).
 
 ## About the board
 
@@ -36,7 +36,7 @@ For building AmazingHand itself, follow the official guide ([Enhanced](https://g
 
 ### Testing status
 
-This board (v0.7) has been tested on real hardware with one tactile sensor at a time, on J1 and on J2. Two sensors at the same time do not read correctly yet; this is being investigated. J15/J16 and the servos have not been tested on this board (the servos were tested on the [old board v0.5](v0.5/README.md)). On your first board, always do the [first power check](#3-first-power-check).
+This board (v0.7) has been tested on real hardware with one tactile sensor at a time, on J1 and on J2. Two sensors at the same time do not read correctly yet; this is being investigated. J15/J16 and the servos have not been tested on this board (the servos were tested on the [servo-only board v0.5](v0.5/README.md)). On your first board, always do the [first power check](#3-first-power-check).
 
 ### Circuit
 
@@ -86,7 +86,7 @@ With four sensors, all of them share one SPI bus. At 1 MHz, reading every taxel 
 | [`palm/`](palm/) | KiCad 10 project of the palm board (4 layers, 1.6 mm, about 53 × 51.5 mm), routed. `palm.pretty/` has the custom footprints (Teensy 4.0 THT, Hirose DF53-8S-0.6H, slot) |
 | [`palm/fab/`](palm/fab/) | Manufacturing data: Gerbers, JLCPCB BOM / CPL, list of hand-soldered parts |
 | [`images/`](images/) | Board renders and the schematic PDF |
-| [`v0.5/`](v0.5/README.md) | Manual and schematic of the old board v0.5 (servo control only) |
+| [`v0.5/`](v0.5/README.md) | Manual and schematic of the servo-only board v0.5 |
 
 ## Build steps
 
@@ -105,20 +105,10 @@ Stores and prices are in the [bill of materials (BOM)](../BOM.md).
 | DF53 cable (8 pin, supplied) | 2 | Supplied with the sensor (about 130 mm). Too short to reach the board, so it is lengthened ([6.](#extending-the-sensor-cables-splicing)) |
 | Wire for the extension, about AWG30 stranded; heat-shrink tubing Ø1.5 / Ø6.5 mm | as needed | Splicing the sensor cables (8 wires × about 10 cm × 2) |
 | Servos: Feetech STS3032 (Enhanced) or SCS0009 (original) | 8 | AmazingHand servos with 3-pin cables (Molex 5264 on the STS3032; the SCS0009 plugs straight in too) |
+| Self-tapping screw 2.5 × 10 | 1 | Mounting the board ([6.](#mounting-and-wiring-the-board)) |
 | Power | 1 | USB-C PD charger or power bank (with **9 V output**) |
 | 1.27 mm pin header | optional | J13 (UART4), J14 (PROG button) |
 | Multimeter | 1 | For the power check |
-
-#### Screws
-
-The board is fixed at the same three points in Enhanced and in the original hand. The only new screw is the one for the slot.
-
-- **Bottom left and right holes** (the bottom corners in the board pictures): clamped by the original screws that hold the Top_Shell, through the board's ears.
-- **Top slot** (above sensor connector J1): replace the wrist-side screw of the middle finger's Finger_Frame (self-tapping 2.5 × 8) with a **2.5 × 10** and clamp the board with it. The screw sits at the right end of the slot on Enhanced and at the left end on the original.
-
-#### Printed parts
-
-Four palm parts are replaced to hold the board (there is a set for [Enhanced](../mechanical/palm/enhanced/) and one for the [original](../mechanical/palm/original/)), and all four fingers get slim ones that can hold the sensor. See the [fixed-thumb](../mechanical/FIXED_THUMB.md) and [finger](../mechanical/FINGER.md) pages.
 
 ### 2. Ordering the board (JLCPCB)
 
@@ -192,7 +182,7 @@ Do this after the power check in 3. gives the right values.
 
 ### 5. Reading the sensors
 
-Before the board goes into the hand, you can try it with just the board, the Teensy and the tactile sensors. After [setting up](../software/README.md#setting-up) as in the [Software guide](../software/README.md), check with examples 1 and 2 that the sensors can be read.
+Before the board goes into the hand, you can try it with just the board, the Teensy and the tactile sensors. After [setting up](../software/README.md#setting-up) as on the [Software page](../software/README.md), check with examples 1 and 2 that the sensors can be read.
 
 | Software | What it does |
 |---|---|
@@ -201,12 +191,12 @@ Before the board goes into the hand, you can try it with just the board, the Tee
 
 The examples with servos can be tried as soon as one finger is built ([6.](#testing-with-one-finger)).
 
-### 6. Assembly
+### 6. Installation
 
 #### Testing with one finger
 
 Once one index finger is built ([finger assembly](../mechanical/FINGER.md#assembly); servo IDs 1 and 2, see [setting the IDs](../software/README.md#servo-preparation-set-the-ids)), run it before it goes into the hand. Leave the board on the desk and plug the two servos into the servo connectors (J3–J10) on the bottom of the board. All 8 are on one bus, so any connector works.
-These examples in the Software guide need only these two servos:
+These examples need only these two servos:
 
 | Example | What it does |
 |---|---|
@@ -218,17 +208,19 @@ These examples in the Software guide need only these two servos:
 
 With the sensor on the fingertip, the cable is not lengthened yet, so keep the board right next to the base of the finger.
 
-#### Assembling the whole hand
+#### Mounting and wiring the board
 
-1. Build AmazingHand following the official guide, but use the STLs from this repository (Enhanced or original set) for Hand_Plate, Top_Shell, Wrist_Interface, Palm_Shell, and the finger bases. The order is different too, so read the [mechanical page](../mechanical/FIXED_THUMB.md#assembly) first.
-2. **Lay the servo cables in the grooves.** Route each cable from the wrist end of its servo down through the gap at the wrist end of the servo into the groove on top of the Hand_Plate. It passes under the top edge of the board and comes out into the space on the palm side.
+Do this while building the hand ([fixed thumb](../mechanical/FIXED_THUMB.md#assembly), [rotating thumb](../mechanical/ROTATING_THUMB.md#assembly)), before the Top_Shell goes on.
+
+1. **Lay the servo cables in the grooves.** Route each cable from the wrist end of its servo down through the gap at the wrist end of the servo into the groove on top of the Hand_Plate. It passes under the top edge of the board and comes out into the space on the palm side.
    - The connectors do not have to go through any hole. Just drop the cables into the grooves from above before fitting the board.
    - The cable of the middle finger's left servo goes sideways through the gap at the wrist end of the servos and joins the right-hand groove.
-3. Plug the servo connectors into the servo connectors (J3–J10, any of them) on the bottom of the board.
-4. Pass the sensor cables through the board's cable hole (10 × 3.8 mm) and plug them into DF53 J1 (sensor A) and J2 (sensor B). The supplied cables are short, so lengthen them first (see below).
+2. Plug the servo connectors into the servo connectors (J3–J10, any of them) on the bottom of the board.
+3. Pass the sensor cables through the board's cable hole (10 × 3.8 mm) and plug them into DF53 J1 (sensor A) and J2 (sensor B). The supplied cables are short, so [lengthen them](#extending-the-sensor-cables-splicing) first.
    - Sensors C and D (if used) go into J15/J16 on the bottom of the board. Plug them in before fitting the board, like the servo connectors; they do not go through the cable hole.
-5. Place the board on the Hand_Plate (at the height of the top of the Wrist_Interface) and clamp the top slot with the middle finger frame's wrist-side screw (2.5 × 10). The screw sits at the right end of the slot on Enhanced and at the left end on the original.
-6. Fit the Top_Shell and fasten it with its original screws, clamping the board's two bottom ears. The Teensy micro-USB and the USB-C are reachable through the cut-outs on the wrist side of the Top_Shell.
+4. Place the board on the Hand_Plate (at the height of the top of the Wrist_Interface). Replace the wrist-side screw of the middle finger's Finger_Frame (2.5 × 8) with a **2.5 × 10** and clamp the board's top slot with it. The screw sits at the right end of the slot on Enhanced and at the left end on the original.
+
+The board's two bottom ears are clamped by the original screws when the Top_Shell goes on.
 
 #### Extending the sensor cables (splicing)
 
@@ -237,7 +229,7 @@ So the cable is cut and lengthened with thin wire.
 
 You need: 8 pieces of thin stranded wire, about AWG30, 10 cm each (different colors help), heat-shrink tubing Ø1.5 mm (for 16 joints) and Ø6.5 mm (about 4 cm, over the whole splice).
 
-1. Build the finger first, lay the cable in the finger's grooves, fit the covers, and bring it out to the palm side past the outer end of the MCP axle (see [finger assembly](../mechanical/FINGER.md#assembly)).
+1. First [build the finger](../mechanical/FINGER.md#assembly) and bring the cable out to the palm side.
 2. Cut the cable leaving about 30 mm on the board-side plug. About 100 mm stays on the sensor side, so the splice sits around the base of the finger (on the palm side of the MCP joint). Never put the splice inside a finger joint.
 3. Find the length to add by laying the cable to the board and measuring.
 4. Splice each wire to the same wire of the other piece (do not swap any). The cable connects pin 1 at one end to pin 8 at the other; J1/J2/J15/J16 are made for that.
@@ -250,7 +242,7 @@ SPI runs at 1 MHz, so 20–25 cm in total should be fine. Lightly twisting the S
 
 ### 7. Next step
 
-The remaining examples (`ah_demo` of example 4, examples 7, 9 and 10) use the whole hand. Try them in the [Software guide](../software/README.md).
+The remaining examples (`ah_demo` of example 4, examples 7, 9 and 10) use the whole hand. Try them on the [Software page](../software/README.md).
 
 ---
 

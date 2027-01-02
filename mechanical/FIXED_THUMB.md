@@ -8,9 +8,9 @@ English | [日本語](FIXED_THUMB.ja.md) · [← Mechanical](README.md)
 
 Printed parts for **AmazingHand Enhanced** and the **original AmazingHand**: palm parts that hold the palm board, and slim fingers that can hold a tactile sensor.
 
-Both sets changed shape a lot on January 1, 2027. All four fingers are now the same, with ball-shaped covers at their bases. The finger parts are shared; only the four palm parts differ between Enhanced and the original. The finger parts and their assembly are on the [finger page](FINGER.md).
+All four fingers are the same, with ball-shaped covers at their bases. The finger parts are shared; only the four palm parts differ between Enhanced and the original. The finger parts and their assembly are on the [finger page](FINGER.md).
 
-**These parts have only been checked by calculation. They have not been printed or assembled yet.** The previous parts are on the pages before the change ([Enhanced](https://github.com/m-va/EnchantingHand/blob/e132902/mechanical/FIXED_THUMB.md), [original](https://github.com/m-va/EnchantingHand/blob/f4dbb15/mechanical/FIXED_THUMB.md)).
+**These parts have only been checked by calculation. They have not been printed or assembled yet.**
 
 All parts are modified from Pollen Robotics' **AmazingHand** (https://github.com/pollen-robotics/AmazingHand, CC BY 4.0)
 and are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -34,7 +34,7 @@ and are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 <tr><td width="170" align="center"><img src="images/ball_Finger_Palm_Cover.png" width="130" alt="Finger_Palm_Cover_ball_x4"></td><td><a href="finger/Finger_Palm_Cover_ball_x4.stl"><code>finger/Finger_Palm_Cover_ball_x4.stl</code></a></td><td><code>Proximal_Shell</code></td><td>4</td><td>Palm-side cover. Same part for all four fingers</td></tr>
 </table>
 
-- **Always use the four palm parts from one folder together with the two finger-base parts as a set.** Do not mix the Enhanced and original palm parts, and do not use them with parts from before January 1, 2027 (including `Proximal_Slim` and `Palm_Cover`) or with the palm parts of the [rotating thumb](ROTATING_THUMB.md). The two finger-base parts and the Enhanced Top_Shell have the same shapes as those of the rotating thumb (`Finger_*_ball_x3`, `R-Top_Shell_pcbmount_thumb`).
+- **Always use the four palm parts from one folder together with the two finger-base parts as a set.** Do not mix the Enhanced and original palm parts, and do not use them with the palm parts of the [rotating thumb](ROTATING_THUMB.md). The two finger-base parts and the Enhanced Top_Shell have the same shapes as those of the rotating thumb (`Finger_*_ball_x3`, `R-Top_Shell_pcbmount_thumb`).
 - The fingertip parts, details of the finger parts and the screws you need are on the [finger page](FINGER.md). You need enough for four fingers.
 - Coordinates are the same as the original STLs.
 
@@ -76,7 +76,7 @@ The order is the same for Enhanced and the original. The pictures show Enhanced,
 </tr>
 <tr><td colspan="2">
 
-**5.** Fit the palm board ([Electronics guide, section 6](../electronics/README.md#assembling-the-whole-hand)), then lower `Top_Shell` straight on from the back of the hand and fasten it with the original screws.
+**5.** Fit the palm board ([Mounting and wiring the board](../electronics/README.md#mounting-and-wiring-the-board)), then lower `Top_Shell` straight on from the back of the hand and fasten it with the original screws, clamping the board's two ears.
 
 </td></tr>
 <tr><td colspan="2">
@@ -95,17 +95,16 @@ The palm parts of Enhanced and the original have different shapes. Use all four 
 | AmazingHand Enhanced (STS3032) | [`palm/enhanced/`](palm/enhanced/) | branch `Amazing-Hand-Enhanced` | 3 (two on the wrist side, the slot on the finger side) |
 | Original AmazingHand (SCS0009) | [`palm/original/`](palm/original/) | `cad/` on the main branch | 3 (two on the wrist side, the slot on the finger side) |
 
-How to fit the board and route the servo cables is in the [Electronics guide, section 6](../electronics/README.md#6-assembly).
+How to fit the board and route the servo cables is on the Electronics page, under [Mounting and wiring the board](../electronics/README.md#mounting-and-wiring-the-board).
 
 ### For AmazingHand Enhanced (`palm/enhanced/`)
 
 - The finger bases are covered by ball-shaped covers centred on the joints, and the palm and back covers reach close to them.
 - The palm cover comes close to the bent fingers. Its joint with the back cover has no step.
-- The way the board is held, the servo cable grooves, and the shapes for the pins and USB connectors are as before.
 
 **Range of motion** (calculated)
 
-- **Keep the thumb bend within 75°.** At about 76° the fingertip touches the palm cover (about 78° with the previous shape). The example programs do not enforce this limit, so take care when you raise the angles.
+- **Keep the thumb bend within 75°.** At about 76° the fingertip touches the palm cover. The example programs do not enforce this limit, so take care when you raise the angles.
 - When only one of two neighbouring fingers is deeply bent, they touch earlier as they swing together (for example, with the middle finger bent 80° and the ring finger 15°, the ring finger can swing only about 32° towards the middle finger).
 - The thumb tip can touch the tip of the index finger. It does not reach the middle and ring fingers.
 
@@ -123,7 +122,7 @@ The board is the same as for Enhanced and is fixed the same way: its two wrist-s
 The design and the [order of assembly](#assembly) are the same as for Enhanced. The differences are:
 
 - **Finger spread**: the fingers of the original are spread wider than on Enhanced (middle 6°, ring 13.5°). The palm and back covers are shaped for this spread, and the wrist end is 5 mm shorter.
-- **Range of motion** (calculated): the index, middle and ring fingers should not touch the palm parts within their normal range. **Keep the thumb bend within 75°.** At about 76° the fingertip touches the palm cover (about 78° with the previous shape). Two neighbouring fingers touch when both swing towards each other (when straight, after about 8 to 10° each).
+- **Range of motion** (calculated): the index, middle and ring fingers should not touch the palm parts within their normal range. **Keep the thumb bend within 75°.** At about 76° the fingertip touches the palm cover. Two neighbouring fingers touch when both swing towards each other (when straight, after about 8 to 10° each).
 - **Tight places** (calculated): about 0.3 mm between the thumb base and both `Wrist_Interface` and the palm cover, about 0.4 to 0.5 mm between the balls of the fingers and `Hand_Plate`, and about 0.5 to 0.7 mm between the bent fingers and the palm and back covers.
 - **Not checked yet**: the strength of the parts, the wiring, and how the fingers go into `Hand_Plate`.
 
