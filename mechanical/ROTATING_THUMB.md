@@ -51,13 +51,13 @@ Left: without the covers. Right: the back of the hand.
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | Replaces <code>R-Top_Shell</code> |
 
 - Always use these parts as a set. The shapes changed a lot in December 2026, and `R-Palm_Shell_thumb`, `R-Top_Shell_pcbmount_thumb` and `R-Wrist_Interface_pcb_thumb` changed again on January 1, 2027, so do not mix them with parts downloaded before that. On January 2, 2027 `R-Wrist_Interface_pcb_thumb` changed again to take the supplied servo horn instead of printed splines; the other parts did not change. They cannot be mixed with the palm parts of the [fixed-thumb version](FIXED_THUMB.md).
-- All four fingertips are the same as in the fixed-thumb version: [`Fingertip_S2015`](finger/Fingertip_S2015.stl), [`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl), and a sensor or the [dummy pad](finger/Dummy_S2015_TPU.stl) (see [Fingertip](FIXED_THUMB.md#fingertip_s2015)).
+- All four fingertips are the same as in the fixed-thumb version: [`Fingertip_S2015`](finger/Fingertip_S2015.stl), [`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl), and a sensor or the [dummy pad](finger/Dummy_S2015_TPU.stl) (see the [finger page](FINGER.md)).
 - The Links of the three fingers, all four Gimbals, the Finger_Frames of the three fingers, the axles and the rods are the original AmazingHand Enhanced parts.
 
 ### Printing
 
-- Standing the finger base segments and their covers on the fingertip end leaves the least area to support. Add supports under the flare of the ball.
-- The covers have thin walls in places. Remove the supports slowly.
+- For the finger parts, see [Printing on the finger page](FINGER.md#printing).
+- The thumb base covers and other covers have thin walls in places. Remove the supports slowly.
 
 ## Extra hardware
 
@@ -71,7 +71,7 @@ Left: without the covers. Right: the back of the hand.
 | 2 × 16 self-tapping screw | 1 | Joins the two base covers |
 | M2 × 5 machine screw (head 4 mm or less in diameter) | 4 | Horn of the turning servo |
 | Round metal horn supplied with the servo | 1 | Turning servo. Disc 18 mm in diameter and 2 mm thick, 4.5 mm high in all, eight M2 threads on a 12 mm circle. Check the size of your horn before printing |
-| Screws for the slim fingers | for 4 fingers | Same as [in the fixed-thumb version](FIXED_THUMB.md#what-you-need-per-finger) |
+| Screws for the slim fingers | for 4 fingers | See [What you need on the finger page](FINGER.md#what-you-need-per-finger) |
 
 See the [BOM](../BOM.md#3-parts-added-by-the-rotating-thumb) for where to buy them and prices.
 
@@ -85,10 +85,10 @@ In the pictures, orange marks the parts added in that step, and the blue arrows 
 
 <table>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_1.png" alt="1" width="282"></td>
+<td width="470" align="center"><img src="images/assembly/finger_done.png" alt="1" width="100"></td>
 <td valign="top">
 
-**1.** Build the three fingers with the new base segments and covers.
+**1.** Build three fingers: index, middle and ring. See the [finger page](FINGER.md#assembly).
 
 </td>
 </tr>
@@ -137,7 +137,7 @@ Then, with the thumb in the open position, put the shaft of the turning servo in
 <td width="470" align="center"><img src="images/assembly/rotating_7.png" alt="7" width="300"></td>
 <td valign="top">
 
-**7.** Fit the thumb and the rod. Of the base covers, fit only `Thumb_Base_Cover_Back`: turn the thumb to 135–150° and fasten it with one 2 × 8 screw. Leave `Thumb_Base_Cover_Palm` off for now; with it on, `Palm_Shell` does not go in.
+**7.** Build the thumb as shown on the [finger page](FINGER.md#assembly), then fit it together with the rod. Of the base covers, fit only `Thumb_Base_Cover_Back`: turn the thumb to 135–150° and fasten it with one 2 × 8 screw. Leave `Thumb_Base_Cover_Palm` off for now; with it on, `Palm_Shell` does not go in.
 
 </td>
 </tr>

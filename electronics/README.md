@@ -118,7 +118,7 @@ The board is fixed at the same three points in Enhanced and in the original hand
 
 #### Printed parts
 
-Four palm parts are replaced to hold the board (there is a set for [Enhanced](../mechanical/palm/enhanced/) and one for the [original](../mechanical/palm/original/)), and all four fingers get slim ones that can hold the sensor. See [Mechanical](../mechanical/FIXED_THUMB.md).
+Four palm parts are replaced to hold the board (there is a set for [Enhanced](../mechanical/palm/enhanced/) and one for the [original](../mechanical/palm/original/)), and all four fingers get slim ones that can hold the sensor. See the [fixed-thumb](../mechanical/FIXED_THUMB.md) and [finger](../mechanical/FINGER.md) pages.
 
 ### 2. Ordering the board (JLCPCB)
 
@@ -205,7 +205,7 @@ The examples with servos can be tried as soon as one finger is built ([6.](#test
 
 #### Testing with one finger
 
-Once one index finger is built (servo IDs 1 and 2, see [setting the IDs](../software/README.md#servo-preparation-set-the-ids)), run it before it goes into the hand. Leave the board on the desk and plug the two servos into the servo connectors (J3–J10) on the bottom of the board. All 8 are on one bus, so any connector works.
+Once one index finger is built ([finger assembly](../mechanical/FINGER.md#assembly); servo IDs 1 and 2, see [setting the IDs](../software/README.md#servo-preparation-set-the-ids)), run it before it goes into the hand. Leave the board on the desk and plug the two servos into the servo connectors (J3–J10) on the bottom of the board. All 8 are on one bus, so any connector works.
 These examples in the Software guide need only these two servos:
 
 | Example | What it does |
@@ -220,7 +220,7 @@ With the sensor on the fingertip, the cable is not lengthened yet, so keep the b
 
 #### Assembling the whole hand
 
-1. Build AmazingHand following the official guide, but use the STLs from this repository (Enhanced or original set) for Hand_Plate, Top_Shell, Wrist_Interface, Palm_Shell, and the finger bases. The order is different too, so read the [mechanical page](../mechanical/FIXED_THUMB.md#for-amazinghand-enhanced-palmenhanced) first.
+1. Build AmazingHand following the official guide, but use the STLs from this repository (Enhanced or original set) for Hand_Plate, Top_Shell, Wrist_Interface, Palm_Shell, and the finger bases. The order is different too, so read the [mechanical page](../mechanical/FIXED_THUMB.md#assembly) first.
 2. **Lay the servo cables in the grooves.** Route each cable from the wrist end of its servo down through the gap at the wrist end of the servo into the groove on top of the Hand_Plate. It passes under the top edge of the board and comes out into the space on the palm side.
    - The connectors do not have to go through any hole. Just drop the cables into the grooves from above before fitting the board.
    - The cable of the middle finger's left servo goes sideways through the gap at the wrist end of the servos and joins the right-hand groove.
@@ -237,7 +237,7 @@ So the cable is cut and lengthened with thin wire.
 
 You need: 8 pieces of thin stranded wire, about AWG30, 10 cm each (different colors help), heat-shrink tubing Ø1.5 mm (for 16 joints) and Ø6.5 mm (about 4 cm, over the whole splice).
 
-1. Build the finger first, lay the cable in the finger's grooves, fit the covers, and bring it out to the palm side past the outer end of the MCP axle (see [Mechanical](../mechanical/FIXED_THUMB.md)).
+1. Build the finger first, lay the cable in the finger's grooves, fit the covers, and bring it out to the palm side past the outer end of the MCP axle (see [finger assembly](../mechanical/FINGER.md#assembly)).
 2. Cut the cable leaving about 30 mm on the board-side plug. About 100 mm stays on the sensor side, so the splice sits around the base of the finger (on the palm side of the MCP joint). Never put the splice inside a finger joint.
 3. Find the length to add by laying the cable to the board and measuring.
 4. Splice each wire to the same wire of the other piece (do not swap any). The cable connects pin 1 at one end to pin 8 at the other; J1/J2/J15/J16 are made for that.

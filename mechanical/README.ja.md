@@ -21,6 +21,8 @@
 
 図はどちらも AmazingHand Enhanced 用で、4本とも細い指です。オリジナルの AmazingHand 用の親指固定版も同じ指で、指の開きだけが少し違います。
 
+**[指の部品と組み立て](FINGER.ja.md)**：2つの版で共通の指です。
+
 **[3D で動かす](https://m-va.github.io/EnchantingHand/?lang=ja)**：2つの版を切り替えて、指の動きをスライダで見られます。
 
 ## 比較

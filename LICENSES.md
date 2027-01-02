@@ -29,7 +29,7 @@ The STL files in `mechanical/palm/` and `mechanical/finger/` are modified versio
 `mechanical/palm/enhanced/` from branch `Amazing-Hand-Enhanced`; `mechanical/palm/original/` and the finger parts `Proximal` and `Distal`
 from `cad/` on the main branch; the palm and back covers in `mechanical/palm/original/` are adapted from the Enhanced ones), whose mechanical design is licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes are listed in
-[mechanical/FIXED_THUMB.md](mechanical/FIXED_THUMB.md).
+[mechanical/FIXED_THUMB.md](mechanical/FIXED_THUMB.md) and [mechanical/FINGER.md](mechanical/FINGER.md).
 `mechanical/rotating_thumb/` is adapted from `Amazing-Hand-Enhanced`, from `cad/` on the main branch and from the parts above; its changes are listed in
 [mechanical/ROTATING_THUMB.md](mechanical/ROTATING_THUMB.md). The 3D page `docs/index.html` contains simplified versions of all these parts and of the original
 `Finger_Frame`, `Link`, `Gimbal`, `Proximal`, `Proximal_Shell`, `Distal` and `Distal_Shell` (its shapes: CC BY 4.0, its code: MIT). Pollen Robotics does not endorse this project.

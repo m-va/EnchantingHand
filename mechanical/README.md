@@ -21,6 +21,8 @@ There are two versions, with different thumbs. Click a picture or a name for its
 
 Both pictures show the version for AmazingHand Enhanced, with four slim fingers. The fixed thumb for the original AmazingHand uses the same fingers, only spread a little wider.
 
+**[Finger parts and assembly](FINGER.md)**: the fingers shared by both versions.
+
 **[Move it in 3D](https://m-va.github.io/EnchantingHand/?lang=en)**: switch between the two versions and move the fingers with sliders.
 
 ## Comparison

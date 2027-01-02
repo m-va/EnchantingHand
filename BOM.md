@@ -86,7 +86,7 @@ Ready-made boards are also planned.
 - The Teensy sketch and the PC viewer support both. For a GEN3, set `SENSOR_GEN` of its connector to 3 (it can be mixed with GEN4) ([Software guide](software/README.md#example-1-tactile-sensors-as-text)). The GEN3 support follows the manual and has not been tested on a real sensor yet.
 - AliExpress prices change a lot (late November 2026: GEN4 ¥8,228 ≈ $55, GEN3 ¥8,735 ≈ $58 on the Japanese site; about a week earlier they were around ¥6,000–7,000).
 
-- The quantities are for two sensors. For four, you need 4 sensors and cables. All four fingers are slim ones, so the screws are for four in either case (fingers without a sensor get a [dummy pad](mechanical/FIXED_THUMB.md#what-you-need-per-finger)).
+- The quantities are for two sensors. For four, you need 4 sensors and cables. All four fingers are slim ones, so the screws are for four in either case (fingers without a sensor get a [dummy pad](mechanical/FINGER.md#what-you-need-per-finger)).
 
 ### Optional
 

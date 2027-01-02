@@ -51,13 +51,13 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 | [`R-Top_Shell_pcbmount_thumb.stl`](rotating_thumb/R-Top_Shell_pcbmount_thumb.stl) | 1 | <code>R-Top_Shell</code> の代わり |
 
 - この一式は必ず組で使ってください。2026年12月に形を大きく変え、2027年1月1日にも `R-Palm_Shell_thumb`、`R-Top_Shell_pcbmount_thumb`、`R-Wrist_Interface_pcb_thumb` を変えたので、それより前にダウンロードした部品とも混ぜられません。2027年1月2日に `R-Wrist_Interface_pcb_thumb` を、溝（セレーション）の印刷をやめてサーボ付属のホーンで留める形に変えました。ほかの部品は変わりません。[親指固定版](FIXED_THUMB.ja.md)の手のひらの部品とは混ぜられません。
-- 指先は4本とも、親指固定版と共通の [`Fingertip_S2015`](finger/Fingertip_S2015.stl)、[`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl) と、センサまたは[ダミーのパッド](finger/Dummy_S2015_TPU.stl)です（[指先の説明](FIXED_THUMB.ja.md#fingertip_s2015指先)）。
+- 指先は4本とも、親指固定版と共通の [`Fingertip_S2015`](finger/Fingertip_S2015.stl)、[`Fingertip_Cover_S2015`](finger/Fingertip_Cover_S2015.stl) と、センサまたは[ダミーのパッド](finger/Dummy_S2015_TPU.stl)です（[指のページ](FINGER.ja.md)）。
 - 3本の指の Link、4本の Gimbal、3本の指の Finger_Frame、軸、ロッドは元の AmazingHand Enhanced と同じです。
 
 ### 印刷
 
-- 指の根元側とそのカバーは、指先側を下に立てる向きが、支えの要る面がいちばん少なくなります。球の広がりの下に支えを付けてください。
-- カバーには壁の薄い所があります。支えはゆっくり外してください。
+- 指の部品は[指のページの「印刷」](FINGER.ja.md#印刷)を見てください。
+- 付け根カバーなどには壁の薄い所があります。支えはゆっくり外してください。
 
 ## 追加で必要なもの
 
@@ -71,7 +71,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 | 2 × 16 タッピングネジ | 1 | 付け根カバーどうし |
 | M2 × 5 小ネジ（頭の直径 4 mm 以下） | 4 | 回転用サーボのホーン |
 | サーボ付属の丸い金属ホーン | 1 | 回転用サーボ。円板の直径 18 mm、厚さ 2 mm、全体の高さ 4.5 mm、M2 のネジ穴 8 つ（直径 12 mm の円の上）。印刷の前に、手元のホーンの寸法を確かめてください |
-| 細い指のネジ | 4本分 | [親指固定版の「必要なもの」](FIXED_THUMB.ja.md#必要なもの指1本あたり)と同じ |
+| 細い指のネジ | 4本分 | [指のページの「必要なもの」](FINGER.ja.md#必要なもの指1本あたり) |
 
 型式、購入先、価格は[部品表](../BOM.ja.md#3-親指回転版で追加する部品)にあります。
 
@@ -85,10 +85,10 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 
 <table>
 <tr>
-<td width="470" align="center"><img src="images/assembly/rotating_1.png" alt="1" width="282"></td>
+<td width="470" align="center"><img src="images/assembly/finger_done.png" alt="1" width="100"></td>
 <td valign="top">
 
-**1.** 3本の指を、新しい根元側とカバーで組みます。
+**1.** 人差し指、中指、薬指の3本を作ります。作り方は[指のページ](FINGER.ja.md#組み立て)にあります。
 
 </td>
 </tr>
@@ -137,7 +137,7 @@ AmazingHand Enhanced（右手）用に、親指が付け根から大きく回る
 <td width="470" align="center"><img src="images/assembly/rotating_7.png" alt="7" width="300"></td>
 <td valign="top">
 
-**7.** 親指とロッドを付けます。付け根カバーは `Thumb_Base_Cover_Back` だけを付け、親指を 135〜150° に回して 2 × 8 の1本で留めます。`Thumb_Base_Cover_Palm` はまだ付けません（先に付けると `Palm_Shell` が入りません）。
+**7.** [指のページ](FINGER.ja.md#組み立て)の手順で親指を組み、ロッドと一緒に付けます。付け根カバーは `Thumb_Base_Cover_Back` だけを付け、親指を 135〜150° に回して 2 × 8 の1本で留めます。`Thumb_Base_Cover_Palm` はまだ付けません（先に付けると `Palm_Shell` が入りません）。
 
 </td>
 </tr>
